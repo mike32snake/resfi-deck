@@ -1,0 +1,1239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ResFi — Your Specialty, Your Numbers</title>
+<style>
+  :root {
+    --navy: #0a1628;
+    --navy-light: #131f38;
+    --navy-mid: #1a2a4a;
+    --blue: #2d6cdf;
+    --blue-light: #4a8af4;
+    --teal: #22d3ae;
+    --teal-dark: #1aab8c;
+    --gold: #f0b942;
+    --red: #ef4444;
+    --green: #22c55e;
+    --text: #e2e8f0;
+    --text-dim: #94a3b8;
+    --text-bright: #f8fafc;
+    --border: rgba(255,255,255,0.08);
+    --card-bg: rgba(19, 31, 56, 0.7);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: var(--navy); color: var(--text); line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  .top-bar {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(10, 22, 40, 0.95); backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 2rem; height: 56px;
+  }
+  .logo {
+    font-size: 1.25rem; font-weight: 800;
+    background: linear-gradient(135deg, var(--teal), var(--blue-light));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .back-btn {
+    color: var(--text-dim); text-decoration: none; font-size: 0.85rem;
+    display: flex; align-items: center; gap: 0.4rem; cursor: pointer;
+    background: none; border: none; transition: color 0.2s;
+  }
+  .back-btn:hover { color: var(--teal); }
+
+  #browse-view, #specialty-view { max-width: 1000px; margin: 0 auto; padding: 80px 1.5rem 3rem; }
+  #specialty-view { display: none; }
+
+  .browse-header { text-align: center; margin-bottom: 2.5rem; }
+  .browse-header h1 {
+    font-size: 2.4rem; font-weight: 800; letter-spacing: -0.03em;
+    background: linear-gradient(135deg, var(--text-bright), var(--teal));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    margin-bottom: 0.5rem;
+  }
+  .browse-header p { color: var(--text-dim); font-size: 1.05rem; max-width: 550px; margin: 0 auto; }
+
+  .search-box { max-width: 480px; margin: 0 auto 2rem; position: relative; }
+  .search-box input {
+    width: 100%; padding: 0.75rem 1rem 0.75rem 2.5rem;
+    background: var(--navy-light); border: 1px solid var(--border);
+    border-radius: 10px; color: var(--text-bright); font-size: 0.95rem;
+    outline: none; transition: border-color 0.2s;
+  }
+  .search-box input:focus { border-color: var(--teal); }
+  .search-box::before {
+    content: '\2315'; position: absolute; left: 0.9rem; top: 50%;
+    transform: translateY(-50%); color: var(--text-dim); font-size: 1.1rem;
+  }
+
+  .category { margin-bottom: 2rem; }
+  .category-title {
+    font-size: 0.78rem; font-weight: 600; text-transform: uppercase;
+    letter-spacing: 0.06em; color: var(--teal); margin-bottom: 0.75rem;
+    padding-bottom: 0.4rem; border-bottom: 1px solid var(--border);
+  }
+  .specialty-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 0.5rem;
+  }
+  .spec-card {
+    background: var(--card-bg); border: 1px solid var(--border);
+    border-radius: 8px; padding: 0.75rem 1rem; cursor: pointer;
+    transition: all 0.2s; display: flex; justify-content: space-between; align-items: center;
+  }
+  .spec-card:hover { border-color: rgba(34, 211, 174, 0.3); background: var(--navy-mid); transform: translateY(-1px); }
+  .spec-card .name { font-size: 0.88rem; font-weight: 500; color: var(--text); }
+  .spec-card .yrs { font-size: 0.75rem; color: var(--text-dim); white-space: nowrap; }
+  .spec-card .att-salary { font-size: 0.78rem; color: var(--teal); font-weight: 600; }
+  .spec-card-info { display: flex; flex-direction: column; gap: 0.1rem; }
+
+  .spec-hero { text-align: center; margin-bottom: 2rem; }
+  .spec-hero h1 {
+    font-size: 2.2rem; font-weight: 800; color: var(--text-bright);
+    letter-spacing: -0.02em; margin-bottom: 0.25rem;
+  }
+  .tier-badge {
+    display: inline-block; padding: 0.25rem 0.75rem; border-radius: 20px;
+    font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em;
+  }
+  .tier-1 { background: rgba(34, 211, 174, 0.15); color: var(--teal); }
+  .tier-2 { background: rgba(74, 138, 244, 0.15); color: var(--blue-light); }
+  .tier-3 { background: rgba(240, 185, 66, 0.15); color: var(--gold); }
+  .tier-4 { background: rgba(239, 68, 68, 0.12); color: #f87171; }
+
+  .key-facts {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem;
+    margin-bottom: 2rem;
+  }
+  .fact-box {
+    background: var(--navy-light); border: 1px solid var(--border);
+    border-radius: 10px; padding: 1.25rem; text-align: center;
+  }
+  .fact-box .number { font-size: 1.8rem; font-weight: 800; line-height: 1.2; }
+  .fact-box .number.teal { color: var(--teal); }
+  .fact-box .number.blue { color: var(--blue-light); }
+  .fact-box .number.gold { color: var(--gold); }
+  .fact-box .label { font-size: 0.78rem; color: var(--text-dim); margin-top: 0.2rem; }
+
+  .income-bar-section { margin-bottom: 2rem; }
+  .income-bar-section h3 {
+    font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.05em;
+    color: var(--text-dim); margin-bottom: 0.75rem; font-weight: 600;
+  }
+  .income-compare { display: flex; gap: 0.5rem; align-items: stretch; height: 52px; }
+  .income-segment {
+    border-radius: 8px; display: flex; align-items: center;
+    justify-content: center; flex-direction: column; padding: 0 1rem;
+    font-size: 0.78rem; font-weight: 600; position: relative; min-width: 60px;
+    transition: flex 0.6s ease;
+  }
+  .income-segment .seg-label { font-size: 0.65rem; opacity: 0.8; font-weight: 400; }
+  .seg-resident { background: rgba(239, 68, 68, 0.2); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.2); }
+  .seg-resfi { background: rgba(34, 211, 174, 0.2); color: var(--teal); border: 1px solid rgba(34, 211, 174, 0.2); }
+  .seg-attending { background: rgba(74, 138, 244, 0.15); color: var(--blue-light); border: 1px solid rgba(74, 138, 244, 0.15); }
+
+  .slider-section {
+    background: linear-gradient(135deg, var(--navy-light), var(--navy-mid));
+    border: 1px solid rgba(34, 211, 174, 0.15); border-radius: 14px;
+    padding: 1.75rem; margin-bottom: 1.5rem;
+  }
+  .slider-section h3 {
+    font-size: 0.95rem; font-weight: 600; color: var(--text-bright);
+    margin-bottom: 1.25rem;
+  }
+  .slider-group { margin-bottom: 1.5rem; }
+  .slider-group:last-child { margin-bottom: 0; }
+  .slider-header {
+    display: flex; justify-content: space-between; align-items: baseline;
+    margin-bottom: 0.5rem;
+  }
+  .slider-label { font-size: 0.85rem; color: var(--text-dim); }
+  .slider-value { font-size: 1.1rem; font-weight: 700; color: var(--teal); }
+  input[type="range"] {
+    -webkit-appearance: none; width: 100%; height: 6px;
+    border-radius: 3px; background: var(--navy); outline: none; cursor: pointer;
+  }
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none; width: 20px; height: 20px;
+    border-radius: 50%; background: var(--teal); cursor: pointer;
+    border: 2px solid var(--navy); box-shadow: 0 0 8px rgba(34, 211, 174, 0.4);
+  }
+  .slider-range {
+    display: flex; justify-content: space-between;
+    font-size: 0.72rem; color: var(--text-dim); margin-top: 0.25rem;
+  }
+
+  .results-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+  .result-card {
+    background: var(--card-bg); border: 1px solid var(--border);
+    border-radius: 12px; padding: 1.5rem;
+  }
+  .result-card h4 {
+    font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em;
+    color: var(--text-dim); margin-bottom: 1rem; font-weight: 600;
+  }
+  .result-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 0.5rem 0; border-bottom: 1px solid rgba(255,255,255,0.04);
+  }
+  .result-row:last-child { border-bottom: none; }
+  .result-row .r-label { font-size: 0.85rem; color: var(--text-dim); }
+  .result-row .r-value { font-size: 0.95rem; font-weight: 600; color: var(--text-bright); }
+  .result-row .r-value.teal { color: var(--teal); }
+  .result-row .r-value.gold { color: var(--gold); }
+  .result-row .r-value.green { color: var(--green); }
+  .result-row.highlight {
+    background: rgba(34, 211, 174, 0.06); border-radius: 6px;
+    padding: 0.65rem 0.5rem; margin: 0.25rem -0.5rem; border-bottom: none;
+  }
+
+  .bottom-line {
+    background: linear-gradient(135deg, rgba(34, 211, 174, 0.08), rgba(45, 108, 223, 0.08));
+    border: 1px solid rgba(34, 211, 174, 0.2);
+    border-radius: 12px; padding: 1.5rem; text-align: center;
+    margin-bottom: 2rem;
+  }
+  .bl-big { font-size: 2.8rem; font-weight: 800; color: var(--teal); line-height: 1.1; }
+  .bl-context { font-size: 0.9rem; color: var(--text-dim); margin-top: 0.25rem; }
+  .bl-stats { display: flex; justify-content: center; gap: 2.5rem; margin-top: 1rem; flex-wrap: wrap; }
+  .bl-stats > div { text-align: center; }
+  .bl-stat-num { font-size: 1.3rem; font-weight: 700; }
+  .bl-stat-lbl { font-size: 0.75rem; color: var(--text-dim); }
+
+  .fine-print {
+    font-size: 0.78rem; color: var(--text-dim); text-align: center;
+    max-width: 600px; margin: 0 auto; line-height: 1.5;
+  }
+
+  /* ── TIMELINE CHART ── */
+  .chart-section {
+    background: var(--card-bg); border: 1px solid var(--border);
+    border-radius: 14px; padding: 1.5rem 1.5rem 1.5rem; margin-bottom: 1.5rem;
+    overflow: visible;
+  }
+  .chart-section h3 {
+    font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.05em;
+    color: var(--text-dim); margin-bottom: 0.5rem; font-weight: 600;
+  }
+  .chart-legend {
+    display: flex; gap: 1.25rem; margin-bottom: 1rem; flex-wrap: wrap;
+  }
+  .chart-legend-item {
+    display: flex; align-items: center; gap: 0.35rem; font-size: 0.75rem; color: var(--text-dim);
+  }
+  .legend-swatch {
+    width: 12px; height: 12px; border-radius: 3px; flex-shrink: 0;
+  }
+  .chart-area {
+    position: relative; overflow-x: auto; overflow-y: visible; padding-bottom: 0.5rem;
+  }
+  .chart-bars {
+    display: flex; align-items: flex-end; gap: 3px; min-height: 260px;
+    padding-top: 1.5rem; position: relative;
+  }
+  .chart-col {
+    display: flex; flex-direction: column; align-items: center; flex: 1;
+    min-width: 38px; position: relative;
+  }
+  .chart-bar-stack {
+    width: 100%; max-width: 52px; display: flex; flex-direction: column-reverse;
+    border-radius: 4px 4px 0 0; overflow: hidden; margin: 0 auto;
+    position: relative;
+  }
+  .chart-seg {
+    width: 100%; transition: height 0.5s ease;
+  }
+  .seg-base-resident { background: rgba(239, 68, 68, 0.35); }
+  .seg-resfi-supplement { background: var(--teal); }
+  .seg-base-attending { background: var(--blue); }
+  .seg-repayment { background: var(--gold); }
+  .seg-grace { background: rgba(148, 163, 184, 0.25); }
+  .seg-free-attending { background: var(--blue); }
+
+  .chart-year-label {
+    font-size: 0.65rem; color: var(--text-dim); margin-top: 0.4rem;
+    text-align: center; line-height: 1.2; white-space: nowrap;
+  }
+  .chart-amount-label {
+    font-size: 0.62rem; color: var(--text-bright); font-weight: 600;
+    margin-bottom: 0.2rem; text-align: center; white-space: nowrap;
+  }
+  .chart-phase-label {
+    position: absolute; top: -1.25rem; font-size: 0.68rem; font-weight: 600;
+    letter-spacing: 0.03em; white-space: nowrap;
+  }
+  .chart-gridline {
+    position: absolute; left: 0; right: 0; border-top: 1px dashed rgba(255,255,255,0.06);
+    pointer-events: none;
+  }
+  .chart-gridline-label {
+    position: absolute; right: 0; font-size: 0.6rem; color: var(--text-dim);
+    transform: translateY(-50%); background: var(--card-bg); padding-left: 4px;
+  }
+
+  /* ── TOOLTIP ── */
+  .chart-col { cursor: pointer; }
+  .chart-tooltip {
+    display: none; position: fixed; z-index: 200;
+    background: rgba(10, 22, 40, 0.97); border: 1px solid rgba(34, 211, 174, 0.3);
+    border-radius: 8px; padding: 0.65rem 0.85rem;
+    white-space: nowrap; pointer-events: none;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+    min-width: 190px;
+  }
+  .chart-tooltip .tt-title {
+    font-size: 0.72rem; font-weight: 600; color: var(--teal);
+    margin-bottom: 0.35rem; border-bottom: 1px solid var(--border);
+    padding-bottom: 0.3rem;
+  }
+  .chart-tooltip .tt-row {
+    display: flex; justify-content: space-between; gap: 1rem;
+    padding: 0.15rem 0; font-size: 0.75rem;
+  }
+  .chart-tooltip .tt-label { color: var(--text-dim); }
+  .chart-tooltip .tt-val { font-weight: 600; color: var(--text-bright); }
+  .chart-tooltip .tt-val.teal { color: var(--teal); }
+  .chart-tooltip .tt-val.gold { color: var(--gold); }
+  .chart-tooltip .tt-val.blue { color: var(--blue-light); }
+  .chart-tooltip .tt-divider {
+    border-top: 1px solid var(--border); margin: 0.25rem 0;
+  }
+
+  @media (max-width: 700px) {
+    .key-facts { grid-template-columns: 1fr; }
+    .results-grid { grid-template-columns: 1fr; }
+    .spec-hero h1 { font-size: 1.7rem; }
+    .browse-header h1 { font-size: 1.8rem; }
+    .specialty-grid { grid-template-columns: 1fr; }
+    .bl-big { font-size: 2rem; }
+    .income-compare { flex-direction: column; height: auto; }
+    .income-segment { padding: 0.5rem 1rem; flex-direction: row; gap: 0.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="top-bar">
+  <a href="index.html" class="logo" style="text-decoration:none;">ResFi</a>
+  <div style="display:flex; align-items:center; gap:0.75rem;">
+    <button class="back-btn" id="backBtn" style="display:none;" onclick="showBrowse()">&#8592; All Specialties</button>
+    <a href="index.html" class="back-btn" style="text-decoration:none; font-size:0.82rem; color:var(--teal);">Business Plan</a>
+  </div>
+</div>
+
+<div id="browse-view">
+  <div class="browse-header">
+    <h1>Find Your Specialty</h1>
+    <p>See exactly what ResFi looks like for your training path. Real numbers, adjustable to your situation.</p>
+  </div>
+  <div class="search-box">
+    <input type="text" id="searchInput" placeholder="Search specialties..." oninput="filterSpecialties()">
+  </div>
+  <div id="categories"></div>
+</div>
+
+<div id="specialty-view">
+  <div class="spec-hero">
+    <h1 id="specName"></h1>
+    <span class="tier-badge" id="specTier"></span>
+  </div>
+
+  <div class="key-facts">
+    <div class="fact-box">
+      <div class="number teal" id="factResident"></div>
+      <div class="label">Resident/Fellow Salary</div>
+    </div>
+    <div class="fact-box">
+      <div class="number blue" id="factYears"></div>
+      <div class="label">Total Training</div>
+    </div>
+    <div class="fact-box">
+      <div class="number gold" id="factAttending"></div>
+      <div class="label">Attending Salary</div>
+    </div>
+  </div>
+
+  <div class="income-bar-section">
+    <h3>Annual Income Comparison</h3>
+    <div class="income-compare" id="incomeCompare"></div>
+  </div>
+
+  <div class="slider-section">
+    <h3>Adjust Your Bridge Loan</h3>
+    <div class="slider-group">
+      <div class="slider-header">
+        <span class="slider-label">Monthly Supplement During Training</span>
+        <span class="slider-value" id="valMonthly"></span>
+      </div>
+      <input type="range" id="sliderMonthly" min="1000" max="5000" step="250" value="2500" oninput="recalc()">
+      <div class="slider-range"><span>$1,000</span><span id="maxMonthlyLabel"></span></div>
+    </div>
+    <div class="slider-group">
+      <div class="slider-header">
+        <span class="slider-label">Training Duration <span style="font-weight:400; color:var(--text-dim);">(extend for fellowship)</span></span>
+        <span class="slider-value" id="valTraining"></span>
+      </div>
+      <input type="range" id="sliderTraining" min="3" max="10" step="1" value="5" oninput="recalc()">
+      <div class="slider-range"><span id="minTrainingLabel">3 years</span><span>10 years</span></div>
+    </div>
+    <div class="slider-group">
+      <div class="slider-header">
+        <span class="slider-label">Repayment Term After Training</span>
+        <span class="slider-value" id="valRepay"></span>
+      </div>
+      <input type="range" id="sliderRepay" min="3" max="8" step="1" value="6" oninput="recalc()">
+      <div class="slider-range"><span>3 years</span><span>8 years</span></div>
+    </div>
+  </div>
+
+  <div class="slider-section" style="border-color: rgba(74, 138, 244, 0.2);">
+    <h3 style="display: flex; justify-content: space-between; align-items: center;">
+      <span>Existing Student Loans</span>
+      <label style="font-size: 0.78rem; font-weight: 400; color: var(--text-dim); display: flex; align-items: center; gap: 0.4rem; cursor: pointer;">
+        <input type="checkbox" id="toggleConsolidate" onchange="recalc()" style="accent-color: var(--teal); cursor: pointer;"> Consolidate with ResFi Complete
+      </label>
+    </h3>
+    <div class="slider-group">
+      <div class="slider-header">
+        <span class="slider-label">Student Loan Balance at Graduation</span>
+        <span class="slider-value" id="valStudentDebt"></span>
+      </div>
+      <input type="range" id="sliderStudentDebt" min="0" max="500000" step="10000" value="250000" oninput="recalc()">
+      <div class="slider-range"><span>$0</span><span>$500K</span></div>
+    </div>
+    <div class="slider-group">
+      <div class="slider-header">
+        <span class="slider-label">Student Loan Rate <span style="font-weight:400; color:var(--text-dim);">(if refinanced as attending)</span></span>
+        <span class="slider-value" id="valStudentRate"></span>
+      </div>
+      <input type="range" id="sliderStudentRate" min="4" max="8" step="0.25" value="5.5" oninput="recalc()">
+      <div class="slider-range"><span>4.0%</span><span>8.0%</span></div>
+    </div>
+    <div class="slider-group">
+      <div class="slider-header">
+        <span class="slider-label">Student Loan Repayment Term</span>
+        <span class="slider-value" id="valStudentTerm"></span>
+      </div>
+      <input type="range" id="sliderStudentTerm" min="5" max="20" step="1" value="10" oninput="recalc()">
+      <div class="slider-range"><span>5 years</span><span>20 years</span></div>
+    </div>
+  </div>
+
+  <div class="chart-section">
+    <h3>Your Income Timeline &mdash; Year by Year</h3>
+    <div class="chart-legend" id="chartLegend"></div>
+    <div class="chart-area">
+      <div class="chart-bars" id="chartBars"></div>
+    </div>
+  </div>
+
+  <div class="bottom-line" id="bottomLine"></div>
+
+  <div class="results-grid">
+    <div class="result-card">
+      <h4>During Training &mdash; $0 Payments</h4>
+      <div class="result-row">
+        <span class="r-label">Your resident/fellow salary</span>
+        <span class="r-value" id="rResSalary"></span>
+      </div>
+      <div class="result-row">
+        <span class="r-label">ResFi supplement</span>
+        <span class="r-value teal" id="rSupplement"></span>
+      </div>
+      <div class="result-row highlight">
+        <span class="r-label">Effective income</span>
+        <span class="r-value green" id="rEffective"></span>
+      </div>
+      <div class="result-row">
+        <span class="r-label">Training duration</span>
+        <span class="r-value" id="rDuration"></span>
+      </div>
+      <div class="result-row">
+        <span class="r-label">Total received from ResFi</span>
+        <span class="r-value teal" id="rTotalReceived"></span>
+      </div>
+    </div>
+    <div class="result-card">
+      <h4>After Training Ends</h4>
+      <div class="result-row">
+        <span class="r-label">Your attending salary</span>
+        <span class="r-value" id="rAttSalary"></span>
+      </div>
+      <div class="result-row">
+        <span class="r-label">Fixed APR</span>
+        <span class="r-value" id="rAPR"></span>
+      </div>
+      <div class="result-row">
+        <span class="r-label">Monthly repayment</span>
+        <span class="r-value gold" id="rMonthly"></span>
+      </div>
+      <div class="result-row">
+        <span class="r-label">Repayment term</span>
+        <span class="r-value" id="rTerm"></span>
+      </div>
+      <div class="result-row">
+        <span class="r-label">Total repaid</span>
+        <span class="r-value" id="rTotalRepaid"></span>
+      </div>
+      <div class="result-row highlight">
+        <span class="r-label">Repayment as % of salary</span>
+        <span class="r-value green" id="rPercent"></span>
+      </div>
+    </div>
+  </div>
+
+  <div id="debtPictureCard" class="result-card" style="margin-bottom: 1.5rem; border-color: rgba(74, 138, 244, 0.2);">
+    <h4 style="color: var(--blue-light);">Total Debt Picture as Attending</h4>
+    <div class="result-row">
+      <span class="r-label">ResFi bridge payment</span>
+      <span class="r-value gold" id="dpResFi"></span>
+    </div>
+    <div class="result-row">
+      <span class="r-label">Student loan payment</span>
+      <span class="r-value" id="dpStudent"></span>
+    </div>
+    <div class="result-row" id="dpConsolidateRow" style="display:none;">
+      <span class="r-label">Consolidated (ResFi Complete)</span>
+      <span class="r-value teal" id="dpConsolidated"></span>
+    </div>
+    <div class="result-row highlight">
+      <span class="r-label">Total monthly debt service</span>
+      <span class="r-value gold" id="dpTotal"></span>
+    </div>
+    <div class="result-row">
+      <span class="r-label">% of attending salary</span>
+      <span class="r-value" id="dpPercent"></span>
+    </div>
+    <div class="result-row">
+      <span class="r-label">Monthly take-home after all debt</span>
+      <span class="r-value green" id="dpTakeHome"></span>
+    </div>
+    <div id="dpPslfNote" style="margin-top: 0.5rem; font-size: 0.78rem; color: var(--teal); display:none;"></div>
+  </div>
+
+  <p class="fine-print">Rates shown are estimates for illustration purposes. Actual rates depend on individual credit profile, program, and market conditions. Zero payments during training&mdash;repayment begins 6 months after your final training program ends (residency or fellowship), verified via employer or license check. If you extend into fellowship, the loan extends with you and your tier is reclassified to your fellowship specialty. No prepayment penalties.</p>
+</div>
+
+<script>
+const specialties = [
+  // SURGICAL SPECIALTIES
+  { name: "Neurosurgery", category: "Surgical Specialties", tier: 1, residentSalary: 72000, trainingYears: 7, attendingSalary: 700000, apr: 5.9, maxMonthly: 5000 },
+  { name: "Orthopedic Surgery", category: "Surgical Specialties", tier: 1, residentSalary: 70000, trainingYears: 5, attendingSalary: 575000, apr: 6.0, maxMonthly: 5000 },
+  { name: "Plastic Surgery (Integrated)", category: "Surgical Specialties", tier: 1, residentSalary: 70000, trainingYears: 6, attendingSalary: 500000, apr: 6.2, maxMonthly: 5000 },
+  { name: "Cardiothoracic Surgery", category: "Surgical Specialties", tier: 1, residentSalary: 72000, trainingYears: 7, attendingSalary: 600000, apr: 6.0, maxMonthly: 5000 },
+  { name: "Vascular Surgery", category: "Surgical Specialties", tier: 1, residentSalary: 70000, trainingYears: 5, attendingSalary: 500000, apr: 6.2, maxMonthly: 5000 },
+  { name: "General Surgery", category: "Surgical Specialties", tier: 2, residentSalary: 68000, trainingYears: 5, attendingSalary: 420000, apr: 6.8, maxMonthly: 4000 },
+  { name: "Urology", category: "Surgical Specialties", tier: 2, residentSalary: 69000, trainingYears: 6, attendingSalary: 470000, apr: 6.5, maxMonthly: 4000 },
+  { name: "ENT / Otolaryngology", category: "Surgical Specialties", tier: 2, residentSalary: 68000, trainingYears: 5, attendingSalary: 440000, apr: 6.7, maxMonthly: 4000 },
+  { name: "Ophthalmology", category: "Surgical Specialties", tier: 2, residentSalary: 67000, trainingYears: 4, attendingSalary: 375000, apr: 7.0, maxMonthly: 4000 },
+  { name: "Surgical Oncology", category: "Surgical Specialties", tier: 2, residentSalary: 72000, trainingYears: 7, attendingSalary: 450000, apr: 6.5, maxMonthly: 4000 },
+  { name: "Colorectal Surgery", category: "Surgical Specialties", tier: 2, residentSalary: 70000, trainingYears: 6, attendingSalary: 420000, apr: 6.8, maxMonthly: 4000 },
+  { name: "Transplant Surgery", category: "Surgical Specialties", tier: 2, residentSalary: 72000, trainingYears: 7, attendingSalary: 480000, apr: 6.5, maxMonthly: 4000 },
+  { name: "Pediatric Surgery", category: "Surgical Specialties", tier: 2, residentSalary: 72000, trainingYears: 7, attendingSalary: 440000, apr: 6.7, maxMonthly: 4000 },
+  { name: "Trauma / Acute Care Surgery", category: "Surgical Specialties", tier: 2, residentSalary: 70000, trainingYears: 6, attendingSalary: 430000, apr: 6.8, maxMonthly: 4000 },
+
+  // CARDIOLOGY & CARDIOVASCULAR
+  { name: "Interventional Cardiology", category: "Cardiology & Cardiovascular", tier: 1, residentSalary: 75000, trainingYears: 7, attendingSalary: 650000, apr: 5.9, maxMonthly: 5000 },
+  { name: "Electrophysiology", category: "Cardiology & Cardiovascular", tier: 1, residentSalary: 75000, trainingYears: 7, attendingSalary: 600000, apr: 6.0, maxMonthly: 5000 },
+  { name: "General Cardiology", category: "Cardiology & Cardiovascular", tier: 1, residentSalary: 72000, trainingYears: 6, attendingSalary: 550000, apr: 6.2, maxMonthly: 5000 },
+  { name: "Heart Failure / Transplant Cardiology", category: "Cardiology & Cardiovascular", tier: 2, residentSalary: 72000, trainingYears: 7, attendingSalary: 450000, apr: 6.7, maxMonthly: 4000 },
+
+  // GI & HEPATOLOGY
+  { name: "Gastroenterology", category: "GI & Hepatology", tier: 1, residentSalary: 72000, trainingYears: 6, attendingSalary: 520000, apr: 6.2, maxMonthly: 5000 },
+  { name: "Interventional Gastroenterology (ERCP)", category: "GI & Hepatology", tier: 1, residentSalary: 74000, trainingYears: 7, attendingSalary: 600000, apr: 6.0, maxMonthly: 5000 },
+  { name: "Hepatology", category: "GI & Hepatology", tier: 2, residentSalary: 72000, trainingYears: 6, attendingSalary: 420000, apr: 6.8, maxMonthly: 4000 },
+
+  // MEDICAL SUBSPECIALTIES
+  { name: "Pulmonology / Critical Care", category: "Medical Subspecialties", tier: 2, residentSalary: 70000, trainingYears: 6, attendingSalary: 420000, apr: 6.8, maxMonthly: 4000 },
+  { name: "Hematology / Oncology", category: "Medical Subspecialties", tier: 2, residentSalary: 70000, trainingYears: 6, attendingSalary: 450000, apr: 6.7, maxMonthly: 4000 },
+  { name: "Nephrology", category: "Medical Subspecialties", tier: 3, residentSalary: 68000, trainingYears: 5, attendingSalary: 330000, apr: 7.5, maxMonthly: 3000 },
+  { name: "Rheumatology", category: "Medical Subspecialties", tier: 3, residentSalary: 68000, trainingYears: 5, attendingSalary: 300000, apr: 7.5, maxMonthly: 3000 },
+  { name: "Endocrinology", category: "Medical Subspecialties", tier: 3, residentSalary: 68000, trainingYears: 5, attendingSalary: 280000, apr: 7.8, maxMonthly: 3000 },
+  { name: "Infectious Disease", category: "Medical Subspecialties", tier: 3, residentSalary: 68000, trainingYears: 5, attendingSalary: 280000, apr: 7.8, maxMonthly: 3000 },
+  { name: "Allergy & Immunology", category: "Medical Subspecialties", tier: 3, residentSalary: 68000, trainingYears: 5, attendingSalary: 350000, apr: 7.2, maxMonthly: 3000 },
+  { name: "Geriatric Medicine", category: "Medical Subspecialties", tier: 4, residentSalary: 68000, trainingYears: 4, attendingSalary: 260000, apr: 8.0, maxMonthly: 2500 },
+
+  // RADIOLOGY
+  { name: "Interventional Radiology", category: "Radiology", tier: 1, residentSalary: 70000, trainingYears: 6, attendingSalary: 500000, apr: 6.2, maxMonthly: 5000 },
+  { name: "Diagnostic Radiology", category: "Radiology", tier: 2, residentSalary: 68000, trainingYears: 5, attendingSalary: 420000, apr: 6.8, maxMonthly: 4000 },
+  { name: "Radiation Oncology", category: "Radiology", tier: 2, residentSalary: 68000, trainingYears: 5, attendingSalary: 400000, apr: 7.0, maxMonthly: 4000 },
+  { name: "Nuclear Medicine", category: "Radiology", tier: 3, residentSalary: 68000, trainingYears: 5, attendingSalary: 350000, apr: 7.2, maxMonthly: 3000 },
+  { name: "Neuroradiology", category: "Radiology", tier: 2, residentSalary: 70000, trainingYears: 6, attendingSalary: 460000, apr: 6.5, maxMonthly: 4000 },
+  { name: "Musculoskeletal Radiology", category: "Radiology", tier: 2, residentSalary: 70000, trainingYears: 6, attendingSalary: 430000, apr: 6.8, maxMonthly: 4000 },
+
+  // ANESTHESIOLOGY & PAIN
+  { name: "Anesthesiology", category: "Anesthesiology & Pain", tier: 2, residentSalary: 68000, trainingYears: 4, attendingSalary: 400000, apr: 7.0, maxMonthly: 4000 },
+  { name: "Cardiac Anesthesiology", category: "Anesthesiology & Pain", tier: 2, residentSalary: 70000, trainingYears: 5, attendingSalary: 450000, apr: 6.7, maxMonthly: 4000 },
+  { name: "Pain Medicine", category: "Anesthesiology & Pain", tier: 2, residentSalary: 70000, trainingYears: 5, attendingSalary: 450000, apr: 6.7, maxMonthly: 4000 },
+  { name: "Critical Care (Anesthesia)", category: "Anesthesiology & Pain", tier: 2, residentSalary: 70000, trainingYears: 5, attendingSalary: 400000, apr: 7.0, maxMonthly: 4000 },
+  { name: "Pediatric Anesthesiology", category: "Anesthesiology & Pain", tier: 3, residentSalary: 70000, trainingYears: 5, attendingSalary: 380000, apr: 7.2, maxMonthly: 3000 },
+
+  // DERMATOLOGY
+  { name: "Dermatology", category: "Dermatology", tier: 1, residentSalary: 66000, trainingYears: 4, attendingSalary: 450000, apr: 6.5, maxMonthly: 5000 },
+  { name: "Dermatopathology", category: "Dermatology", tier: 2, residentSalary: 68000, trainingYears: 5, attendingSalary: 420000, apr: 6.8, maxMonthly: 4000 },
+  { name: "Mohs Surgery", category: "Dermatology", tier: 1, residentSalary: 68000, trainingYears: 5, attendingSalary: 550000, apr: 6.2, maxMonthly: 5000 },
+
+  // EMERGENCY MEDICINE
+  { name: "Emergency Medicine", category: "Emergency Medicine", tier: 3, residentSalary: 68000, trainingYears: 4, attendingSalary: 350000, apr: 7.2, maxMonthly: 3000 },
+  { name: "Pediatric Emergency Medicine", category: "Emergency Medicine", tier: 3, residentSalary: 70000, trainingYears: 6, attendingSalary: 320000, apr: 7.5, maxMonthly: 3000 },
+  { name: "Emergency Medical Services", category: "Emergency Medicine", tier: 3, residentSalary: 69000, trainingYears: 5, attendingSalary: 340000, apr: 7.3, maxMonthly: 3000 },
+  { name: "Toxicology", category: "Emergency Medicine", tier: 3, residentSalary: 69000, trainingYears: 5, attendingSalary: 310000, apr: 7.5, maxMonthly: 3000 },
+
+  // PSYCHIATRY & NEUROLOGY
+  { name: "Psychiatry", category: "Psychiatry & Neurology", tier: 3, residentSalary: 64000, trainingYears: 4, attendingSalary: 300000, apr: 7.5, maxMonthly: 3000 },
+  { name: "Child & Adolescent Psychiatry", category: "Psychiatry & Neurology", tier: 3, residentSalary: 66000, trainingYears: 5, attendingSalary: 320000, apr: 7.3, maxMonthly: 3000 },
+  { name: "Addiction Psychiatry", category: "Psychiatry & Neurology", tier: 3, residentSalary: 66000, trainingYears: 5, attendingSalary: 310000, apr: 7.5, maxMonthly: 3000 },
+  { name: "Forensic Psychiatry", category: "Psychiatry & Neurology", tier: 3, residentSalary: 66000, trainingYears: 5, attendingSalary: 300000, apr: 7.5, maxMonthly: 3000 },
+  { name: "Neurology", category: "Psychiatry & Neurology", tier: 3, residentSalary: 65000, trainingYears: 4, attendingSalary: 300000, apr: 7.5, maxMonthly: 3000 },
+  { name: "Neuro-Interventional", category: "Psychiatry & Neurology", tier: 1, residentSalary: 70000, trainingYears: 6, attendingSalary: 550000, apr: 6.2, maxMonthly: 5000 },
+  { name: "Epilepsy / Clinical Neurophysiology", category: "Psychiatry & Neurology", tier: 3, residentSalary: 67000, trainingYears: 5, attendingSalary: 310000, apr: 7.5, maxMonthly: 3000 },
+
+  // OB/GYN & WOMEN'S HEALTH
+  { name: "OB/GYN", category: "OB/GYN & Women's Health", tier: 3, residentSalary: 67000, trainingYears: 4, attendingSalary: 310000, apr: 7.5, maxMonthly: 3000 },
+  { name: "Maternal-Fetal Medicine", category: "OB/GYN & Women's Health", tier: 3, residentSalary: 70000, trainingYears: 7, attendingSalary: 380000, apr: 7.0, maxMonthly: 3000 },
+  { name: "Gynecologic Oncology", category: "OB/GYN & Women's Health", tier: 2, residentSalary: 70000, trainingYears: 7, attendingSalary: 430000, apr: 6.8, maxMonthly: 4000 },
+  { name: "Reproductive Endocrinology", category: "OB/GYN & Women's Health", tier: 2, residentSalary: 70000, trainingYears: 7, attendingSalary: 450000, apr: 6.7, maxMonthly: 4000 },
+  { name: "Urogynecology", category: "OB/GYN & Women's Health", tier: 2, residentSalary: 70000, trainingYears: 7, attendingSalary: 420000, apr: 6.8, maxMonthly: 4000 },
+
+  // PRIMARY CARE & GENERAL
+  { name: "Internal Medicine (Hospitalist)", category: "Primary Care & General", tier: 3, residentSalary: 65000, trainingYears: 3, attendingSalary: 310000, apr: 7.5, maxMonthly: 3000 },
+  { name: "Internal Medicine (Outpatient)", category: "Primary Care & General", tier: 4, residentSalary: 65000, trainingYears: 3, attendingSalary: 275000, apr: 8.0, maxMonthly: 2500 },
+  { name: "Family Medicine", category: "Primary Care & General", tier: 4, residentSalary: 63000, trainingYears: 3, attendingSalary: 255000, apr: 8.2, maxMonthly: 2500 },
+  { name: "Pediatrics (General)", category: "Primary Care & General", tier: 4, residentSalary: 63000, trainingYears: 3, attendingSalary: 245000, apr: 8.5, maxMonthly: 2500 },
+  { name: "Med-Peds", category: "Primary Care & General", tier: 4, residentSalary: 64000, trainingYears: 4, attendingSalary: 270000, apr: 8.0, maxMonthly: 2500 },
+
+  // PEDIATRIC SUBSPECIALTIES
+  { name: "Neonatology", category: "Pediatric Subspecialties", tier: 3, residentSalary: 68000, trainingYears: 6, attendingSalary: 320000, apr: 7.3, maxMonthly: 3000 },
+  { name: "Pediatric Cardiology", category: "Pediatric Subspecialties", tier: 3, residentSalary: 68000, trainingYears: 6, attendingSalary: 340000, apr: 7.2, maxMonthly: 3000 },
+  { name: "Pediatric Hematology/Oncology", category: "Pediatric Subspecialties", tier: 3, residentSalary: 68000, trainingYears: 6, attendingSalary: 310000, apr: 7.5, maxMonthly: 3000 },
+  { name: "Pediatric Critical Care", category: "Pediatric Subspecialties", tier: 3, residentSalary: 68000, trainingYears: 6, attendingSalary: 330000, apr: 7.3, maxMonthly: 3000 },
+  { name: "Pediatric Gastroenterology", category: "Pediatric Subspecialties", tier: 3, residentSalary: 68000, trainingYears: 6, attendingSalary: 320000, apr: 7.3, maxMonthly: 3000 },
+  { name: "Pediatric Endocrinology", category: "Pediatric Subspecialties", tier: 4, residentSalary: 68000, trainingYears: 6, attendingSalary: 260000, apr: 8.0, maxMonthly: 2500 },
+  { name: "Pediatric Pulmonology", category: "Pediatric Subspecialties", tier: 4, residentSalary: 68000, trainingYears: 6, attendingSalary: 270000, apr: 8.0, maxMonthly: 2500 },
+  { name: "Pediatric Nephrology", category: "Pediatric Subspecialties", tier: 4, residentSalary: 68000, trainingYears: 6, attendingSalary: 255000, apr: 8.2, maxMonthly: 2500 },
+
+  // OTHER SPECIALTIES
+  { name: "Physical Medicine & Rehabilitation", category: "Other Specialties", tier: 3, residentSalary: 63000, trainingYears: 4, attendingSalary: 275000, apr: 7.8, maxMonthly: 3000 },
+  { name: "Sports Medicine (PM&R)", category: "Other Specialties", tier: 3, residentSalary: 65000, trainingYears: 5, attendingSalary: 330000, apr: 7.3, maxMonthly: 3000 },
+  { name: "Pathology (AP/CP)", category: "Other Specialties", tier: 4, residentSalary: 63000, trainingYears: 4, attendingSalary: 300000, apr: 7.5, maxMonthly: 2500 },
+  { name: "Medical Genetics", category: "Other Specialties", tier: 4, residentSalary: 63000, trainingYears: 4, attendingSalary: 250000, apr: 8.5, maxMonthly: 2500 },
+  { name: "Preventive Medicine / Public Health", category: "Other Specialties", tier: 4, residentSalary: 62000, trainingYears: 3, attendingSalary: 240000, apr: 8.5, maxMonthly: 2500 },
+  { name: "Occupational Medicine", category: "Other Specialties", tier: 4, residentSalary: 63000, trainingYears: 4, attendingSalary: 265000, apr: 8.2, maxMonthly: 2500 },
+  { name: "Sleep Medicine", category: "Other Specialties", tier: 3, residentSalary: 68000, trainingYears: 5, attendingSalary: 330000, apr: 7.3, maxMonthly: 3000 },
+  { name: "Hospice & Palliative Medicine", category: "Other Specialties", tier: 4, residentSalary: 68000, trainingYears: 5, attendingSalary: 275000, apr: 8.0, maxMonthly: 2500 },
+];
+
+let currentSpec = null;
+
+const catOrder = [
+  "Surgical Specialties", "Cardiology & Cardiovascular", "GI & Hepatology",
+  "Medical Subspecialties", "Radiology", "Anesthesiology & Pain",
+  "Dermatology", "Emergency Medicine", "Psychiatry & Neurology",
+  "OB/GYN & Women's Health", "Pediatric Subspecialties",
+  "Primary Care & General", "Other Specialties"
+];
+
+function buildBrowse() {
+  const container = document.getElementById('categories');
+  const cats = {};
+  specialties.forEach(function(s) {
+    if (!cats[s.category]) cats[s.category] = [];
+    cats[s.category].push(s);
+  });
+  Object.values(cats).forEach(function(arr) {
+    arr.sort(function(a, b) { return b.attendingSalary - a.attendingSalary; });
+  });
+
+  // Build DOM safely without innerHTML
+  container.textContent = '';
+  catOrder.forEach(function(cat) {
+    if (!cats[cat]) return;
+
+    var catDiv = document.createElement('div');
+    catDiv.className = 'category';
+    catDiv.dataset.cat = cat;
+
+    var title = document.createElement('div');
+    title.className = 'category-title';
+    title.textContent = cat;
+    catDiv.appendChild(title);
+
+    var grid = document.createElement('div');
+    grid.className = 'specialty-grid';
+
+    cats[cat].forEach(function(s) {
+      var card = document.createElement('div');
+      card.className = 'spec-card';
+      card.dataset.name = s.name.toLowerCase();
+      card.addEventListener('click', function() { openSpecialty(s.name); });
+
+      var info = document.createElement('div');
+      info.className = 'spec-card-info';
+
+      var nameEl = document.createElement('div');
+      nameEl.className = 'name';
+      nameEl.textContent = s.name;
+      info.appendChild(nameEl);
+
+      var yrsEl = document.createElement('div');
+      yrsEl.className = 'yrs';
+      yrsEl.textContent = s.trainingYears + ' yr training';
+      info.appendChild(yrsEl);
+
+      card.appendChild(info);
+
+      var salaryEl = document.createElement('div');
+      salaryEl.className = 'att-salary';
+      salaryEl.textContent = '$' + (s.attendingSalary / 1000).toFixed(0) + 'K';
+      card.appendChild(salaryEl);
+
+      grid.appendChild(card);
+    });
+
+    catDiv.appendChild(grid);
+    container.appendChild(catDiv);
+  });
+}
+
+function filterSpecialties() {
+  var q = document.getElementById('searchInput').value.toLowerCase().trim();
+  document.querySelectorAll('.spec-card').forEach(function(card) {
+    card.style.display = card.dataset.name.includes(q) ? '' : 'none';
+  });
+  document.querySelectorAll('.category').forEach(function(cat) {
+    var hasVisible = false;
+    cat.querySelectorAll('.spec-card').forEach(function(c) {
+      if (c.style.display !== 'none') hasVisible = true;
+    });
+    cat.style.display = hasVisible ? '' : 'none';
+  });
+}
+
+function openSpecialty(name) {
+  currentSpec = specialties.find(function(s) { return s.name === name; });
+  if (!currentSpec) return;
+
+  document.getElementById('browse-view').style.display = 'none';
+  document.getElementById('specialty-view').style.display = 'block';
+  document.getElementById('backBtn').style.display = 'flex';
+
+  document.getElementById('specName').textContent = currentSpec.name;
+  var tierBadge = document.getElementById('specTier');
+  tierBadge.textContent = 'Tier ' + currentSpec.tier;
+  tierBadge.className = 'tier-badge tier-' + currentSpec.tier;
+
+  document.getElementById('factResident').textContent = '$' + currentSpec.residentSalary.toLocaleString();
+  document.getElementById('factYears').textContent = currentSpec.trainingYears + (currentSpec.trainingYears === 1 ? ' year' : ' years');
+  document.getElementById('factAttending').textContent = '$' + currentSpec.attendingSalary.toLocaleString();
+
+  var slider = document.getElementById('sliderMonthly');
+  slider.max = currentSpec.maxMonthly;
+  var defaultMonthly = Math.round((currentSpec.maxMonthly * 0.6) / 250) * 250;
+  slider.value = Math.max(1000, defaultMonthly);
+  document.getElementById('maxMonthlyLabel').textContent = 'Max: $' + currentSpec.maxMonthly.toLocaleString();
+
+  // Training years slider — min is the specialty's base, default is base, max always 10
+  var trainingSlider = document.getElementById('sliderTraining');
+  trainingSlider.min = currentSpec.trainingYears;
+  trainingSlider.value = currentSpec.trainingYears;
+  document.getElementById('minTrainingLabel').textContent = currentSpec.trainingYears + ' years (base)';
+
+  document.getElementById('sliderRepay').value = 6;
+
+  recalc();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function showBrowse() {
+  document.getElementById('browse-view').style.display = 'block';
+  document.getElementById('specialty-view').style.display = 'none';
+  document.getElementById('backBtn').style.display = 'none';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function recalc() {
+  if (!currentSpec) return;
+  var s = currentSpec;
+  var monthly = parseInt(document.getElementById('sliderMonthly').value);
+  var trainingYears = parseInt(document.getElementById('sliderTraining').value);
+  var repayYears = parseInt(document.getElementById('sliderRepay').value);
+  var apr = s.apr / 100;
+  var monthlyRate = apr / 12;
+
+  var trainingMonths = trainingYears * 12;
+  var totalDisbursed = monthly * trainingMonths;
+  var annualSupplement = monthly * 12;
+  var effectiveIncome = s.residentSalary + annualSupplement;
+
+  var avgBal = totalDisbursed / 2;
+  var accruedTraining = avgBal * apr * trainingYears;
+  var balEnd = totalDisbursed + accruedTraining;
+  var accruedGrace = balEnd * apr * 0.5;
+  var totalAccrued = accruedTraining + accruedGrace;
+  var balAtRepay = totalDisbursed + totalAccrued;
+
+  var repayMonths = repayYears * 12;
+  var monthlyPayment = balAtRepay * (monthlyRate * Math.pow(1 + monthlyRate, repayMonths)) / (Math.pow(1 + monthlyRate, repayMonths) - 1);
+  var totalRepaid = monthlyPayment * repayMonths;
+  var annualRepay = monthlyPayment * 12;
+  var pctIncome = (annualRepay / s.attendingSalary) * 100;
+
+  document.getElementById('valMonthly').textContent = '$' + monthly.toLocaleString() + '/mo';
+  var extraYrs = trainingYears - s.trainingYears;
+  document.getElementById('valTraining').textContent = trainingYears + ' years' + (extraYrs > 0 ? ' (+' + extraYrs + ' fellowship)' : '');
+  document.getElementById('valRepay').textContent = repayYears + ' years';
+
+  // Income comparison bar - build with DOM
+  var ic = document.getElementById('incomeCompare');
+  ic.textContent = '';
+
+  var segRes = document.createElement('div');
+  segRes.className = 'income-segment seg-resident';
+  segRes.style.flex = s.residentSalary;
+  var resLabel = document.createElement('span');
+  resLabel.className = 'seg-label';
+  resLabel.textContent = 'Resident';
+  segRes.appendChild(resLabel);
+  segRes.appendChild(document.createTextNode(' $' + (s.residentSalary / 1000).toFixed(0) + 'K'));
+  ic.appendChild(segRes);
+
+  var segRf = document.createElement('div');
+  segRf.className = 'income-segment seg-resfi';
+  segRf.style.flex = annualSupplement;
+  var rfLabel = document.createElement('span');
+  rfLabel.className = 'seg-label';
+  rfLabel.textContent = '+ResFi';
+  segRf.appendChild(rfLabel);
+  segRf.appendChild(document.createTextNode(' +$' + (annualSupplement / 1000).toFixed(0) + 'K'));
+  ic.appendChild(segRf);
+
+  var segAtt = document.createElement('div');
+  segAtt.className = 'income-segment seg-attending';
+  segAtt.style.flex = s.attendingSalary;
+  segAtt.style.opacity = '0.5';
+  var attLabel = document.createElement('span');
+  attLabel.className = 'seg-label';
+  attLabel.textContent = 'Attending';
+  segAtt.appendChild(attLabel);
+  segAtt.appendChild(document.createTextNode(' $' + (s.attendingSalary / 1000).toFixed(0) + 'K'));
+  ic.appendChild(segAtt);
+
+  // Update fact boxes dynamically
+  document.getElementById('factYears').textContent = trainingYears + (extraYrs > 0 ? ' years (+' + extraYrs + ')' : ' years');
+
+  // Results
+  document.getElementById('rResSalary').textContent = '$' + s.residentSalary.toLocaleString() + '/yr';
+  document.getElementById('rSupplement').textContent = '+$' + annualSupplement.toLocaleString() + '/yr';
+  document.getElementById('rEffective').textContent = '$' + effectiveIncome.toLocaleString() + '/yr';
+  document.getElementById('rDuration').textContent = trainingYears + ' years' + (extraYrs > 0 ? ' (' + s.trainingYears + ' + ' + extraYrs + ' fellowship)' : '');
+  document.getElementById('rTotalReceived').textContent = '$' + totalDisbursed.toLocaleString();
+
+  document.getElementById('rAttSalary').textContent = '$' + s.attendingSalary.toLocaleString() + '/yr';
+  document.getElementById('rAPR').textContent = s.apr.toFixed(1) + '%';
+  document.getElementById('rMonthly').textContent = '$' + Math.round(monthlyPayment).toLocaleString() + '/mo';
+  document.getElementById('rTerm').textContent = repayYears + ' years';
+  document.getElementById('rTotalRepaid').textContent = '$' + Math.round(totalRepaid).toLocaleString();
+  document.getElementById('rPercent').textContent = pctIncome.toFixed(1) + '%';
+
+  // Bottom line - build with DOM
+  var bl = document.getElementById('bottomLine');
+  bl.textContent = '';
+
+  var bigNum = document.createElement('div');
+  bigNum.className = 'bl-big';
+  bigNum.textContent = '$' + monthly.toLocaleString() + '/mo';
+  bl.appendChild(bigNum);
+
+  var ctx = document.createElement('div');
+  ctx.className = 'bl-context';
+  ctx.textContent = 'extra income during your entire ' + trainingYears + '-year training';
+  bl.appendChild(ctx);
+
+  var stats = document.createElement('div');
+  stats.className = 'bl-stats';
+
+  var s1 = document.createElement('div');
+  var s1n = document.createElement('div');
+  s1n.className = 'bl-stat-num';
+  s1n.style.color = 'var(--teal)';
+  s1n.textContent = '$' + totalDisbursed.toLocaleString();
+  s1.appendChild(s1n);
+  var s1l = document.createElement('div');
+  s1l.className = 'bl-stat-lbl';
+  s1l.textContent = 'Total you receive';
+  s1.appendChild(s1l);
+  stats.appendChild(s1);
+
+  var s2 = document.createElement('div');
+  var s2n = document.createElement('div');
+  s2n.className = 'bl-stat-num';
+  s2n.style.color = 'var(--gold)';
+  s2n.textContent = '$' + Math.round(monthlyPayment).toLocaleString() + '/mo';
+  s2.appendChild(s2n);
+  var s2l = document.createElement('div');
+  s2l.className = 'bl-stat-lbl';
+  s2l.textContent = 'Repayment as attending';
+  s2.appendChild(s2l);
+  stats.appendChild(s2);
+
+  var s3 = document.createElement('div');
+  var s3n = document.createElement('div');
+  s3n.className = 'bl-stat-num';
+  s3n.style.color = 'var(--green)';
+  s3n.textContent = pctIncome.toFixed(1) + '%';
+  s3.appendChild(s3n);
+  var s3l = document.createElement('div');
+  s3l.className = 'bl-stat-lbl';
+  s3l.textContent = 'of your attending salary';
+  s3.appendChild(s3l);
+  stats.appendChild(s3);
+
+  bl.appendChild(stats);
+
+  // ── STUDENT LOAN / CONSOLIDATION CALC ──
+  var studentDebt = parseInt(document.getElementById('sliderStudentDebt').value);
+  var studentRate = parseFloat(document.getElementById('sliderStudentRate').value) / 100;
+  var studentTerm = parseInt(document.getElementById('sliderStudentTerm').value);
+  var consolidate = document.getElementById('toggleConsolidate').checked;
+
+  document.getElementById('valStudentDebt').textContent = '$' + studentDebt.toLocaleString();
+  document.getElementById('valStudentRate').textContent = (studentRate * 100).toFixed(1) + '%';
+  document.getElementById('valStudentTerm').textContent = studentTerm + ' years';
+
+  // Student loan monthly payment (standard amortization)
+  var studentMonthlyRate = studentRate / 12;
+  var studentMonths = studentTerm * 12;
+  var studentMonthlyPayment = 0;
+  if (studentDebt > 0 && studentRate > 0) {
+    studentMonthlyPayment = studentDebt * (studentMonthlyRate * Math.pow(1 + studentMonthlyRate, studentMonths)) / (Math.pow(1 + studentMonthlyRate, studentMonths) - 1);
+  }
+
+  var resfiMonthlyPayment = monthlyPayment;
+  var totalMonthlyDebt, consolidatedPayment;
+
+  if (consolidate && studentDebt > 0) {
+    // Consolidated: combine balances at blended rate (weighted avg, with 25bps loyalty discount)
+    var blendedBal = balAtRepay + studentDebt;
+    var bridgeWeight = balAtRepay / blendedBal;
+    var studentWeight = studentDebt / blendedBal;
+    var blendedRate = (apr * bridgeWeight + studentRate * studentWeight) - 0.0025; // 25bps discount
+    blendedRate = Math.max(blendedRate, 0.04); // floor at 4%
+    var blendedMonthlyRate = blendedRate / 12;
+    var longerTerm = Math.max(repayYears, studentTerm);
+    var consolidatedMonths = longerTerm * 12;
+    consolidatedPayment = blendedBal * (blendedMonthlyRate * Math.pow(1 + blendedMonthlyRate, consolidatedMonths)) / (Math.pow(1 + blendedMonthlyRate, consolidatedMonths) - 1);
+    totalMonthlyDebt = consolidatedPayment;
+
+    document.getElementById('dpConsolidateRow').style.display = 'flex';
+    document.getElementById('dpConsolidated').textContent = '$' + Math.round(consolidatedPayment).toLocaleString() + '/mo (blended ' + (blendedRate * 100).toFixed(1) + '%, ' + longerTerm + 'yr)';
+    document.getElementById('dpResFi').style.textDecoration = 'line-through';
+    document.getElementById('dpResFi').style.opacity = '0.4';
+    document.getElementById('dpStudent').style.textDecoration = 'line-through';
+    document.getElementById('dpStudent').style.opacity = '0.4';
+  } else {
+    totalMonthlyDebt = resfiMonthlyPayment + studentMonthlyPayment;
+    consolidatedPayment = 0;
+    document.getElementById('dpConsolidateRow').style.display = 'none';
+    document.getElementById('dpResFi').style.textDecoration = 'none';
+    document.getElementById('dpResFi').style.opacity = '1';
+    document.getElementById('dpStudent').style.textDecoration = 'none';
+    document.getElementById('dpStudent').style.opacity = '1';
+  }
+
+  document.getElementById('dpResFi').textContent = '$' + Math.round(resfiMonthlyPayment).toLocaleString() + '/mo';
+  document.getElementById('dpStudent').textContent = studentDebt > 0 ? '$' + Math.round(studentMonthlyPayment).toLocaleString() + '/mo' : '$0 (no student loans)';
+  document.getElementById('dpTotal').textContent = '$' + Math.round(totalMonthlyDebt).toLocaleString() + '/mo';
+  var debtPctIncome = (totalMonthlyDebt * 12 / s.attendingSalary) * 100;
+  document.getElementById('dpPercent').textContent = debtPctIncome.toFixed(1) + '%';
+  var monthlyGross = s.attendingSalary / 12;
+  var takeHome = monthlyGross - totalMonthlyDebt;
+  document.getElementById('dpTakeHome').textContent = '$' + Math.round(takeHome).toLocaleString() + '/mo';
+
+  // PSLF note
+  var pslfNote = document.getElementById('dpPslfNote');
+  if (studentDebt > 0 && trainingYears >= 5) {
+    pslfNote.style.display = 'block';
+    var pslfYearsRemaining = Math.max(0, 10 - trainingYears);
+    if (pslfYearsRemaining === 0) {
+      pslfNote.textContent = 'PSLF eligible: With ' + trainingYears + ' years of training at a qualifying employer, your federal loans could be forgiven at the start of attending — making ResFi your only debt.';
+    } else {
+      pslfNote.textContent = 'PSLF note: With ' + trainingYears + ' years of training counting toward PSLF, you would need only ' + pslfYearsRemaining + ' more year(s) at a qualifying employer for federal loan forgiveness.';
+    }
+  } else {
+    pslfNote.style.display = 'none';
+  }
+
+  buildChart(s, monthly, trainingYears, repayYears, monthlyPayment);
+}
+
+function buildChart(s, monthly, trainingYears, repayYears, monthlyPayment) {
+  var container = document.getElementById('chartBars');
+  var legendEl = document.getElementById('chartLegend');
+  container.textContent = '';
+  legendEl.textContent = '';
+
+  // Salary growth rates
+  var residentGrowth = 0.03;  // ~3% annual raise during training (PGY step increases)
+  var attendingGrowth = 0.025; // ~2.5% annual raise as attending
+
+  var annualSupplement = monthly * 12;
+  var annualRepay = monthlyPayment * 12;
+  var chartHeight = 240;
+  var freeYears = 2;
+
+  // Pre-compute max value for scaling (attending salary at end of free years)
+  var peakAttending = s.attendingSalary * Math.pow(1 + attendingGrowth, repayYears + freeYears - 1);
+  var maxVal = peakAttending;
+
+  // Legend
+  var legendItems = [
+    { color: 'rgba(239, 68, 68, 0.35)', label: 'Resident/Fellow Salary' },
+    { color: '#22d3ae', label: 'ResFi Supplement' },
+    { color: '#2d6cdf', label: 'Attending Take-Home' },
+    { color: '#f0b942', label: 'ResFi Repayment' }
+  ];
+  legendItems.forEach(function(item) {
+    var li = document.createElement('div');
+    li.className = 'chart-legend-item';
+    var sw = document.createElement('div');
+    sw.className = 'legend-swatch';
+    sw.style.background = item.color;
+    li.appendChild(sw);
+    li.appendChild(document.createTextNode(item.label));
+    legendEl.appendChild(li);
+  });
+
+  // Helper: format dollar amounts
+  function fmtK(v) { return '$' + Math.round(v / 1000) + 'K'; }
+  function fmtFull(v) { return '$' + Math.round(v).toLocaleString(); }
+
+  // Helper: build a tooltip div
+  function makeTooltip(title, rows) {
+    var tt = document.createElement('div');
+    tt.className = 'chart-tooltip';
+    var ttTitle = document.createElement('div');
+    ttTitle.className = 'tt-title';
+    ttTitle.textContent = title;
+    tt.appendChild(ttTitle);
+    rows.forEach(function(row) {
+      if (row.divider) {
+        var div = document.createElement('div');
+        div.className = 'tt-divider';
+        tt.appendChild(div);
+        return;
+      }
+      var r = document.createElement('div');
+      r.className = 'tt-row';
+      var lbl = document.createElement('span');
+      lbl.className = 'tt-label';
+      lbl.textContent = row.label;
+      r.appendChild(lbl);
+      var val = document.createElement('span');
+      val.className = 'tt-val' + (row.color ? ' ' + row.color : '');
+      val.textContent = row.value;
+      r.appendChild(val);
+      tt.appendChild(r);
+    });
+    return tt;
+  }
+
+  // Helper: make one bar column
+  function makeCol(segments, topLabel, bottomLabel, tooltip) {
+    var col = document.createElement('div');
+    col.className = 'chart-col';
+    col.style.position = 'relative';
+
+    var amtLabel = document.createElement('div');
+    amtLabel.className = 'chart-amount-label';
+    amtLabel.textContent = topLabel;
+    col.appendChild(amtLabel);
+
+    var stack = document.createElement('div');
+    stack.className = 'chart-bar-stack';
+    segments.forEach(function(seg) {
+      var h = (seg.value / maxVal) * chartHeight;
+      var el = document.createElement('div');
+      el.className = 'chart-seg ' + seg.cls;
+      el.style.height = Math.max(0, h) + 'px';
+      stack.appendChild(el);
+    });
+    col.appendChild(stack);
+
+    if (tooltip) {
+      col.appendChild(tooltip);
+      col.addEventListener('mouseenter', function(e) {
+        tooltip.style.display = 'block';
+      });
+      col.addEventListener('mousemove', function(e) {
+        var x = e.clientX + 12;
+        var y = e.clientY - 10;
+        // Keep tooltip on screen
+        var tw = 200; // approximate width
+        var th = 160; // approximate height
+        if (x + tw > window.innerWidth) x = e.clientX - tw - 12;
+        if (y + th > window.innerHeight) y = window.innerHeight - th - 8;
+        if (y < 8) y = 8;
+        tooltip.style.left = x + 'px';
+        tooltip.style.top = y + 'px';
+      });
+      col.addEventListener('mouseleave', function() {
+        tooltip.style.display = 'none';
+      });
+    }
+
+    var yrLabel = document.createElement('div');
+    yrLabel.className = 'chart-year-label';
+    yrLabel.textContent = bottomLabel;
+    col.appendChild(yrLabel);
+
+    return col;
+  }
+
+  // ── TRAINING YEARS (salary grows ~3%/yr) ──
+  for (var y = 1; y <= trainingYears; y++) {
+    var resSalary = Math.round(s.residentSalary * Math.pow(1 + residentGrowth, y - 1));
+    var totalIncome = resSalary + annualSupplement;
+
+    var tt = makeTooltip('Year ' + y + ' — Training', [
+      { label: 'Base salary', value: fmtFull(resSalary) },
+      { label: 'ResFi supplement', value: '+' + fmtFull(annualSupplement), color: 'teal' },
+      { divider: true },
+      { label: 'Total income', value: fmtFull(totalIncome), color: 'teal' },
+      { label: 'Loan payment', value: '$0', color: 'gold' }
+    ]);
+
+    container.appendChild(makeCol(
+      [
+        { value: resSalary, cls: 'seg-base-resident' },
+        { value: annualSupplement, cls: 'seg-resfi-supplement' }
+      ],
+      fmtK(totalIncome), 'Yr ' + y, tt
+    ));
+  }
+
+  // ── GRACE PERIOD ──
+  var graceCol = document.createElement('div');
+  graceCol.className = 'chart-col';
+  graceCol.style.minWidth = '24px';
+  graceCol.style.maxWidth = '30px';
+  graceCol.style.opacity = '0.5';
+  graceCol.style.position = 'relative';
+
+  var graceAmt = document.createElement('div');
+  graceAmt.className = 'chart-amount-label';
+  graceAmt.style.fontSize = '0.58rem';
+  graceAmt.textContent = '';
+  graceCol.appendChild(graceAmt);
+
+  var graceStack = document.createElement('div');
+  graceStack.className = 'chart-bar-stack';
+  var graceSeg = document.createElement('div');
+  graceSeg.className = 'chart-seg seg-grace';
+  graceSeg.style.height = '30px';
+  graceStack.appendChild(graceSeg);
+  graceCol.appendChild(graceStack);
+
+  var graceTt = makeTooltip('Grace Period', [
+    { label: 'Duration', value: '6 months' },
+    { label: 'Loan payment', value: '$0', color: 'gold' },
+    { label: 'Status', value: 'Transitioning to attending' }
+  ]);
+  graceCol.appendChild(graceTt);
+  graceCol.addEventListener('mouseenter', function() { graceTt.style.display = 'block'; });
+  graceCol.addEventListener('mousemove', function(e) {
+    var x = e.clientX + 12, y = e.clientY - 10;
+    if (x + 200 > window.innerWidth) x = e.clientX - 212;
+    if (y < 8) y = 8;
+    graceTt.style.left = x + 'px'; graceTt.style.top = y + 'px';
+  });
+  graceCol.addEventListener('mouseleave', function() { graceTt.style.display = 'none'; });
+
+  var graceLabel = document.createElement('div');
+  graceLabel.className = 'chart-year-label';
+  graceLabel.style.fontSize = '0.58rem';
+  graceLabel.textContent = 'Grace';
+  graceCol.appendChild(graceLabel);
+  container.appendChild(graceCol);
+
+  // ── ATTENDING YEARS (REPAYING, salary grows ~2.5%/yr) ──
+  for (var r = 1; r <= repayYears; r++) {
+    var attSalary = Math.round(s.attendingSalary * Math.pow(1 + attendingGrowth, r - 1));
+    var netPay = Math.max(0, attSalary - annualRepay);
+
+    var tt = makeTooltip('Year ' + (trainingYears + r) + ' — Attending (Repaying)', [
+      { label: 'Gross salary', value: fmtFull(attSalary), color: 'blue' },
+      { label: 'ResFi payment', value: '-' + fmtFull(annualRepay), color: 'gold' },
+      { divider: true },
+      { label: 'Net after ResFi', value: fmtFull(netPay) },
+      { label: '% of salary', value: ((annualRepay / attSalary) * 100).toFixed(1) + '%', color: 'gold' }
+    ]);
+
+    container.appendChild(makeCol(
+      [
+        { value: netPay, cls: 'seg-base-attending' },
+        { value: Math.min(annualRepay, attSalary), cls: 'seg-repayment' }
+      ],
+      fmtK(attSalary), 'Yr ' + (trainingYears + r), tt
+    ));
+  }
+
+  // ── FREE ATTENDING YEARS ──
+  for (var f = 1; f <= freeYears; f++) {
+    var attYr = repayYears + f;
+    var attSalary = Math.round(s.attendingSalary * Math.pow(1 + attendingGrowth, attYr - 1));
+
+    var tt = makeTooltip('Year ' + (trainingYears + repayYears + f) + ' — Attending (Loan Complete)', [
+      { label: 'Gross salary', value: fmtFull(attSalary), color: 'blue' },
+      { label: 'ResFi payment', value: '$0 — paid off!', color: 'teal' },
+      { divider: true },
+      { label: 'Full take-home', value: fmtFull(attSalary), color: 'blue' }
+    ]);
+
+    container.appendChild(makeCol(
+      [
+        { value: attSalary, cls: 'seg-free-attending' }
+      ],
+      fmtK(attSalary), 'Yr ' + (trainingYears + repayYears + f), tt
+    ));
+  }
+
+  // ── PHASE LABELS ──
+  var phaseRow = document.getElementById('chartPhases');
+  if (phaseRow) phaseRow.remove();
+  phaseRow = document.createElement('div');
+  phaseRow.id = 'chartPhases';
+  phaseRow.style.cssText = 'display:flex; gap:3px; margin-bottom:0.25rem;';
+
+  var graceWeight = 0.6;
+
+  function makePhaseLabel(text, weight, color) {
+    var el = document.createElement('div');
+    el.style.cssText = 'flex:' + weight + '; text-align:center; font-size:0.68rem; font-weight:600; letter-spacing:0.03em; padding:0.3rem 0; border-radius:4px; color:' + color + '; background:' + color.replace(')', ',0.08)').replace('rgb', 'rgba') + ';';
+    el.textContent = text;
+    return el;
+  }
+
+  phaseRow.appendChild(makePhaseLabel('TRAINING ($0 PAYMENTS)', trainingYears, 'rgb(34, 211, 174)'));
+  var graceSpacer = document.createElement('div');
+  graceSpacer.style.flex = graceWeight;
+  phaseRow.appendChild(graceSpacer);
+  phaseRow.appendChild(makePhaseLabel('REPAYING', repayYears, 'rgb(240, 185, 66)'));
+  phaseRow.appendChild(makePhaseLabel('FREE', freeYears, 'rgb(74, 138, 244)'));
+
+  container.parentNode.insertBefore(phaseRow, container);
+}
+
+buildBrowse();
+</script>
+</body>
+</html>

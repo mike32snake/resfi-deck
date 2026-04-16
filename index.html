@@ -1,0 +1,1967 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ResFi — Business Plan</title>
+<style>
+  :root {
+    --navy: #0a1628;
+    --navy-light: #131f38;
+    --navy-mid: #1a2a4a;
+    --blue: #2d6cdf;
+    --blue-light: #4a8af4;
+    --blue-glow: rgba(45, 108, 223, 0.15);
+    --teal: #22d3ae;
+    --teal-dark: #1aab8c;
+    --gold: #f0b942;
+    --red: #ef4444;
+    --green: #22c55e;
+    --text: #e2e8f0;
+    --text-dim: #94a3b8;
+    --text-bright: #f8fafc;
+    --border: rgba(255,255,255,0.08);
+    --card-bg: rgba(19, 31, 56, 0.7);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: var(--navy);
+    color: var(--text);
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  .top-nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(10, 22, 40, 0.92);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 2rem; height: 64px;
+  }
+  .top-nav .logo {
+    font-size: 1.4rem; font-weight: 800; letter-spacing: -0.02em;
+    background: linear-gradient(135deg, var(--teal), var(--blue-light));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .top-nav .logo span { font-weight: 400; opacity: 0.7; -webkit-text-fill-color: var(--text-dim); }
+  .nav-links { display: flex; gap: 0.25rem; }
+  .nav-links a {
+    color: var(--text-dim); text-decoration: none; font-size: 0.82rem;
+    padding: 0.4rem 0.75rem; border-radius: 6px; transition: all 0.2s;
+    font-weight: 500;
+  }
+  .nav-links a:hover, .nav-links a.active { color: var(--text-bright); background: var(--blue-glow); }
+  .hamburger { display: none; background: none; border: none; color: var(--text); font-size: 1.5rem; cursor: pointer; }
+
+  /* ── LAYOUT ── */
+  main { max-width: 1100px; margin: 0 auto; padding: 100px 2rem 4rem; }
+
+  section { margin-bottom: 4rem; scroll-margin-top: 80px; }
+  section:last-child { margin-bottom: 2rem; }
+
+  h1 {
+    font-size: 3rem; font-weight: 800; letter-spacing: -0.03em;
+    line-height: 1.15; margin-bottom: 1rem;
+    background: linear-gradient(135deg, var(--text-bright), var(--teal));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  h2 {
+    font-size: 1.8rem; font-weight: 700; color: var(--text-bright);
+    margin-bottom: 1.25rem; letter-spacing: -0.02em;
+    padding-bottom: 0.75rem; border-bottom: 2px solid var(--teal);
+    display: inline-block;
+  }
+  h3 { font-size: 1.15rem; font-weight: 600; color: var(--teal); margin-bottom: 0.6rem; }
+  h4 { font-size: 0.95rem; font-weight: 600; color: var(--blue-light); margin-bottom: 0.4rem; text-transform: uppercase; letter-spacing: 0.04em; }
+
+  p { margin-bottom: 1rem; color: var(--text); }
+  .subtitle { font-size: 1.15rem; color: var(--text-dim); margin-bottom: 2rem; max-width: 700px; }
+  .lead { font-size: 1.05rem; color: var(--text); margin-bottom: 1.5rem; }
+
+  /* ── CARDS ── */
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+    transition: border-color 0.3s;
+  }
+  .card:hover { border-color: rgba(34, 211, 174, 0.25); }
+
+  .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
+  .card-grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
+
+  /* ── STATS ── */
+  .stat-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; margin: 1.5rem 0; }
+  .stat-box {
+    background: linear-gradient(135deg, var(--navy-light), var(--navy-mid));
+    border: 1px solid var(--border);
+    border-radius: 10px; padding: 1.25rem; text-align: center;
+  }
+  .stat-box .number {
+    font-size: 2rem; font-weight: 800; color: var(--teal);
+    line-height: 1.2;
+  }
+  .stat-box .number.blue { color: var(--blue-light); }
+  .stat-box .number.gold { color: var(--gold); }
+  .stat-box .label { font-size: 0.8rem; color: var(--text-dim); margin-top: 0.3rem; font-weight: 500; }
+
+  /* ── TABLES ── */
+  .table-wrap { overflow-x: auto; margin: 1rem 0; border-radius: 10px; border: 1px solid var(--border); }
+  table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+  th {
+    background: var(--navy-mid); color: var(--teal); font-weight: 600;
+    text-align: left; padding: 0.75rem 1rem; white-space: nowrap;
+    font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em;
+  }
+  td { padding: 0.65rem 1rem; border-top: 1px solid var(--border); color: var(--text); }
+  tr:hover td { background: rgba(45, 108, 223, 0.06); }
+
+  /* ── LISTS ── */
+  ul, ol { margin: 0.5rem 0 1rem 1.5rem; }
+  li { margin-bottom: 0.4rem; color: var(--text); }
+  li::marker { color: var(--teal); }
+
+  /* ── BADGES ── */
+  .badge {
+    display: inline-block; padding: 0.2rem 0.6rem; border-radius: 20px;
+    font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.03em;
+  }
+  .badge-green { background: rgba(34, 197, 94, 0.15); color: var(--green); }
+  .badge-blue { background: var(--blue-glow); color: var(--blue-light); }
+  .badge-gold { background: rgba(240, 185, 66, 0.15); color: var(--gold); }
+  .badge-red { background: rgba(239, 68, 68, 0.15); color: var(--red); }
+
+  /* ── CALLOUTS ── */
+  .callout {
+    border-left: 3px solid var(--teal);
+    background: rgba(34, 211, 174, 0.06);
+    padding: 1rem 1.25rem; border-radius: 0 8px 8px 0;
+    margin: 1.25rem 0;
+  }
+  .callout.blue { border-left-color: var(--blue); background: var(--blue-glow); }
+  .callout.gold { border-left-color: var(--gold); background: rgba(240, 185, 66, 0.06); }
+  .callout.red { border-left-color: var(--red); background: rgba(239, 68, 68, 0.06); }
+  .callout strong { color: var(--text-bright); }
+
+  /* ── PROGRESS BARS ── */
+  .progress-row { display: flex; align-items: center; gap: 0.75rem; margin: 0.5rem 0; }
+  .progress-label { font-size: 0.82rem; color: var(--text-dim); min-width: 140px; }
+  .progress-bar { flex: 1; height: 8px; background: var(--navy-mid); border-radius: 4px; overflow: hidden; }
+  .progress-fill { height: 100%; border-radius: 4px; transition: width 1s ease; }
+  .progress-fill.teal { background: linear-gradient(90deg, var(--teal-dark), var(--teal)); }
+  .progress-fill.blue { background: linear-gradient(90deg, var(--blue), var(--blue-light)); }
+  .progress-fill.gold { background: linear-gradient(90deg, #c4942a, var(--gold)); }
+  .progress-value { font-size: 0.82rem; color: var(--text-bright); min-width: 50px; text-align: right; font-weight: 600; }
+
+  /* ── ACCORDION ── */
+  .accordion { margin: 1rem 0; }
+  .accordion-item { border: 1px solid var(--border); border-radius: 8px; margin-bottom: 0.5rem; overflow: hidden; }
+  .accordion-header {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 0.9rem 1.2rem; cursor: pointer; background: var(--card-bg);
+    transition: background 0.2s; user-select: none;
+  }
+  .accordion-header:hover { background: var(--navy-mid); }
+  .accordion-header h3 { margin: 0; font-size: 0.95rem; }
+  .accordion-arrow { transition: transform 0.3s; color: var(--teal); font-size: 0.9rem; }
+  .accordion-item.open .accordion-arrow { transform: rotate(180deg); }
+  .accordion-body { max-height: 0; overflow: hidden; transition: max-height 0.4s ease; }
+  .accordion-body-inner { padding: 0 1.2rem 1.2rem; }
+
+  /* ── TABS ── */
+  .tab-container { margin: 1.5rem 0; }
+  .tab-buttons { display: flex; gap: 0.25rem; border-bottom: 1px solid var(--border); margin-bottom: 1rem; }
+  .tab-btn {
+    background: none; border: none; color: var(--text-dim);
+    padding: 0.6rem 1rem; cursor: pointer; font-size: 0.85rem;
+    font-weight: 500; border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+  }
+  .tab-btn:hover { color: var(--text); }
+  .tab-btn.active { color: var(--teal); border-bottom-color: var(--teal); }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* ── CALCULATOR ── */
+  .calc-container {
+    background: linear-gradient(135deg, var(--navy-light), var(--navy-mid));
+    border: 1px solid rgba(34, 211, 174, 0.2);
+    border-radius: 14px; padding: 2rem; margin: 1.5rem 0;
+  }
+  .calc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  .calc-input-group { margin-bottom: 1rem; }
+  .calc-input-group label {
+    display: block; font-size: 0.82rem; color: var(--text-dim);
+    margin-bottom: 0.4rem; font-weight: 500;
+  }
+  .calc-input-group input, .calc-input-group select {
+    width: 100%; padding: 0.6rem 0.9rem; background: var(--navy);
+    border: 1px solid var(--border); border-radius: 8px; color: var(--text-bright);
+    font-size: 0.95rem; outline: none; transition: border-color 0.2s;
+  }
+  .calc-input-group input:focus, .calc-input-group select:focus { border-color: var(--teal); }
+  .calc-result {
+    background: rgba(34, 211, 174, 0.08); border: 1px solid rgba(34, 211, 174, 0.2);
+    border-radius: 10px; padding: 1.5rem; margin-top: 1rem;
+  }
+  .calc-result-row { display: flex; justify-content: space-between; padding: 0.4rem 0; }
+  .calc-result-row .label { color: var(--text-dim); font-size: 0.88rem; }
+  .calc-result-row .value { color: var(--text-bright); font-weight: 700; font-size: 0.95rem; }
+  .calc-result-row .value.teal { color: var(--teal); }
+  .calc-result-row .value.gold { color: var(--gold); }
+  .calc-result-row.total { border-top: 1px solid var(--border); margin-top: 0.5rem; padding-top: 0.75rem; }
+
+  /* ── BAR CHART ── */
+  .bar-chart { display: flex; align-items: flex-end; gap: 1rem; height: 220px; padding: 1rem 0; margin: 1rem 0; }
+  .bar-group { display: flex; flex-direction: column; align-items: center; flex: 1; height: 100%; justify-content: flex-end; }
+  .bar {
+    width: 100%; max-width: 60px; border-radius: 6px 6px 0 0;
+    transition: height 1s ease; position: relative;
+  }
+  .bar.teal { background: linear-gradient(180deg, var(--teal), var(--teal-dark)); }
+  .bar.blue { background: linear-gradient(180deg, var(--blue-light), var(--blue)); }
+  .bar.gold { background: linear-gradient(180deg, var(--gold), #c4942a); }
+  .bar-label { font-size: 0.72rem; color: var(--text-dim); margin-top: 0.5rem; text-align: center; }
+  .bar-value { font-size: 0.75rem; color: var(--text-bright); font-weight: 600; margin-bottom: 0.3rem; }
+
+  /* ── TIMELINE ── */
+  .timeline { position: relative; margin: 2rem 0; padding-left: 2rem; }
+  .timeline::before {
+    content: ''; position: absolute; left: 7px; top: 0; bottom: 0;
+    width: 2px; background: linear-gradient(180deg, var(--teal), var(--blue), var(--gold));
+  }
+  .timeline-item { position: relative; margin-bottom: 1.5rem; }
+  .timeline-item::before {
+    content: ''; position: absolute; left: -2rem; top: 0.35rem;
+    width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--teal);
+    background: var(--navy);
+  }
+  .timeline-item .time { font-size: 0.78rem; color: var(--teal); font-weight: 600; text-transform: uppercase; }
+  .timeline-item p { margin: 0.25rem 0 0; font-size: 0.92rem; }
+
+  /* ── TOC ── */
+  .toc {
+    background: var(--card-bg); border: 1px solid var(--border);
+    border-radius: 12px; padding: 1.5rem 2rem; margin: 2rem 0;
+    columns: 2; column-gap: 2rem;
+  }
+  .toc a {
+    display: block; color: var(--text-dim); text-decoration: none;
+    font-size: 0.88rem; padding: 0.3rem 0; transition: color 0.2s;
+    break-inside: avoid;
+  }
+  .toc a:hover { color: var(--teal); }
+  .toc a .num { color: var(--blue-light); font-weight: 600; margin-right: 0.5rem; }
+
+  /* ── COMPARISON ── */
+  .compare-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin: 1rem 0; }
+  .compare-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 10px; padding: 1.25rem; }
+  .compare-card.highlight { border-color: var(--teal); background: rgba(34, 211, 174, 0.05); }
+  .compare-card h4 { margin-bottom: 0.75rem; }
+  .compare-card ul { margin-left: 1rem; font-size: 0.88rem; }
+  .compare-card .price { font-size: 1.3rem; font-weight: 800; color: var(--teal); margin: 0.5rem 0; }
+
+  /* ── FLOW DIAGRAM ── */
+  .flow-diagram {
+    display: flex; align-items: center; justify-content: center;
+    gap: 0; margin: 1.5rem 0; flex-wrap: wrap;
+  }
+  .flow-step {
+    background: var(--card-bg); border: 1px solid var(--border);
+    border-radius: 10px; padding: 0.9rem 1.2rem; text-align: center;
+    min-width: 140px;
+  }
+  .flow-step .icon { font-size: 1.5rem; margin-bottom: 0.3rem; }
+  .flow-step .step-title { font-size: 0.82rem; font-weight: 600; color: var(--teal); }
+  .flow-step .step-desc { font-size: 0.75rem; color: var(--text-dim); }
+  .flow-arrow { color: var(--blue-light); font-size: 1.3rem; padding: 0 0.5rem; }
+
+  /* ── HERO ── */
+  .hero { text-align: center; padding: 2rem 0 3rem; }
+  .hero h1 { font-size: 3.5rem; margin-bottom: 0.5rem; }
+  .hero .tagline {
+    font-size: 1.2rem; color: var(--text-dim); margin-bottom: 2rem;
+    max-width: 600px; margin-left: auto; margin-right: auto;
+  }
+  .hero-stats { display: flex; justify-content: center; gap: 3rem; flex-wrap: wrap; }
+  .hero-stat .number { font-size: 2.5rem; font-weight: 800; color: var(--teal); line-height: 1; }
+  .hero-stat .label { font-size: 0.8rem; color: var(--text-dim); }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center; padding: 2rem; color: var(--text-dim);
+    font-size: 0.8rem; border-top: 1px solid var(--border);
+    max-width: 1100px; margin: 0 auto;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .hamburger { display: block; }
+    .nav-links.open {
+      display: flex; flex-direction: column; position: absolute;
+      top: 64px; left: 0; right: 0; background: var(--navy);
+      border-bottom: 1px solid var(--border); padding: 1rem;
+    }
+    .hero h1 { font-size: 2.2rem; }
+    h1 { font-size: 2rem; }
+    h2 { font-size: 1.4rem; }
+    .toc { columns: 1; }
+    .calc-grid { grid-template-columns: 1fr; }
+    .hero-stats { gap: 1.5rem; }
+    main { padding: 80px 1rem 2rem; }
+  }
+
+  /* ── ANIMATIONS ── */
+  .fade-in { opacity: 0; transform: translateY(20px); transition: all 0.6s ease; }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="top-nav">
+  <div class="logo">ResFi <span>| Business Plan</span></div>
+  <div class="nav-links" id="navLinks">
+    <a href="#executive-summary">Summary</a>
+    <a href="#market">Market</a>
+    <a href="#product">Product</a>
+    <a href="#calculator">Calculator</a>
+    <a href="#student-loans">Student Loans</a>
+    <a href="#gtm">Go-to-Market</a>
+    <a href="#financials">Financials</a>
+    <a href="#risk">Risk</a>
+    <a href="#competitive">Competitive</a>
+    <a href="#regulatory">Regulatory</a>
+    <a href="#roadmap">Roadmap</a>
+    <a href="#funding">Funding</a>
+    <a href="specialties.html" style="color: var(--teal); border: 1px solid var(--teal); border-radius: 6px;">Specialty Pages</a>
+  </div>
+  <button class="hamburger" onclick="document.getElementById('navLinks').classList.toggle('open')">&#9776;</button>
+</nav>
+
+<main>
+
+<!-- ━━━ HERO ━━━ -->
+<section class="hero fade-in" id="top">
+  <h1>ResFi</h1>
+  <p class="tagline">Income bridge financing for physicians in training. Predictable borrowers, proven economics, massive underserved market.</p>
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <div class="number">145K+</div>
+      <div class="label">Residents & fellows entering training annually</div>
+    </div>
+    <div class="hero-stat">
+      <div class="number">$246K</div>
+      <div class="label">Average medical school debt at graduation</div>
+    </div>
+    <div class="hero-stat">
+      <div class="number">97%+</div>
+      <div class="label">Board certification pass rate</div>
+    </div>
+  </div>
+</section>
+
+<!-- TOC -->
+<div class="toc fade-in">
+  <a href="#executive-summary"><span class="num">01</span> Executive Summary</a>
+  <a href="#market"><span class="num">02</span> Market Opportunity</a>
+  <a href="#product"><span class="num">03</span> Product Design</a>
+  <a href="#calculator"><span class="num">04</span> Interactive Calculator</a>
+  <a href="#unit-economics"><span class="num">05</span> Unit Economics</a>
+  <a href="#student-loans"><span class="num">05b</span> Student Loans &amp; Default Data</a>
+  <a href="#gtm"><span class="num">06</span> Go-to-Market Strategy</a>
+  <a href="#financials"><span class="num">07</span> Financial Projections</a>
+  <a href="#risk"><span class="num">08</span> Risk Analysis</a>
+  <a href="#competitive"><span class="num">09</span> Competitive Landscape</a>
+  <a href="#regulatory"><span class="num">10</span> Regulatory & Legal</a>
+  <a href="#team"><span class="num">11</span> Team & Operations</a>
+  <a href="#roadmap"><span class="num">12</span> Execution Roadmap</a>
+  <a href="#funding"><span class="num">13</span> Funding Strategy</a>
+</div>
+
+<!-- ━━━ 01 EXECUTIVE SUMMARY ━━━ -->
+<section id="executive-summary" class="fade-in">
+  <h2>01 &mdash; Executive Summary</h2>
+
+  <div class="callout">
+    <strong>The Thesis:</strong> Physicians in residency and fellowship represent the most predictable high-income cohort in the U.S. economy. They earn $55&ndash;90K during 3&ndash;10 years of post-medical-school training, then step into careers paying $250K&ndash;700K+. ResFi bridges that income gap&mdash;providing supplemental capital during training years and recouping it during the attending years, when repayment capacity is enormous.
+  </div>
+
+  <p class="lead">The physician training pipeline is one of the few remaining scenarios in America where future income is near-certain. Match rates into residency are high, attrition is under 3%, and board certification pass rates exceed 95%. Yet no financial product is designed specifically to monetize this certainty by smoothing income across the training-to-practice transition.</p>
+
+  <div class="card-grid">
+    <div class="card">
+      <h3>The Problem</h3>
+      <p>Physicians spend 3&ndash;10 years in residency/fellowship earning a fraction of their future income. During this time they defer major life milestones&mdash;home purchases, family planning, retirement savings&mdash;while carrying $200K+ in student debt. Current options (IBR, PSLF, forbearance) manage existing debt but do nothing to bridge the income gap.</p>
+    </div>
+    <div class="card">
+      <h3>The Solution</h3>
+      <p>ResFi provides income bridge loans of $2,000&ndash;5,000/month during residency and fellowship. Repayment begins only after the physician reaches attending-level income, structured as fixed monthly payments over 5&ndash;8 years. The physician gets a higher quality of life during training; ResFi captures a predictable return backed by near-certain future cash flows.</p>
+    </div>
+  </div>
+
+  <div class="stat-row">
+    <div class="stat-box">
+      <div class="number">$8.5B+</div>
+      <div class="label">Estimated TAM (annual disbursements)</div>
+    </div>
+    <div class="stat-box">
+      <div class="number blue">&lt;3%</div>
+      <div class="label">Residency attrition rate</div>
+    </div>
+    <div class="stat-box">
+      <div class="number gold">6&ndash;9%</div>
+      <div class="label">Target net yield</div>
+    </div>
+    <div class="stat-box">
+      <div class="number">$25M</div>
+      <div class="label">Series A target raise</div>
+    </div>
+  </div>
+</section>
+
+<!-- ━━━ 02 MARKET OPPORTUNITY ━━━ -->
+<section id="market" class="fade-in">
+  <h2>02 &mdash; Market Opportunity</h2>
+
+  <h3>Market Sizing</h3>
+  <p>Approximately 145,000 new residents and fellows enter ACGME-accredited training programs each year. With ~190,000 total residents and fellows in training at any given time, and an average income gap of $150K&ndash;300K per year relative to their attending-level earnings, the addressable financing opportunity is enormous.</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Segment</th><th>Annual Entrants</th><th>Training Duration</th><th>Avg. Resident Salary</th><th>Avg. Attending Salary</th><th>Annual Income Gap</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Primary Care (IM, FM, Peds)</td><td>~45,000</td><td>3 years</td><td>$62K</td><td>$275K</td><td>$213K</td></tr>
+        <tr><td>Surgical Specialties</td><td>~18,000</td><td>5&ndash;7 years</td><td>$67K</td><td>$450K</td><td>$383K</td></tr>
+        <tr><td>Medical Subspecialties (Cards, GI, etc.)</td><td>~22,000</td><td>3 + 2&ndash;3 fellowship</td><td>$65K</td><td>$500K</td><td>$435K</td></tr>
+        <tr><td>Radiology, Anesthesia, EM</td><td>~15,000</td><td>4&ndash;5 years</td><td>$68K</td><td>$400K</td><td>$332K</td></tr>
+        <tr><td>Psychiatry, PM&R, Path</td><td>~12,000</td><td>4 years</td><td>$63K</td><td>$300K</td><td>$237K</td></tr>
+        <tr><td>Fellowships (all subspecialties)</td><td>~33,000</td><td>1&ndash;3 years</td><td>$72K</td><td>$400K+</td><td>$328K+</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="stat-row">
+    <div class="stat-box">
+      <div class="number">$8.5B</div>
+      <div class="label">TAM: Total Addressable Market (annual new originations at avg $60K/physician)</div>
+    </div>
+    <div class="stat-box">
+      <div class="number blue">$2.1B</div>
+      <div class="label">SAM: Serviceable Available Market (35% penetration-eligible)</div>
+    </div>
+    <div class="stat-box">
+      <div class="number gold">$210M</div>
+      <div class="label">SOM: Year 5 target (10% of SAM)</div>
+    </div>
+  </div>
+
+  <h3>Why Now?</h3>
+  <div class="card-grid">
+    <div class="card">
+      <h4>Student Debt Crisis</h4>
+      <p>Average medical school debt has risen to $246K (AAMC 2024). Federal IBR/PSLF programs are under political threat. Physicians are increasingly seeking private-market solutions.</p>
+    </div>
+    <div class="card">
+      <h4>Physician Shortage</h4>
+      <p>The AAMC projects a shortage of 37,800&ndash;124,000 physicians by 2034. Residency positions are expanding. More trainees = larger market.</p>
+    </div>
+    <div class="card">
+      <h4>Fintech Infrastructure</h4>
+      <p>Modern lending infrastructure (identity verification, income verification via Plaid, automated underwriting) makes it feasible to run a specialty lending operation with lean overhead.</p>
+    </div>
+    <div class="card">
+      <h4>Cultural Shift</h4>
+      <p>Younger physicians are less willing to accept the "delayed gratification" model. They want financial flexibility during training, not just after.</p>
+    </div>
+  </div>
+
+  <h3>The Income Gap Visualized</h3>
+  <p>A physician's lifetime earnings curve has a dramatic inflection point. ResFi captures value at the transition.</p>
+  <div class="card">
+    <div style="display: flex; gap: 2rem; flex-wrap: wrap;">
+      <div style="flex: 1; min-width: 250px;">
+        <h4>Without ResFi</h4>
+        <div class="bar-chart" style="height: 180px;">
+          <div class="bar-group">
+            <div class="bar-value">$65K</div>
+            <div class="bar teal" style="height: 18%;"></div>
+            <div class="bar-label">Residency<br>(3&ndash;7 yr)</div>
+          </div>
+          <div class="bar-group">
+            <div class="bar-value">$72K</div>
+            <div class="bar teal" style="height: 21%;"></div>
+            <div class="bar-label">Fellowship<br>(2&ndash;3 yr)</div>
+          </div>
+          <div class="bar-group">
+            <div class="bar-value">$350K</div>
+            <div class="bar blue" style="height: 95%;"></div>
+            <div class="bar-label">Attending<br>(Year 1&ndash;5)</div>
+          </div>
+          <div class="bar-group">
+            <div class="bar-value">$400K+</div>
+            <div class="bar blue" style="height: 100%;"></div>
+            <div class="bar-label">Attending<br>(Year 5+)</div>
+          </div>
+        </div>
+      </div>
+      <div style="flex: 1; min-width: 250px;">
+        <h4>With ResFi</h4>
+        <div class="bar-chart" style="height: 180px;">
+          <div class="bar-group">
+            <div class="bar-value">$95K</div>
+            <div class="bar teal" style="height: 28%;"></div>
+            <div class="bar-label">Residency<br>(+$30K/yr)</div>
+          </div>
+          <div class="bar-group">
+            <div class="bar-value">$102K</div>
+            <div class="bar teal" style="height: 30%;"></div>
+            <div class="bar-label">Fellowship<br>(+$30K/yr)</div>
+          </div>
+          <div class="bar-group">
+            <div class="bar-value">$305K</div>
+            <div class="bar gold" style="height: 80%;"></div>
+            <div class="bar-label">Attending<br>(repaying)</div>
+          </div>
+          <div class="bar-group">
+            <div class="bar-value">$400K+</div>
+            <div class="bar blue" style="height: 100%;"></div>
+            <div class="bar-label">Attending<br>(done repaying)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p style="font-size: 0.82rem; color: var(--text-dim); margin-top: 0.5rem;">Income is smoothed across the career arc. The physician gives up ~$45K/yr during early attending years but gains ~$30K/yr during training. Net present value is favorable due to time-value of money during peak spending years (late 20s&ndash;early 30s).</p>
+  </div>
+</section>
+
+<!-- ━━━ 03 PRODUCT DESIGN ━━━ -->
+<section id="product" class="fade-in">
+  <h2>03 &mdash; Product Design</h2>
+
+  <h3>Product Structure: The Income Bridge</h3>
+
+  <div class="callout">
+    <strong>Core Principle:</strong> Repayment is tied to a <em>training completion trigger</em>, not a calendar date. The borrower pays nothing until their ACGME-accredited training ends and they reach attending-level income&mdash;whether that takes 3 years or 10. If they extend into fellowship, the loan automatically extends with them.
+  </div>
+
+  <div class="flow-diagram">
+    <div class="flow-step">
+      <div class="icon">&#127891;</div>
+      <div class="step-title">Application</div>
+      <div class="step-desc">Verified residency match + med school completion</div>
+    </div>
+    <div class="flow-arrow">&rarr;</div>
+    <div class="flow-step">
+      <div class="icon">&#9989;</div>
+      <div class="step-title">Underwriting</div>
+      <div class="step-desc">Specialty, program tier, credit baseline</div>
+    </div>
+    <div class="flow-arrow">&rarr;</div>
+    <div class="flow-step">
+      <div class="icon">&#128176;</div>
+      <div class="step-title">Residency</div>
+      <div class="step-desc">Monthly disbursement throughout</div>
+    </div>
+    <div class="flow-arrow">&rarr;</div>
+    <div class="flow-step" style="border-color: rgba(34, 211, 174, 0.3);">
+      <div class="icon">&#128300;</div>
+      <div class="step-title">Fellowship?</div>
+      <div class="step-desc">Opt-in extension, tier reclassified</div>
+    </div>
+    <div class="flow-arrow">&rarr;</div>
+    <div class="flow-step">
+      <div class="icon">&#9202;</div>
+      <div class="step-title">Training Done</div>
+      <div class="step-desc">6-month grace period begins</div>
+    </div>
+    <div class="flow-arrow">&rarr;</div>
+    <div class="flow-step">
+      <div class="icon">&#128200;</div>
+      <div class="step-title">Repayment</div>
+      <div class="step-desc">Fixed monthly over 5&ndash;8 years</div>
+    </div>
+  </div>
+
+  <div class="tab-container">
+    <div class="tab-buttons">
+      <button class="tab-btn active" onclick="switchTab(event, 'tab-core')">Core Product</button>
+      <button class="tab-btn" onclick="switchTab(event, 'tab-tiers')">Tier Structure</button>
+      <button class="tab-btn" onclick="switchTab(event, 'tab-terms')">Terms & Pricing</button>
+      <button class="tab-btn" onclick="switchTab(event, 'tab-addons')">Add-On Products</button>
+    </div>
+
+    <div class="tab-panel active" id="tab-core">
+      <div class="card">
+        <h3>The ResFi Income Bridge</h3>
+        <ul>
+          <li><strong>Disbursement:</strong> $2,000&ndash;$5,000/month during the entire training period (residency + fellowship)</li>
+          <li><strong>Eligibility:</strong> Matched into an ACGME-accredited residency or fellowship program</li>
+          <li><strong>No payments until attending:</strong> Zero monthly payments for the entire duration of training. Interest accrues and capitalizes, but nothing is due until the borrower finishes their final training program.</li>
+          <li><strong>Training completion trigger:</strong> Repayment clock starts when the borrower&rsquo;s training status changes to attending/practicing&mdash;verified via employer or license check. Not a fixed calendar date.</li>
+          <li><strong>Grace period:</strong> 6 months after training completion before the first repayment is due</li>
+          <li><strong>Repayment:</strong> Fixed monthly payments over 5&ndash;8 years at the physician's election</li>
+          <li><strong>Early repayment:</strong> No prepayment penalties</li>
+          <li><strong>Hardship provisions:</strong> Deferment available for disability, serious illness, or involuntary program termination</li>
+        </ul>
+      </div>
+
+      <div class="card" style="margin-top: 1rem;">
+        <h3>Fellowship Extension</h3>
+        <p>If a borrower matches into fellowship after residency, the loan automatically extends. No renegotiation required&mdash;the training completion trigger simply moves to the end of fellowship.</p>
+        <div class="table-wrap" style="margin-top: 0.75rem;">
+          <table>
+            <thead>
+              <tr><th>Event</th><th>What Happens</th><th>Example</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Fellowship match</strong></td>
+                <td>Borrower notifies ResFi within 30 days. Loan is extended through fellowship. Tier is reclassified to the fellowship specialty (often upgrades to a higher tier).</td>
+                <td>IM resident (Tier 3, $1,750/mo) matches into Cardiology &rarr; reclassified to Tier 1 ($3,000&ndash;$5,000/mo)</td>
+              </tr>
+              <tr>
+                <td><strong>Continued disbursement</strong></td>
+                <td>Monthly supplement continues at the new tier rate during fellowship. Subject to the total disbursement cap for the final specialty.</td>
+                <td>3 yr residency at $1,750/mo + 3 yr fellowship at $3,000/mo = $171K total</td>
+              </tr>
+              <tr>
+                <td><strong>No fellowship</strong></td>
+                <td>Borrower finishes residency, becomes attending. Standard 6-month grace period, then repayment begins.</td>
+                <td>IM resident finishes &rarr; hospitalist at $310K &rarr; starts repaying</td>
+              </tr>
+              <tr>
+                <td><strong>Leaves training early</strong></td>
+                <td>If borrower voluntarily exits training (e.g., drops out of fellowship), the training completion trigger activates. 6-month grace period, then repayment begins at whatever income level they reach.</td>
+                <td>Fellow drops out after 1 year &rarr; works as general internist &rarr; repayment starts</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="font-size: 0.85rem; color: var(--text-dim); margin-top: 0.5rem;">The fellowship extension is a key differentiator. Physicians don&rsquo;t have to choose between taking the loan and keeping their options open. The product adapts to their training path, not the other way around.</p>
+      </div>
+    </div>
+
+    <div class="tab-panel" id="tab-tiers">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Tier</th><th>Specialties</th><th>Max Monthly</th><th>Max Total</th><th>APR Range</th><th>Risk Profile</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="badge badge-green">Tier 1</span></td>
+              <td>Orthopedics, Cards, GI, Derm, Plastics, Neurosurgery</td>
+              <td>$5,000</td>
+              <td>$300K</td>
+              <td>5.9&ndash;7.5%</td>
+              <td>Lowest &mdash; $400K&ndash;$700K+ attending income</td>
+            </tr>
+            <tr>
+              <td><span class="badge badge-blue">Tier 2</span></td>
+              <td>Radiology, Anesthesia, Urology, ENT, General Surgery</td>
+              <td>$4,000</td>
+              <td>$240K</td>
+              <td>6.5&ndash;8.0%</td>
+              <td>Low &mdash; $350K&ndash;$500K attending income</td>
+            </tr>
+            <tr>
+              <td><span class="badge badge-gold">Tier 3</span></td>
+              <td>Internal Medicine, EM, Psychiatry, OB/GYN, PM&R</td>
+              <td>$3,000</td>
+              <td>$150K</td>
+              <td>7.0&ndash;8.5%</td>
+              <td>Moderate &mdash; $250K&ndash;$400K attending income</td>
+            </tr>
+            <tr>
+              <td><span class="badge badge-red">Tier 4</span></td>
+              <td>Family Med, Pediatrics, Pathology</td>
+              <td>$2,500</td>
+              <td>$100K</td>
+              <td>7.5&ndash;9.0%</td>
+              <td>Higher &mdash; $200K&ndash;$300K attending income</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size: 0.85rem; color: var(--text-dim);">Tier assignment is based on matched specialty&mdash;the single strongest predictor of future income. Within tiers, APR is adjusted based on program rank, existing debt load, and credit history.</p>
+    </div>
+
+    <div class="tab-panel" id="tab-terms">
+      <div class="card-grid">
+        <div class="card">
+          <h4>Interest Rate</h4>
+          <p>Fixed APR of 5.9%&ndash;9.0% based on specialty tier and individual risk factors. Rates are locked at origination.</p>
+          <p style="font-size: 0.85rem; color: var(--text-dim);">Competitive with physician-specific private lenders (SoFi: 5.5&ndash;8.0%, Laurel Road: 5.25&ndash;7.75%) but for a fundamentally different product&mdash;new capital, not refinancing.</p>
+        </div>
+        <div class="card">
+          <h4>Origination Fee</h4>
+          <p>2&ndash;3% of total disbursement, deducted from the first disbursement. Covers underwriting, KYC, and servicing setup.</p>
+        </div>
+        <div class="card">
+          <h4>Repayment Structure</h4>
+          <p>Standard amortizing loan over 5&ndash;8 years (borrower's choice), beginning 6 months after the training completion trigger. Interest accrues and capitalizes during the entire training period (residency + fellowship). Longer repayment terms = lower monthly payment but higher total interest.</p>
+        </div>
+        <div class="card">
+          <h4>Loan Caps</h4>
+          <p>Total disbursement capped at 50% of the projected first-year attending salary for the borrower's <em>final</em> specialty. If a borrower upgrades tiers via fellowship (e.g., IM &rarr; Cardiology), the cap recalculates based on the fellowship specialty&rsquo;s attending income. Prevents over-leveraging regardless of tier.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="tab-panel" id="tab-addons">
+      <div class="card" style="margin-bottom: 1rem; border-color: rgba(34, 211, 174, 0.25); background: rgba(34, 211, 174, 0.04);">
+        <h3>Phase 2: ResFi Complete &mdash; Student Loan Consolidation</h3>
+        <p>When the physician becomes an attending and enters repayment, ResFi offers to refinance their existing student loans into a single consolidated payment alongside the bridge loan. One rate, one servicer, one relationship.</p>
+        <div class="table-wrap" style="margin: 0.75rem 0;">
+          <table>
+            <thead><tr><th>Feature</th><th>Details</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Trigger</strong></td><td>Offered at attending transition (when bridge repayment begins)</td></tr>
+              <tr><td><strong>Eligible debt</strong></td><td>Private student loans + federal loans (non-PSLF track only)</td></tr>
+              <tr><td><strong>PSLF protection</strong></td><td>Built-in PSLF eligibility check&mdash;borrowers on PSLF track are warned and federal loans are excluded. This is a regulatory requirement and an ethical obligation.</td></tr>
+              <tr><td><strong>Mechanics</strong></td><td>ResFi pays off existing lenders directly. Physician gets a single blended monthly payment covering bridge + student debt.</td></tr>
+              <tr><td><strong>Rate</strong></td><td>Blended APR across both products. Loyalty discount of 25&ndash;50bps for existing bridge borrowers.</td></tr>
+              <tr><td><strong>Revenue impact</strong></td><td>Increases average loan balance from ~$140K to ~$380K per borrower. 2.7x revenue per customer.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="font-size: 0.85rem; color: var(--text-dim);">This is the highest-value product extension. ResFi already has 3&ndash;7 years of payment history on the borrower&mdash;an underwriting advantage no other refinancer can match. And the bridge relationship makes the consolidation pitch frictionless: &ldquo;You already pay us, let&rsquo;s simplify the rest.&rdquo;</p>
+        <span class="badge badge-green">Year 2 launch &mdash; highest priority</span>
+      </div>
+
+      <div class="card-grid">
+        <div class="card">
+          <h3>Phase 2: ResFi Flex</h3>
+          <p>Income-share agreement (ISA) variant. Instead of fixed APR, the physician pays a fixed percentage of attending income (e.g., 8%) for a set period (e.g., 5 years). Upside: lower risk for borrower. Upside for ResFi: captures more value from high-earning specialties.</p>
+          <span class="badge badge-blue">Year 2&ndash;3 launch</span>
+        </div>
+        <div class="card">
+          <h3>Phase 2: ResFi Shield</h3>
+          <p>Bundled disability and life insurance, underwritten at resident rates and scaled to the loan amount. Protects both the physician and ResFi's portfolio. Partnership with a specialty insurer (e.g., Guardian or Principal).</p>
+          <span class="badge badge-blue">Year 2 launch</span>
+        </div>
+        <div class="card">
+          <h3>Phase 3: ResFi Wealth</h3>
+          <p>Financial planning and investment advisory for physicians transitioning to attending income. Captures the full lifecycle relationship. Revenue via AUM fees or subscription. Natural upsell from the bridge loan relationship.</p>
+          <span class="badge badge-gold">Year 3&ndash;4 launch</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ━━━ 04 INTERACTIVE CALCULATOR ━━━ -->
+<section id="calculator" class="fade-in">
+  <h2>04 &mdash; Interactive Calculator</h2>
+  <p>Model the economics for a hypothetical borrower. Adjust the inputs to see how the bridge loan works across different scenarios.</p>
+
+  <div class="calc-container">
+    <div class="calc-grid">
+      <div>
+        <div class="calc-input-group">
+          <label>Specialty Tier</label>
+          <select id="calcTier" onchange="updateCalc()">
+            <option value="1">Tier 1 &mdash; Surgical subspecialty ($450K+ attending)</option>
+            <option value="2">Tier 2 &mdash; Radiology / Anesthesia ($375K attending)</option>
+            <option value="3" selected>Tier 3 &mdash; Internal Med / EM ($300K attending)</option>
+            <option value="4">Tier 4 &mdash; Primary Care ($250K attending)</option>
+          </select>
+        </div>
+        <div class="calc-input-group">
+          <label>Monthly Disbursement During Training</label>
+          <input type="range" id="calcMonthly" min="1000" max="5000" step="250" value="2500" oninput="updateCalc()">
+          <div style="display: flex; justify-content: space-between; font-size: 0.78rem; color: var(--text-dim);">
+            <span>$1,000</span>
+            <span id="calcMonthlyVal" style="color: var(--teal); font-weight: 600;">$2,500/mo</span>
+            <span>$5,000</span>
+          </div>
+        </div>
+        <div class="calc-input-group">
+          <label>Training Duration (years)</label>
+          <input type="range" id="calcYears" min="3" max="10" step="1" value="5" oninput="updateCalc()">
+          <div style="display: flex; justify-content: space-between; font-size: 0.78rem; color: var(--text-dim);">
+            <span>3 yr</span>
+            <span id="calcYearsVal" style="color: var(--teal); font-weight: 600;">5 years</span>
+            <span>10 yr</span>
+          </div>
+        </div>
+        <div class="calc-input-group">
+          <label>Repayment Term (years after grace period)</label>
+          <input type="range" id="calcRepay" min="3" max="8" step="1" value="6" oninput="updateCalc()">
+          <div style="display: flex; justify-content: space-between; font-size: 0.78rem; color: var(--text-dim);">
+            <span>3 yr</span>
+            <span id="calcRepayVal" style="color: var(--teal); font-weight: 600;">6 years</span>
+            <span>8 yr</span>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="calc-result">
+          <h4 style="margin-bottom: 0.75rem;">Borrower Summary</h4>
+          <div class="calc-result-row">
+            <span class="label">Total Disbursed</span>
+            <span class="value teal" id="rTotalDisbursed">$150,000</span>
+          </div>
+          <div class="calc-result-row">
+            <span class="label">APR (fixed)</span>
+            <span class="value" id="rAPR">7.5%</span>
+          </div>
+          <div class="calc-result-row">
+            <span class="label">Origination Fee (2.5%)</span>
+            <span class="value" id="rOrigFee">$3,750</span>
+          </div>
+          <div class="calc-result-row">
+            <span class="label">Accrued Interest During Training</span>
+            <span class="value" id="rAccrued">$31,200</span>
+          </div>
+          <div class="calc-result-row">
+            <span class="label">Balance at Repayment Start</span>
+            <span class="value" id="rBalance">$181,200</span>
+          </div>
+          <div class="calc-result-row">
+            <span class="label">Monthly Repayment</span>
+            <span class="value gold" id="rMonthlyPayment">$3,120</span>
+          </div>
+          <div class="calc-result-row total">
+            <span class="label">Total Repaid</span>
+            <span class="value" id="rTotalRepaid">$224,640</span>
+          </div>
+          <div class="calc-result-row">
+            <span class="label">Total Interest + Fees Paid</span>
+            <span class="value" id="rTotalCost">$74,640</span>
+          </div>
+          <div class="calc-result-row" style="margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px solid var(--border);">
+            <span class="label">Repayment as % of Attending Income</span>
+            <span class="value teal" id="rIncomePercent">12.5%</span>
+          </div>
+        </div>
+        <div class="calc-result" style="margin-top: 0.75rem; background: rgba(45, 108, 223, 0.08); border-color: rgba(45, 108, 223, 0.2);">
+          <h4 style="margin-bottom: 0.75rem; color: var(--blue-light);">ResFi Revenue (per loan)</h4>
+          <div class="calc-result-row">
+            <span class="label">Origination Fee Revenue</span>
+            <span class="value" id="rOrigRev">$3,750</span>
+          </div>
+          <div class="calc-result-row">
+            <span class="label">Net Interest Income</span>
+            <span class="value" id="rInterestRev">$70,890</span>
+          </div>
+          <div class="calc-result-row total">
+            <span class="label">Total Revenue per Loan</span>
+            <span class="value teal" id="rTotalRev">$74,640</span>
+          </div>
+          <div class="calc-result-row">
+            <span class="label">Revenue / Disbursed (multiple)</span>
+            <span class="value gold" id="rMultiple">1.50x</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ━━━ 05 UNIT ECONOMICS ━━━ -->
+<section id="unit-economics" class="fade-in">
+  <h2>05 &mdash; Unit Economics</h2>
+
+  <div class="callout blue">
+    <strong>Key Insight:</strong> Because the borrower pool has near-zero attrition and very high future income certainty, the expected loss rate is dramatically lower than consumer lending (estimated 1.5&ndash;3% vs. 5&ndash;15% for typical personal loans). This allows ResFi to offer competitive rates while maintaining strong margins.
+  </div>
+
+  <h3>Per-Loan Economics (Base Case: Tier 3, $2,500/mo, 5yr training, 6yr repayment)</h3>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Line Item</th><th>Amount</th><th>Notes</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Total Disbursed</td><td><strong>$150,000</strong></td><td>$2,500/mo x 60 months</td></tr>
+        <tr><td>Origination Fee (2.5%)</td><td>$3,750</td><td>Collected upfront, deducted from first payment</td></tr>
+        <tr><td>Accrued Interest (during training + grace)</td><td>$35,400</td><td>7.5% APR on avg outstanding balance, capitalized</td></tr>
+        <tr><td>Balance at Repayment Start</td><td>$185,400</td><td>Principal + capitalized interest</td></tr>
+        <tr><td>Total Interest During Repayment</td><td>$46,800</td><td>Amortized over 72 months</td></tr>
+        <tr><td><strong>Total Revenue (interest + fees)</strong></td><td><strong>$85,950</strong></td><td>Origination + all interest</td></tr>
+        <tr><td>Cost of Capital (4% avg blended)</td><td>($39,600)</td><td>Warehouse line / ABS funding cost</td></tr>
+        <tr><td>Servicing Cost ($15/mo x 132 mo)</td><td>($1,980)</td><td>Training + repayment period</td></tr>
+        <tr><td>Expected Loss (2% of principal)</td><td>($3,000)</td><td>Conservative reserve</td></tr>
+        <tr><td>Customer Acquisition</td><td>($1,500)</td><td>Blended CAC across channels</td></tr>
+        <tr><td style="color: var(--teal); font-weight: 700;">Net Margin per Loan</td><td style="color: var(--teal); font-weight: 700;">$39,870</td><td style="color: var(--teal);">26.6% of total disbursed</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Sensitivity: Net Margin by Tier</h3>
+  <div class="card">
+    <div style="display: flex; gap: 1.5rem; flex-wrap: wrap;">
+      <div style="flex: 1; min-width: 200px;">
+        <div class="progress-row">
+          <span class="progress-label">Tier 1 (Surg Sub)</span>
+          <div class="progress-bar"><div class="progress-fill teal" style="width: 82%;"></div></div>
+          <span class="progress-value">32.1%</span>
+        </div>
+        <div class="progress-row">
+          <span class="progress-label">Tier 2 (Rad/Anes)</span>
+          <div class="progress-bar"><div class="progress-fill teal" style="width: 72%;"></div></div>
+          <span class="progress-value">28.4%</span>
+        </div>
+        <div class="progress-row">
+          <span class="progress-label">Tier 3 (IM/EM)</span>
+          <div class="progress-bar"><div class="progress-fill blue" style="width: 66%;"></div></div>
+          <span class="progress-value">26.6%</span>
+        </div>
+        <div class="progress-row">
+          <span class="progress-label">Tier 4 (Primary)</span>
+          <div class="progress-bar"><div class="progress-fill gold" style="width: 55%;"></div></div>
+          <span class="progress-value">22.8%</span>
+        </div>
+      </div>
+      <div style="flex: 1; min-width: 200px; font-size: 0.88rem; color: var(--text-dim);">
+        <p>Net margin is highest for Tier 1 because:</p>
+        <ul>
+          <li>Higher disbursement amounts = more interest income</li>
+          <li>Longer training = more accrued interest</li>
+          <li>Higher attending income = lower default probability</li>
+          <li>Fixed servicing costs spread over larger loans</li>
+        </ul>
+        <p>Even Tier 4 (primary care) maintains attractive margins due to the extremely low loss rate of the physician cohort.</p>
+      </div>
+    </div>
+  </div>
+
+  <h3>Revenue Per Doctor by Specialty</h3>
+  <p>Based on default loan parameters per tier (Tier 1: $3,000/mo, Tier 2: $2,500/mo, Tier 3: $1,750/mo, Tier 4: $1,500/mo) with a 6-year repayment term. Revenue = total interest earned above principal disbursed. Timeline = first disbursement through final repayment.</p>
+
+  <div class="tab-container">
+    <div class="tab-buttons">
+      <button class="tab-btn active" onclick="switchTab(event, 'tab-rev-surg')">Surgical</button>
+      <button class="tab-btn" onclick="switchTab(event, 'tab-rev-medsub')">Medical Subspecialties</button>
+      <button class="tab-btn" onclick="switchTab(event, 'tab-rev-rad')">Rad / Anes / Derm</button>
+      <button class="tab-btn" onclick="switchTab(event, 'tab-rev-mid')">EM / Psych / OB</button>
+      <button class="tab-btn" onclick="switchTab(event, 'tab-rev-primary')">Primary Care / Peds</button>
+    </div>
+
+    <div class="tab-panel active" id="tab-rev-surg">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Specialty</th><th>Tier</th><th>Training</th><th>Monthly</th><th>Disbursed</th><th>Revenue</th><th>Timeline</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Neurosurgery</td><td><span class="badge badge-green">T1</span></td><td>7 yr</td><td>$3,000</td><td>$252K</td><td style="color: var(--teal); font-weight: 700;">$120K</td><td>13.5 yr</td></tr>
+            <tr><td>Cardiothoracic Surgery</td><td><span class="badge badge-green">T1</span></td><td>7 yr</td><td>$3,000</td><td>$252K</td><td style="color: var(--teal); font-weight: 700;">$123K</td><td>13.5 yr</td></tr>
+            <tr><td>Orthopedic Surgery</td><td><span class="badge badge-green">T1</span></td><td>5 yr</td><td>$3,000</td><td>$180K</td><td style="color: var(--teal); font-weight: 700;">$74K</td><td>11.5 yr</td></tr>
+            <tr><td>Plastic Surgery (Integrated)</td><td><span class="badge badge-green">T1</span></td><td>6 yr</td><td>$3,000</td><td>$216K</td><td style="color: var(--teal); font-weight: 700;">$101K</td><td>12.5 yr</td></tr>
+            <tr><td>Vascular Surgery</td><td><span class="badge badge-green">T1</span></td><td>5 yr</td><td>$3,000</td><td>$180K</td><td style="color: var(--teal); font-weight: 700;">$77K</td><td>11.5 yr</td></tr>
+            <tr><td>General Surgery</td><td><span class="badge badge-blue">T2</span></td><td>5 yr</td><td>$2,500</td><td>$150K</td><td style="color: var(--teal); font-weight: 700;">$72K</td><td>11.5 yr</td></tr>
+            <tr><td>Urology</td><td><span class="badge badge-blue">T2</span></td><td>6 yr</td><td>$2,500</td><td>$180K</td><td style="color: var(--teal); font-weight: 700;">$89K</td><td>12.5 yr</td></tr>
+            <tr><td>ENT / Otolaryngology</td><td><span class="badge badge-blue">T2</span></td><td>5 yr</td><td>$2,500</td><td>$150K</td><td style="color: var(--teal); font-weight: 700;">$70K</td><td>11.5 yr</td></tr>
+            <tr><td>Surgical Oncology</td><td><span class="badge badge-blue">T2</span></td><td>7 yr</td><td>$2,500</td><td>$210K</td><td style="color: var(--teal); font-weight: 700;">$112K</td><td>13.5 yr</td></tr>
+            <tr><td>Transplant Surgery</td><td><span class="badge badge-blue">T2</span></td><td>7 yr</td><td>$2,500</td><td>$210K</td><td style="color: var(--teal); font-weight: 700;">$112K</td><td>13.5 yr</td></tr>
+            <tr><td>Pediatric Surgery</td><td><span class="badge badge-blue">T2</span></td><td>7 yr</td><td>$2,500</td><td>$210K</td><td style="color: var(--teal); font-weight: 700;">$116K</td><td>13.5 yr</td></tr>
+            <tr><td>Trauma / Acute Care Surgery</td><td><span class="badge badge-blue">T2</span></td><td>6 yr</td><td>$2,500</td><td>$180K</td><td style="color: var(--teal); font-weight: 700;">$94K</td><td>12.5 yr</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="tab-panel" id="tab-rev-medsub">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Specialty</th><th>Tier</th><th>Training</th><th>Monthly</th><th>Disbursed</th><th>Revenue</th><th>Timeline</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Interventional Cardiology</td><td><span class="badge badge-green">T1</span></td><td>7 yr</td><td>$3,000</td><td>$252K</td><td style="color: var(--teal); font-weight: 700;">$120K</td><td>13.5 yr</td></tr>
+            <tr><td>Electrophysiology</td><td><span class="badge badge-green">T1</span></td><td>7 yr</td><td>$3,000</td><td>$252K</td><td style="color: var(--teal); font-weight: 700;">$123K</td><td>13.5 yr</td></tr>
+            <tr><td>Interventional GI (ERCP)</td><td><span class="badge badge-green">T1</span></td><td>7 yr</td><td>$3,000</td><td>$252K</td><td style="color: var(--teal); font-weight: 700;">$123K</td><td>13.5 yr</td></tr>
+            <tr><td>General Cardiology</td><td><span class="badge badge-green">T1</span></td><td>6 yr</td><td>$3,000</td><td>$216K</td><td style="color: var(--teal); font-weight: 700;">$101K</td><td>12.5 yr</td></tr>
+            <tr><td>Gastroenterology</td><td><span class="badge badge-green">T1</span></td><td>6 yr</td><td>$3,000</td><td>$216K</td><td style="color: var(--teal); font-weight: 700;">$101K</td><td>12.5 yr</td></tr>
+            <tr><td>Hematology / Oncology</td><td><span class="badge badge-blue">T2</span></td><td>6 yr</td><td>$2,500</td><td>$180K</td><td style="color: var(--teal); font-weight: 700;">$92K</td><td>12.5 yr</td></tr>
+            <tr><td>Pulmonology / Critical Care</td><td><span class="badge badge-blue">T2</span></td><td>6 yr</td><td>$2,500</td><td>$180K</td><td style="color: var(--teal); font-weight: 700;">$94K</td><td>12.5 yr</td></tr>
+            <tr><td>Heart Failure / Transplant Cards</td><td><span class="badge badge-blue">T2</span></td><td>7 yr</td><td>$2,500</td><td>$210K</td><td style="color: var(--teal); font-weight: 700;">$116K</td><td>13.5 yr</td></tr>
+            <tr><td>Nephrology</td><td><span class="badge badge-gold">T3</span></td><td>5 yr</td><td>$1,750</td><td>$105K</td><td style="color: var(--teal); font-weight: 700;">$56K</td><td>11.5 yr</td></tr>
+            <tr><td>Rheumatology</td><td><span class="badge badge-gold">T3</span></td><td>5 yr</td><td>$1,750</td><td>$105K</td><td style="color: var(--teal); font-weight: 700;">$56K</td><td>11.5 yr</td></tr>
+            <tr><td>Allergy &amp; Immunology</td><td><span class="badge badge-gold">T3</span></td><td>5 yr</td><td>$1,750</td><td>$105K</td><td style="color: var(--teal); font-weight: 700;">$53K</td><td>11.5 yr</td></tr>
+            <tr><td>Endocrinology</td><td><span class="badge badge-gold">T3</span></td><td>5 yr</td><td>$1,750</td><td>$105K</td><td style="color: var(--teal); font-weight: 700;">$59K</td><td>11.5 yr</td></tr>
+            <tr><td>Infectious Disease</td><td><span class="badge badge-gold">T3</span></td><td>5 yr</td><td>$1,750</td><td>$105K</td><td style="color: var(--teal); font-weight: 700;">$59K</td><td>11.5 yr</td></tr>
+            <tr><td>Geriatric Medicine</td><td><span class="badge badge-red">T4</span></td><td>4 yr</td><td>$1,500</td><td>$72K</td><td style="color: var(--teal); font-weight: 700;">$38K</td><td>10.5 yr</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="tab-panel" id="tab-rev-rad">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Specialty</th><th>Tier</th><th>Training</th><th>Monthly</th><th>Disbursed</th><th>Revenue</th><th>Timeline</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Interventional Radiology</td><td><span class="badge badge-green">T1</span></td><td>6 yr</td><td>$3,000</td><td>$216K</td><td style="color: var(--teal); font-weight: 700;">$101K</td><td>12.5 yr</td></tr>
+            <tr><td>Dermatology</td><td><span class="badge badge-green">T1</span></td><td>4 yr</td><td>$3,000</td><td>$144K</td><td style="color: var(--teal); font-weight: 700;">$59K</td><td>10.5 yr</td></tr>
+            <tr><td>Mohs Surgery</td><td><span class="badge badge-green">T1</span></td><td>5 yr</td><td>$3,000</td><td>$180K</td><td style="color: var(--teal); font-weight: 700;">$77K</td><td>11.5 yr</td></tr>
+            <tr><td>Diagnostic Radiology</td><td><span class="badge badge-blue">T2</span></td><td>5 yr</td><td>$2,500</td><td>$150K</td><td style="color: var(--teal); font-weight: 700;">$72K</td><td>11.5 yr</td></tr>
+            <tr><td>Neuroradiology</td><td><span class="badge badge-blue">T2</span></td><td>6 yr</td><td>$2,500</td><td>$180K</td><td style="color: var(--teal); font-weight: 700;">$89K</td><td>12.5 yr</td></tr>
+            <tr><td>Radiation Oncology</td><td><span class="badge badge-blue">T2</span></td><td>5 yr</td><td>$2,500</td><td>$150K</td><td style="color: var(--teal); font-weight: 700;">$74K</td><td>11.5 yr</td></tr>
+            <tr><td>Anesthesiology</td><td><span class="badge badge-blue">T2</span></td><td>4 yr</td><td>$2,500</td><td>$120K</td><td style="color: var(--teal); font-weight: 700;">$54K</td><td>10.5 yr</td></tr>
+            <tr><td>Cardiac Anesthesiology</td><td><span class="badge badge-blue">T2</span></td><td>5 yr</td><td>$2,500</td><td>$150K</td><td style="color: var(--teal); font-weight: 700;">$70K</td><td>11.5 yr</td></tr>
+            <tr><td>Pain Medicine</td><td><span class="badge badge-blue">T2</span></td><td>5 yr</td><td>$2,500</td><td>$150K</td><td style="color: var(--teal); font-weight: 700;">$70K</td><td>11.5 yr</td></tr>
+            <tr><td>Ophthalmology</td><td><span class="badge badge-blue">T2</span></td><td>4 yr</td><td>$2,500</td><td>$120K</td><td style="color: var(--teal); font-weight: 700;">$54K</td><td>10.5 yr</td></tr>
+            <tr><td>Nuclear Medicine</td><td><span class="badge badge-gold">T3</span></td><td>5 yr</td><td>$1,750</td><td>$105K</td><td style="color: var(--teal); font-weight: 700;">$53K</td><td>11.5 yr</td></tr>
+            <tr><td>Dermatopathology</td><td><span class="badge badge-blue">T2</span></td><td>5 yr</td><td>$2,500</td><td>$150K</td><td style="color: var(--teal); font-weight: 700;">$72K</td><td>11.5 yr</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="tab-panel" id="tab-rev-mid">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Specialty</th><th>Tier</th><th>Training</th><th>Monthly</th><th>Disbursed</th><th>Revenue</th><th>Timeline</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Neuro-Interventional</td><td><span class="badge badge-green">T1</span></td><td>6 yr</td><td>$3,000</td><td>$216K</td><td style="color: var(--teal); font-weight: 700;">$101K</td><td>12.5 yr</td></tr>
+            <tr><td>Emergency Medicine</td><td><span class="badge badge-gold">T3</span></td><td>4 yr</td><td>$1,750</td><td>$84K</td><td style="color: var(--teal); font-weight: 700;">$39K</td><td>10.5 yr</td></tr>
+            <tr><td>Psychiatry</td><td><span class="badge badge-gold">T3</span></td><td>4 yr</td><td>$1,750</td><td>$84K</td><td style="color: var(--teal); font-weight: 700;">$41K</td><td>10.5 yr</td></tr>
+            <tr><td>Child &amp; Adolescent Psychiatry</td><td><span class="badge badge-gold">T3</span></td><td>5 yr</td><td>$1,750</td><td>$105K</td><td style="color: var(--teal); font-weight: 700;">$54K</td><td>11.5 yr</td></tr>
+            <tr><td>Neurology</td><td><span class="badge badge-gold">T3</span></td><td>4 yr</td><td>$1,750</td><td>$84K</td><td style="color: var(--teal); font-weight: 700;">$41K</td><td>10.5 yr</td></tr>
+            <tr><td>OB/GYN</td><td><span class="badge badge-gold">T3</span></td><td>4 yr</td><td>$1,750</td><td>$84K</td><td style="color: var(--teal); font-weight: 700;">$41K</td><td>10.5 yr</td></tr>
+            <tr><td>Maternal-Fetal Medicine</td><td><span class="badge badge-gold">T3</span></td><td>7 yr</td><td>$1,750</td><td>$147K</td><td style="color: var(--teal); font-weight: 700;">$86K</td><td>13.5 yr</td></tr>
+            <tr><td>Gynecologic Oncology</td><td><span class="badge badge-blue">T2</span></td><td>7 yr</td><td>$2,500</td><td>$210K</td><td style="color: var(--teal); font-weight: 700;">$118K</td><td>13.5 yr</td></tr>
+            <tr><td>Reproductive Endocrinology</td><td><span class="badge badge-blue">T2</span></td><td>7 yr</td><td>$2,500</td><td>$210K</td><td style="color: var(--teal); font-weight: 700;">$116K</td><td>13.5 yr</td></tr>
+            <tr><td>PM&amp;R</td><td><span class="badge badge-gold">T3</span></td><td>4 yr</td><td>$1,750</td><td>$84K</td><td style="color: var(--teal); font-weight: 700;">$43K</td><td>10.5 yr</td></tr>
+            <tr><td>Sports Medicine</td><td><span class="badge badge-gold">T3</span></td><td>5 yr</td><td>$1,750</td><td>$105K</td><td style="color: var(--teal); font-weight: 700;">$54K</td><td>11.5 yr</td></tr>
+            <tr><td>Sleep Medicine</td><td><span class="badge badge-gold">T3</span></td><td>5 yr</td><td>$1,750</td><td>$105K</td><td style="color: var(--teal); font-weight: 700;">$54K</td><td>11.5 yr</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="tab-panel" id="tab-rev-primary">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Specialty</th><th>Tier</th><th>Training</th><th>Monthly</th><th>Disbursed</th><th>Revenue</th><th>Timeline</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Internal Medicine (Hospitalist)</td><td><span class="badge badge-gold">T3</span></td><td>3 yr</td><td>$1,750</td><td>$63K</td><td style="color: var(--teal); font-weight: 700;">$28K</td><td>9.5 yr</td></tr>
+            <tr><td>Internal Medicine (Outpatient)</td><td><span class="badge badge-red">T4</span></td><td>3 yr</td><td>$1,500</td><td>$54K</td><td style="color: var(--teal); font-weight: 700;">$25K</td><td>9.5 yr</td></tr>
+            <tr><td>Family Medicine</td><td><span class="badge badge-red">T4</span></td><td>3 yr</td><td>$1,500</td><td>$54K</td><td style="color: var(--teal); font-weight: 700;">$26K</td><td>9.5 yr</td></tr>
+            <tr><td>Pediatrics (General)</td><td><span class="badge badge-red">T4</span></td><td>3 yr</td><td>$1,500</td><td>$54K</td><td style="color: var(--teal); font-weight: 700;">$27K</td><td>9.5 yr</td></tr>
+            <tr><td>Med-Peds</td><td><span class="badge badge-red">T4</span></td><td>4 yr</td><td>$1,500</td><td>$72K</td><td style="color: var(--teal); font-weight: 700;">$38K</td><td>10.5 yr</td></tr>
+            <tr><td>Pathology (AP/CP)</td><td><span class="badge badge-red">T4</span></td><td>4 yr</td><td>$1,500</td><td>$72K</td><td style="color: var(--teal); font-weight: 700;">$35K</td><td>10.5 yr</td></tr>
+            <tr><td>Neonatology</td><td><span class="badge badge-gold">T3</span></td><td>6 yr</td><td>$1,750</td><td>$126K</td><td style="color: var(--teal); font-weight: 700;">$71K</td><td>12.5 yr</td></tr>
+            <tr><td>Pediatric Cardiology</td><td><span class="badge badge-gold">T3</span></td><td>6 yr</td><td>$1,750</td><td>$126K</td><td style="color: var(--teal); font-weight: 700;">$70K</td><td>12.5 yr</td></tr>
+            <tr><td>Pediatric Hematology/Oncology</td><td><span class="badge badge-gold">T3</span></td><td>6 yr</td><td>$1,750</td><td>$126K</td><td style="color: var(--teal); font-weight: 700;">$73K</td><td>12.5 yr</td></tr>
+            <tr><td>Pediatric Critical Care</td><td><span class="badge badge-gold">T3</span></td><td>6 yr</td><td>$1,750</td><td>$126K</td><td style="color: var(--teal); font-weight: 700;">$71K</td><td>12.5 yr</td></tr>
+            <tr><td>Pediatric Endocrinology</td><td><span class="badge badge-red">T4</span></td><td>6 yr</td><td>$1,500</td><td>$108K</td><td style="color: var(--teal); font-weight: 700;">$68K</td><td>12.5 yr</td></tr>
+            <tr><td>Preventive Medicine</td><td><span class="badge badge-red">T4</span></td><td>3 yr</td><td>$1,500</td><td>$54K</td><td style="color: var(--teal); font-weight: 700;">$27K</td><td>9.5 yr</td></tr>
+            <tr><td>Hospice &amp; Palliative Medicine</td><td><span class="badge badge-red">T4</span></td><td>5 yr</td><td>$1,500</td><td>$90K</td><td style="color: var(--teal); font-weight: 700;">$52K</td><td>11.5 yr</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout">
+    <strong>Summary:</strong> Revenue per doctor ranges from <strong>$25K</strong> (IM Outpatient, 3yr training) to <strong>$123K</strong> (Cardiothoracic Surgery / Interventional GI, 7yr training). Weighted average across all specialties is approximately <strong>$72K per doctor</strong> over an average relationship of <strong>~11.7 years</strong>. The two biggest drivers are training length (more years = exponentially more accrued interest) and tier (higher monthly disbursement = more principal to earn on). See the <a href="specialties.html" style="color: var(--teal);">Specialty Pages</a> for interactive per-specialty calculators.
+  </div>
+</section>
+
+<!-- ━━━ 05b STUDENT LOANS & DEFAULT DATA ━━━ -->
+<section id="student-loans" class="fade-in">
+  <h2>05b &mdash; Student Loan Interaction &amp; Default Data</h2>
+
+  <h3>The Existing Debt Stack</h3>
+  <p class="lead">The average physician graduates with $246K in medical school debt (AAMC 2024). ResFi adds income bridge capital on top of that. Understanding how these debts interact is critical to product design and investor confidence.</p>
+
+  <div class="card-grid">
+    <div class="card">
+      <h3>PSLF Track (ResFi&rsquo;s Sweet Spot)</h3>
+      <p>Physicians at academic/nonprofit hospitals qualify for Public Service Loan Forgiveness after 120 qualifying payments (10 years). A 7-year surgical trainee is already 70% done with PSLF before becoming an attending.</p>
+      <ul>
+        <li>Federal loan payments during training: $0&ndash;300/mo (income-based)</li>
+        <li>Remaining PSLF payments as attending: 0&ndash;5 years</li>
+        <li>Federal loans are forgiven&mdash;ResFi is the only real debt</li>
+      </ul>
+      <span class="badge badge-green">Ideal borrower profile</span>
+    </div>
+    <div class="card">
+      <h3>Private Practice (Refinancers)</h3>
+      <p>Physicians going private practice typically refinance federal loans with SoFi/Laurel Road once they reach attending salary. Combined with ResFi, total debt service is higher but manageable.</p>
+      <ul>
+        <li>Refinanced student loan payment: ~$3,000&ndash;4,000/mo</li>
+        <li>ResFi bridge payment: ~$3,000/mo</li>
+        <li>Combined: $6,000&ndash;7,000/mo (18&ndash;22% of $400K income)</li>
+      </ul>
+      <span class="badge badge-blue">Viable with debt-service cap underwriting</span>
+    </div>
+    <div class="card">
+      <h3>Military / HPSP (No Student Debt)</h3>
+      <p>Military physicians had medical school covered via HPSP scholarship. Zero student debt, just service obligation. Clean ResFi borrowers.</p>
+      <ul>
+        <li>Student loan payment: $0</li>
+        <li>ResFi is the only debt</li>
+        <li>Smaller market but lowest risk</li>
+      </ul>
+      <span class="badge badge-gold">Niche but excellent credit profile</span>
+    </div>
+  </div>
+
+  <h3>Combined Debt Service Analysis</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Scenario</th><th>Student Loan Payment</th><th>ResFi Payment</th><th>Combined Monthly</th><th>% of $400K Salary</th><th>Risk Level</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>PSLF track (academic)</td><td>~$2,000/mo (IBR)</td><td>~$3,100/mo</td><td>$5,100</td><td>15.3%</td><td><span class="badge badge-green">Low</span></td></tr>
+        <tr><td>Refinanced (private practice)</td><td>~$3,500/mo</td><td>~$3,100/mo</td><td>$6,600</td><td>19.8%</td><td><span class="badge badge-blue">Moderate</span></td></tr>
+        <tr><td>Military / no student debt</td><td>$0</td><td>~$3,100/mo</td><td>$3,100</td><td>9.3%</td><td><span class="badge badge-green">Lowest</span></td></tr>
+        <tr><td>ResFi Complete (consolidated)</td><td colspan="2" style="text-align: center;">Single payment: ~$5,800/mo</td><td>$5,800</td><td>17.4%</td><td><span class="badge badge-green">Low (controlled)</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="font-size: 0.85rem; color: var(--text-dim);">Standard lending threshold for total debt service: 28&ndash;36% of gross income. Even the worst case (refinanced + ResFi, no consolidation) is well under 20%. Physicians have enormous repayment headroom.</p>
+
+  <h3>Physician Default Data</h3>
+  <div class="callout">
+    <strong>Physicians have the lowest default rate of virtually any lending cohort in existence.</strong> This is not an assumption&mdash;it is documented across multiple data sources spanning decades.
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Source</th><th>Default / Loss Rate</th><th>Cohort</th><th>Comparison</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>AAMC</td><td><strong>~1.0%</strong></td><td>Medical school graduates (federal loans)</td><td>vs. 10&ndash;15% all federal borrowers</td></tr>
+        <tr><td>SoFi</td><td><strong>&lt;0.5%</strong></td><td>Physician refi portfolio</td><td>Best-performing cohort in SoFi&rsquo;s book</td></tr>
+        <tr><td>Laurel Road / KeyBank</td><td><strong>&lt;1.0%</strong></td><td>Physician-specific lending</td><td>Outperforms all other professional segments</td></tr>
+        <tr><td>Navient</td><td><strong>~1.2%</strong></td><td>Physician segment (incl. residents)</td><td>Includes deferred borrowers still in training</td></tr>
+        <tr><td>Federal Reserve</td><td><strong>~1.8%</strong></td><td>All professional degree holders</td><td>Includes JD, DDS, MBA&mdash;MD is lowest</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Why Physicians Almost Never Default</h3>
+    <div class="card-grid">
+      <div class="card">
+        <h4>Near-100% Employment</h4>
+        <p>Physician shortage means there is always a job. Unemployment among practicing physicians is effectively 0%.</p>
+      </div>
+      <div class="card">
+        <h4>License at Stake</h4>
+        <p>Some states flag debt delinquency in medical licensing reviews. Defaulting can threaten the physician&rsquo;s ability to practice.</p>
+      </div>
+      <div class="card">
+        <h4>High Income Relative to Debt</h4>
+        <p>Even with $400K in total debt, a physician earning $350K+ has a debt-to-income ratio that most lenders dream of.</p>
+      </div>
+      <div class="card">
+        <h4>Professional Culture</h4>
+        <p>Medicine selects for conscientiousness and long-term thinking. Physicians are conditioned to delayed gratification over 10+ years of training.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>What Causes the Rare Default</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Cause</th><th>Frequency</th><th>ResFi Mitigation</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Disability or death</td><td>~60% of defaults</td><td>ResFi Shield (bundled disability/life insurance) covers the balance</td></tr>
+          <tr><td>Leaving medicine entirely</td><td>&lt;3% attrition</td><td>Screened in underwriting; hardship provisions allow restructuring</td></tr>
+          <tr><td>Substance abuse / license revocation</td><td>Rare</td><td>Monitoring via state licensing databases; early intervention</td></tr>
+          <tr><td>Catastrophic personal events</td><td>Rare</td><td>Hardship deferment; loan modification before default</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="callout blue">
+    <strong>ResFi&rsquo;s projected loss rate of 2% is deliberately conservative&mdash;roughly 2x the actual physician default rate.</strong> This builds in a margin of safety. If actual losses track to the historical 1&ndash;1.2%, net margins are 15&ndash;20% better than projected in the base case financials.
+  </div>
+</section>
+
+<!-- ━━━ 06 GO-TO-MARKET ━━━ -->
+<section id="gtm" class="fade-in">
+  <h2>06 &mdash; Go-to-Market Strategy</h2>
+
+  <h3>Channel Strategy</h3>
+  <p>Physician trainees are concentrated in a small number of known institutions and reachable through a well-defined set of channels. This is a targeted, not mass-market, GTM.</p>
+
+  <div class="accordion">
+    <div class="accordion-item">
+      <div class="accordion-header" onclick="toggleAccordion(this)">
+        <h3>1. Medical School & Residency Program Partnerships</h3>
+        <span class="accordion-arrow">&#9660;</span>
+      </div>
+      <div class="accordion-body">
+        <div class="accordion-body-inner">
+          <p><strong>Strategy:</strong> Partner directly with medical school financial aid offices and GME (Graduate Medical Education) offices at teaching hospitals. Get ResFi included in financial literacy programming and match day resources.</p>
+          <ul>
+            <li><strong>Target:</strong> Top 50 medical schools first (produce ~40% of all graduates)</li>
+            <li><strong>Approach:</strong> Offer free financial literacy workshops; ResFi is presented as one option, not hard-sold</li>
+            <li><strong>Economics:</strong> $0 CAC for direct partnerships; cost is BD team salaries</li>
+            <li><strong>Timeline:</strong> 6&ndash;12 months to establish first 10 partnerships</li>
+          </ul>
+          <div class="callout">
+            <strong>Key Insight:</strong> Match Day (March) and graduation (May&ndash;June) are the two highest-intent moments. All marketing/outreach should peak 60 days before Match Day.
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="accordion-item">
+      <div class="accordion-header" onclick="toggleAccordion(this)">
+        <h3>2. Medical Societies & Associations</h3>
+        <span class="accordion-arrow">&#9660;</span>
+      </div>
+      <div class="accordion-body">
+        <div class="accordion-body-inner">
+          <p><strong>Strategy:</strong> Partner with specialty-specific medical societies (AMA, ACS, ACC, AAN, etc.) and resident/fellow associations. Sponsor events, publish in newsletters, co-brand educational content.</p>
+          <ul>
+            <li><strong>AMA Resident Section:</strong> 45,000+ members, direct access</li>
+            <li><strong>Specialty societies:</strong> Each has a trainee section (e.g., ACC FIT, ASA Resident Section)</li>
+            <li><strong>White Coat Investor:</strong> #1 physician finance brand; sponsorship/partnership opportunity</li>
+            <li><strong>Physician finance communities:</strong> Reddit r/whitecoatinvestor (100K+ members), physician finance blogs</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="accordion-item">
+      <div class="accordion-header" onclick="toggleAccordion(this)">
+        <h3>3. Digital-First Acquisition</h3>
+        <span class="accordion-arrow">&#9660;</span>
+      </div>
+      <div class="accordion-body">
+        <div class="accordion-body-inner">
+          <p><strong>Strategy:</strong> Content marketing + targeted paid acquisition. Physicians are high-engagement digital consumers who research extensively before making financial decisions.</p>
+          <ul>
+            <li><strong>SEO/Content:</strong> "Residency financial planning," "physician income during training," "should I take out loans during residency" &mdash; high-intent, low-competition keywords</li>
+            <li><strong>Paid:</strong> Google Ads (physician finance keywords), Instagram/TikTok (medical trainee audience), LinkedIn (verified MDs)</li>
+            <li><strong>Referral program:</strong> $500 bonus per referred borrower who funds &mdash; physicians refer physicians</li>
+            <li><strong>Estimated blended CAC:</strong> $800&ndash;$1,500 per funded loan</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="accordion-item">
+      <div class="accordion-header" onclick="toggleAccordion(this)">
+        <h3>4. Employer/Hospital System Partnerships</h3>
+        <span class="accordion-arrow">&#9660;</span>
+      </div>
+      <div class="accordion-body">
+        <div class="accordion-body-inner">
+          <p><strong>Strategy:</strong> Offer ResFi as a benefits partner for hospital systems running residency programs. Frame it as a recruitment and retention tool.</p>
+          <ul>
+            <li>Hospital systems struggle to recruit residents to less desirable locations</li>
+            <li>ResFi as a benefit differentiates programs</li>
+            <li>Potential for hospital to subsidize the rate (employer-paid interest reduction)</li>
+            <li>Long-term: becomes a physician retention pipeline for the health system</li>
+          </ul>
+          <div class="callout gold">
+            <strong>Phase 2 Opportunity:</strong> Hospital systems could co-sign or guarantee loans for their residents, reducing ResFi's risk and the borrower's rate. Win-win-win.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h3>Beachhead Strategy</h3>
+  <div class="card">
+    <p><strong>Year 1 Focus:</strong> Launch in 3&ndash;5 states with the highest concentration of teaching hospitals (New York, California, Massachusetts, Texas, Pennsylvania). Target Tier 1 and Tier 2 specialties only&mdash;highest loan amounts, lowest risk, best unit economics.</p>
+    <p><strong>Why narrow:</strong> Lending regulations are state-specific. Launching in 5 states covers ~40% of all U.S. residency positions while keeping compliance manageable. Tier 1&ndash;2 borrowers allow ResFi to build a performing loan book quickly, which is critical for securing the first warehouse line.</p>
+  </div>
+</section>
+
+<!-- ━━━ 07 FINANCIAL PROJECTIONS ━━━ -->
+<section id="financials" class="fade-in">
+  <h2>07 &mdash; Financial Projections</h2>
+
+  <h3>5-Year Growth Model</h3>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Metric</th><th>Year 1</th><th>Year 2</th><th>Year 3</th><th>Year 4</th><th>Year 5</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>New Loans Originated</td><td>200</td><td>800</td><td>2,500</td><td>5,500</td><td>10,000</td></tr>
+        <tr><td>Avg Loan Size (total disbursement)</td><td>$100K</td><td>$110K</td><td>$115K</td><td>$120K</td><td>$120K</td></tr>
+        <tr><td>Annual Origination Volume</td><td>$20M</td><td>$88M</td><td>$288M</td><td>$660M</td><td>$1.2B</td></tr>
+        <tr><td>Cumulative Loans Outstanding</td><td>$20M</td><td>$108M</td><td>$396M</td><td>$1.06B</td><td>$2.26B</td></tr>
+        <tr><td>Revenue (interest + fees)</td><td>$1.5M</td><td>$8.2M</td><td>$32M</td><td>$78M</td><td>$165M</td></tr>
+        <tr><td>Operating Expenses</td><td>$4.5M</td><td>$9M</td><td>$18M</td><td>$30M</td><td>$48M</td></tr>
+        <tr><td>Net Income (Loss)</td><td style="color: var(--red);">($3.0M)</td><td style="color: var(--red);">($0.8M)</td><td style="color: var(--green);">$14M</td><td style="color: var(--green);">$48M</td><td style="color: var(--green);">$117M</td></tr>
+        <tr><td>Default Rate</td><td>0%*</td><td>0.5%</td><td>1.2%</td><td>1.8%</td><td>2.0%</td></tr>
+        <tr><td>Employees</td><td>15</td><td>35</td><td>70</td><td>120</td><td>180</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="font-size: 0.82rem; color: var(--text-dim);">*Year 1 default is 0% because no loans have entered repayment yet (all borrowers still in training). Defaults begin to appear in Year 2&ndash;3 as the earliest cohorts enter repayment. Revenue in early years is primarily origination fees + accruing interest (recognized but not yet collected).</p>
+
+  <h3>Revenue Composition Over Time</h3>
+  <div class="card">
+    <div class="bar-chart" style="height: 200px;">
+      <div class="bar-group">
+        <div class="bar-value">$1.5M</div>
+        <div class="bar teal" style="height: 3%;"></div>
+        <div class="bar-label">Y1</div>
+      </div>
+      <div class="bar-group">
+        <div class="bar-value">$8.2M</div>
+        <div class="bar teal" style="height: 10%;"></div>
+        <div class="bar-label">Y2</div>
+      </div>
+      <div class="bar-group">
+        <div class="bar-value">$32M</div>
+        <div class="bar blue" style="height: 30%;"></div>
+        <div class="bar-label">Y3</div>
+      </div>
+      <div class="bar-group">
+        <div class="bar-value">$78M</div>
+        <div class="bar blue" style="height: 60%;"></div>
+        <div class="bar-label">Y4</div>
+      </div>
+      <div class="bar-group">
+        <div class="bar-value">$165M</div>
+        <div class="bar gold" style="height: 100%;"></div>
+        <div class="bar-label">Y5</div>
+      </div>
+    </div>
+    <p style="font-size: 0.85rem; color: var(--text-dim);">Revenue accelerates as the loan book matures. Early years are origination-fee heavy; later years are interest-income heavy as repayments begin. This is the classic lending flywheel&mdash;each cohort's repayment funds the next cohort's disbursement.</p>
+  </div>
+
+  <h3>Path to Profitability</h3>
+  <div class="callout">
+    <strong>Breakeven expected in late Year 2 / early Year 3.</strong> The business is capital-intensive upfront (disbursing without collecting repayments for 3&ndash;5 years), but the J-curve is steep. Once the first cohorts enter repayment, revenue inflects sharply. By Year 5, the business generates $117M in net income on a $2.26B loan book&mdash;a 5.2% return on assets, competitive with the best specialty lenders.
+  </div>
+</section>
+
+<!-- ━━━ 08 RISK ANALYSIS ━━━ -->
+<section id="risk" class="fade-in">
+  <h2>08 &mdash; Risk Analysis</h2>
+
+  <h3>Risk Matrix</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Risk</th><th>Probability</th><th>Impact</th><th>Mitigation</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Borrower default</strong></td>
+          <td><span class="badge badge-green">Low</span></td>
+          <td><span class="badge badge-gold">Medium</span></td>
+          <td>Specialty-based underwriting; only lend to matched residents; disability insurance requirement; hardship deferment vs. default</td>
+        </tr>
+        <tr>
+          <td><strong>Specialty switching</strong> (to lower-paying specialty)</td>
+          <td><span class="badge badge-green">Low</span></td>
+          <td><span class="badge badge-green">Low</span></td>
+          <td>Switching specialties mid-residency is rare (&lt;3%). Even after switching, the physician still becomes an attending. Loan terms adjust per new specialty.</td>
+        </tr>
+        <tr>
+          <td><strong>Training abandonment</strong></td>
+          <td><span class="badge badge-green">Very Low</span></td>
+          <td><span class="badge badge-red">High</span></td>
+          <td>Residency attrition is &lt;3%. Background screening flags at-risk applicants. Insurance product covers catastrophic scenarios.</td>
+        </tr>
+        <tr>
+          <td><strong>Physician income compression</strong></td>
+          <td><span class="badge badge-gold">Medium</span></td>
+          <td><span class="badge badge-gold">Medium</span></td>
+          <td>Physician salaries have grown 2&ndash;4% annually for decades. Even in a compression scenario, attending incomes far exceed repayment requirements. Loan caps at 50% of projected income provide buffer.</td>
+        </tr>
+        <tr>
+          <td><strong>Interest rate environment</strong></td>
+          <td><span class="badge badge-gold">Medium</span></td>
+          <td><span class="badge badge-gold">Medium</span></td>
+          <td>Fixed-rate loans to borrowers; manage ALM risk via interest rate swaps on warehouse lines. ABS securitization locks in funding costs.</td>
+        </tr>
+        <tr>
+          <td><strong>Regulatory change</strong></td>
+          <td><span class="badge badge-gold">Medium</span></td>
+          <td><span class="badge badge-red">High</span></td>
+          <td>Consumer lending regulation is well-established but evolving. Proactive compliance program; engage DC lobbyists early; structure as a traditional loan (not ISA) to avoid novel regulatory frameworks.</td>
+        </tr>
+        <tr>
+          <td><strong>Capital markets disruption</strong></td>
+          <td><span class="badge badge-green">Low</span></td>
+          <td><span class="badge badge-red">High</span></td>
+          <td>Diversify funding sources (warehouse lines from multiple lenders, ABS market, bank partnerships). Physician loans are viewed favorably by institutional investors due to low default rates.</td>
+        </tr>
+        <tr>
+          <td><strong>Competitive entry</strong></td>
+          <td><span class="badge badge-red">High</span></td>
+          <td><span class="badge badge-gold">Medium</span></td>
+          <td>First-mover advantage in brand trust. Physician-specific underwriting models are hard to replicate without data. Institutional partnerships create switching costs. Network effects from referral program.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Default Rate Benchmarking</h3>
+  <div class="card">
+    <div class="progress-row">
+      <span class="progress-label">ResFi (projected)</span>
+      <div class="progress-bar"><div class="progress-fill teal" style="width: 13%;"></div></div>
+      <span class="progress-value">1.5&ndash;2.5%</span>
+    </div>
+    <div class="progress-row">
+      <span class="progress-label">SoFi (physician refi)</span>
+      <div class="progress-bar"><div class="progress-fill blue" style="width: 20%;"></div></div>
+      <span class="progress-value">~3%</span>
+    </div>
+    <div class="progress-row">
+      <span class="progress-label">Private student loans</span>
+      <div class="progress-bar"><div class="progress-fill gold" style="width: 35%;"></div></div>
+      <span class="progress-value">5&ndash;7%</span>
+    </div>
+    <div class="progress-row">
+      <span class="progress-label">Personal loans (prime)</span>
+      <div class="progress-bar"><div class="progress-fill gold" style="width: 50%;"></div></div>
+      <span class="progress-value">8&ndash;12%</span>
+    </div>
+    <div class="progress-row">
+      <span class="progress-label">Personal loans (subprime)</span>
+      <div class="progress-bar"><div class="progress-fill gold" style="width: 90%;"></div></div>
+      <span class="progress-value">15&ndash;25%</span>
+    </div>
+    <p style="font-size: 0.85rem; color: var(--text-dim); margin-top: 0.5rem;">Physician default rates are structurally lower than nearly any other lending cohort. The combination of high future income certainty, professional licensure (incentive to maintain good standing), and low attrition rates makes this an exceptionally safe credit profile.</p>
+  </div>
+
+  <h3>Stress Scenarios</h3>
+  <div class="card-grid">
+    <div class="card">
+      <h4>Bear Case</h4>
+      <p>5% default rate, 20% slower origination, 200bps higher funding costs. Result: breakeven extends to Year 4, Year 5 net income drops to $45M. Business is still viable but less attractive to equity investors.</p>
+    </div>
+    <div class="card">
+      <h4>Base Case</h4>
+      <p>2% default rate, projections as modeled. Breakeven in Year 2&ndash;3, $117M net income in Year 5. Strong returns for early equity investors.</p>
+    </div>
+    <div class="card">
+      <h4>Bull Case</h4>
+      <p>1% default rate, hospital system partnerships accelerate origination by 30%, ABS market prices physician loans at 50bps tighter. Year 5 net income exceeds $180M. IPO or strategic acquisition candidate.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ━━━ 09 COMPETITIVE LANDSCAPE ━━━ -->
+<section id="competitive" class="fade-in">
+  <h2>09 &mdash; Competitive Landscape</h2>
+
+  <p class="lead">No one is doing exactly what ResFi does. Existing players either refinance existing debt or offer traditional personal loans. None are purpose-built to bridge the training-to-attending income gap.</p>
+
+  <div class="compare-grid">
+    <div class="compare-card highlight">
+      <h4>ResFi</h4>
+      <div class="price">Income Bridge</div>
+      <ul>
+        <li>New capital during training</li>
+        <li>Specialty-based underwriting</li>
+        <li>No payments during residency</li>
+        <li>Physician-specific product</li>
+        <li>Full lifecycle relationship</li>
+      </ul>
+    </div>
+    <div class="compare-card">
+      <h4>SoFi / Laurel Road</h4>
+      <div class="price">Refi Only</div>
+      <ul>
+        <li>Refinances existing student debt</li>
+        <li>Doesn't provide new capital</li>
+        <li>Generic physician rate discount</li>
+        <li>Payments begin immediately</li>
+        <li>No training-specific features</li>
+      </ul>
+    </div>
+    <div class="compare-card">
+      <h4>Federal IBR / PSLF</h4>
+      <div class="price">Debt Management</div>
+      <ul>
+        <li>Manages existing federal loans</li>
+        <li>Politically vulnerable programs</li>
+        <li>Doesn't bridge income gap</li>
+        <li>Complex, confusing eligibility</li>
+        <li>Forgiveness after 10&ndash;25 years</li>
+      </ul>
+    </div>
+    <div class="compare-card">
+      <h4>Personal Loans / Credit Cards</h4>
+      <div class="price">Expensive & Generic</div>
+      <ul>
+        <li>High APRs (12&ndash;24%+)</li>
+        <li>Low approval amounts for residents</li>
+        <li>Not tailored to physician timeline</li>
+        <li>Immediate repayment required</li>
+        <li>Damages credit during training</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Competitive Moats</h3>
+  <div class="card">
+    <ol>
+      <li><strong>Proprietary underwriting model:</strong> ResFi's specialty-tier model is built on physician-specific data (match rates, board pass rates, specialty income curves, attrition by program). This data advantage compounds with every cohort.</li>
+      <li><strong>Institutional relationships:</strong> Medical school and residency program partnerships are exclusive or limited&mdash;once ResFi is the "official" partner, competitors face a barrier to entry.</li>
+      <li><strong>Brand trust in physician community:</strong> Physicians are a tight-knit community. Once ResFi is known as "the company that helps residents," word-of-mouth within cohorts and across programs becomes the primary growth engine.</li>
+      <li><strong>Lifecycle lock-in:</strong> The bridge loan is the beginning of a relationship that extends into insurance, wealth management, and practice financing. High switching costs once the physician is in the ecosystem.</li>
+      <li><strong>Data moat:</strong> Every cohort provides more data on repayment behavior by specialty, program, and geography. This enables tighter pricing and lower losses over time, creating a durable cost advantage.</li>
+    </ol>
+  </div>
+</section>
+
+<!-- ━━━ 10 REGULATORY & LEGAL ━━━ -->
+<section id="regulatory" class="fade-in">
+  <h2>10 &mdash; Regulatory & Legal</h2>
+
+  <div class="callout red">
+    <strong>Critical:</strong> ResFi is a lending business. Every aspect of the product&mdash;marketing, underwriting, pricing, servicing, collections&mdash;is subject to federal and state consumer lending regulations. Compliance is existential, not optional.
+  </div>
+
+  <h3>Regulatory Framework</h3>
+  <div class="accordion">
+    <div class="accordion-item">
+      <div class="accordion-header" onclick="toggleAccordion(this)">
+        <h3>Federal Regulations</h3>
+        <span class="accordion-arrow">&#9660;</span>
+      </div>
+      <div class="accordion-body">
+        <div class="accordion-body-inner">
+          <ul>
+            <li><strong>Truth in Lending Act (TILA):</strong> Requires clear disclosure of APR, fees, total cost of borrowing, and repayment terms. All ResFi loan documents must comply.</li>
+            <li><strong>Equal Credit Opportunity Act (ECOA):</strong> Prohibits discrimination in lending. Specialty-based pricing must be demonstrably non-discriminatory (tied to income, not demographics).</li>
+            <li><strong>Fair Debt Collection Practices Act (FDCPA):</strong> Governs collection activities if a borrower defaults.</li>
+            <li><strong>Dodd-Frank / CFPB:</strong> Consumer Financial Protection Bureau oversight. Once ResFi exceeds $10B in assets, direct CFPB supervision applies. Below that threshold, state-level supervision is primary.</li>
+            <li><strong>SCRA / MLA:</strong> Servicemembers Civil Relief Act protections may apply to military physicians in residency (e.g., HPSP scholars).</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="accordion-item">
+      <div class="accordion-header" onclick="toggleAccordion(this)">
+        <h3>State Licensing</h3>
+        <span class="accordion-arrow">&#9660;</span>
+      </div>
+      <div class="accordion-body">
+        <div class="accordion-body-inner">
+          <p>Consumer lending requires state-by-state licensing in most jurisdictions. Key considerations:</p>
+          <ul>
+            <li><strong>Beachhead states (Year 1):</strong> NY, CA, MA, TX, PA &mdash; all require consumer lending licenses. Application timelines: 60&ndash;180 days.</li>
+            <li><strong>Bank partnership model:</strong> Alternative to direct licensing. Partner with a chartered bank that "rents" its charter for origination. ResFi purchases loans immediately after origination. Faster to launch but reduces margin (bank takes 25&ndash;50bps).</li>
+            <li><strong>Usury limits:</strong> Vary by state. ResFi's 5.9&ndash;9.0% APR is well below usury caps in all target states (typically 16&ndash;36%).</li>
+            <li><strong>NMLS registration:</strong> Nationwide Multistate Licensing System registration required for all states.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="accordion-item">
+      <div class="accordion-header" onclick="toggleAccordion(this)">
+        <h3>Product Structure Considerations</h3>
+        <span class="accordion-arrow">&#9660;</span>
+      </div>
+      <div class="accordion-body">
+        <div class="accordion-body-inner">
+          <ul>
+            <li><strong>Loan vs. ISA:</strong> ResFi's core product is structured as a traditional installment loan&mdash;not an Income Share Agreement. ISAs face emerging regulatory uncertainty (some states classify them as loans anyway; others have proposed bans). Fixed-rate loans are a known regulatory quantity.</li>
+            <li><strong>ResFi Flex (ISA variant):</strong> Will require careful state-by-state legal analysis before launch. Some states (e.g., CA, CO) have passed ISA-specific legislation. Others have not addressed ISAs, creating legal ambiguity.</li>
+            <li><strong>Specialty-based pricing:</strong> Must be defensible as a legitimate credit-risk factor. ResFi should maintain detailed actuarial documentation showing the correlation between specialty and default risk. Analogous to how auto lenders price based on vehicle type.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="accordion-item">
+      <div class="accordion-header" onclick="toggleAccordion(this)">
+        <h3>Compliance Infrastructure</h3>
+        <span class="accordion-arrow">&#9660;</span>
+      </div>
+      <div class="accordion-body">
+        <div class="accordion-body-inner">
+          <ul>
+            <li><strong>Chief Compliance Officer:</strong> Hire within first 10 employees. Non-negotiable.</li>
+            <li><strong>Outside counsel:</strong> Retain a firm with specialty lending experience (e.g., Venable, Ballard Spahr, or Hudson Cook).</li>
+            <li><strong>Compliance management system:</strong> SOPs for marketing review, underwriting documentation, servicing, and collections.</li>
+            <li><strong>Fair lending testing:</strong> Annual disparate impact analysis on pricing decisions to ensure specialty-based tiers are not proxy discrimination.</li>
+            <li><strong>BSA/AML:</strong> Bank Secrecy Act compliance&mdash;KYC, suspicious activity monitoring, CTR filing. Less of a concern for physician loans but still required.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h3>Legal Entity Structure</h3>
+  <div class="card">
+    <p><strong>Recommended structure:</strong></p>
+    <ul>
+      <li><strong>ResFi, Inc.</strong> &mdash; Delaware C-Corp (parent company, holds licenses, raises equity)</li>
+      <li><strong>ResFi Lending, LLC</strong> &mdash; Origination entity (state-licensed or bank-partner origination)</li>
+      <li><strong>ResFi SPV I, LLC</strong> &mdash; Special purpose vehicle for warehouse line / ABS securitization</li>
+      <li>Separate SPVs for each securitization tranche (standard lending structure)</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ━━━ 11 TEAM & OPERATIONS ━━━ -->
+<section id="team" class="fade-in">
+  <h2>11 &mdash; Team & Operations</h2>
+
+  <h3>Founding Team Requirements</h3>
+  <div class="card-grid">
+    <div class="card">
+      <h4>CEO / Co-Founder</h4>
+      <p>Vision, fundraising, partnerships. Ideally has personal connection to physician training (physician spouse, former pre-med, healthcare background). Must be comfortable navigating both fintech and healthcare worlds.</p>
+    </div>
+    <div class="card">
+      <h4>CTO / Co-Founder</h4>
+      <p>Platform engineering. Needs experience building lending infrastructure&mdash;loan origination systems, servicing platforms, underwriting models. Fintech background preferred (LendingClub, Upstart, SoFi alumni).</p>
+    </div>
+    <div class="card">
+      <h4>Head of Credit / Risk</h4>
+      <p>Underwriting model development. Needs deep experience in consumer lending credit models. Physician-specific data science is the competitive advantage&mdash;this hire is critical.</p>
+    </div>
+    <div class="card">
+      <h4>Head of Compliance</h4>
+      <p>Consumer lending regulatory expertise across multiple states. Previous experience at a licensed lender or CFPB. Must be hired before first loan is originated.</p>
+    </div>
+  </div>
+
+  <h3>Organizational Growth</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Function</th><th>Year 1</th><th>Year 2</th><th>Year 3</th><th>Year 5</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Leadership</td><td>4</td><td>6</td><td>8</td><td>12</td></tr>
+        <tr><td>Engineering</td><td>4</td><td>10</td><td>20</td><td>45</td></tr>
+        <tr><td>Credit / Underwriting</td><td>2</td><td>5</td><td>10</td><td>25</td></tr>
+        <tr><td>Sales / BD / Partnerships</td><td>2</td><td>6</td><td>12</td><td>30</td></tr>
+        <tr><td>Operations / Servicing</td><td>1</td><td>4</td><td>12</td><td>40</td></tr>
+        <tr><td>Compliance / Legal</td><td>2</td><td>4</td><td>8</td><td>18</td></tr>
+        <tr><td>Marketing</td><td>0</td><td>2</td><td>5</td><td>10</td></tr>
+        <tr><td><strong>Total</strong></td><td><strong>15</strong></td><td><strong>37</strong></td><td><strong>75</strong></td><td><strong>180</strong></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Technology Stack</h3>
+  <div class="card">
+    <ul>
+      <li><strong>Loan Origination System (LOS):</strong> Build custom on top of Blend or Encompass APIs, or purpose-build with a modern fintech stack. Must handle the unique ResFi product structure (deferred repayment, specialty-based pricing).</li>
+      <li><strong>Loan Management/Servicing:</strong> Partner with a loan servicer initially (e.g., LoanPro, Peach Finance). Bring in-house at scale (Year 3+).</li>
+      <li><strong>Identity / Income Verification:</strong> Plaid (income verification), Persona or Alloy (identity verification), NRMP Match API (residency match verification).</li>
+      <li><strong>Underwriting Engine:</strong> Custom ML model incorporating specialty data, program rankings, existing debt, credit bureau data, and cohort performance.</li>
+      <li><strong>Customer Portal:</strong> Web app for application, document upload, loan status, repayment management. Mobile-first design (residents live on their phones).</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ━━━ 12 EXECUTION ROADMAP ━━━ -->
+<section id="roadmap" class="fade-in">
+  <h2>12 &mdash; Execution Roadmap</h2>
+
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="time">Months 0&ndash;3: Foundation</div>
+      <p>Incorporate. Hire founding team (CTO, Head of Credit, Head of Compliance). Retain lending counsel. Begin state licensing applications in beachhead states. Build v0 underwriting model. Establish bank partnership for initial origination.</p>
+    </div>
+    <div class="timeline-item">
+      <div class="time">Months 3&ndash;6: Build</div>
+      <p>Build MVP loan origination platform. Develop borrower portal. Integrate identity/income verification APIs. Complete underwriting model v1. Begin warehouse line negotiations. Secure first medical school partnerships (target 3&ndash;5).</p>
+    </div>
+    <div class="timeline-item">
+      <div class="time">Months 6&ndash;9: Beta Launch</div>
+      <p>Originate first 20&ndash;50 loans (beta cohort). Test full lifecycle from application to disbursement. Refine underwriting model with real application data. Close warehouse line ($20&ndash;50M initial capacity).</p>
+    </div>
+    <div class="timeline-item">
+      <div class="time">Months 9&ndash;12: Scale</div>
+      <p>Public launch timed to Match Day cycle (January&ndash;March). Ramp origination to 200 loans by end of Year 1. Launch digital marketing. Expand to 10+ medical school partnerships. First referral program cohort.</p>
+    </div>
+    <div class="timeline-item">
+      <div class="time">Year 2: Growth</div>
+      <p>Expand to 15+ states. Launch Tier 3 and Tier 4 products. Introduce ResFi Shield (insurance). Scale to 800 loans. Begin exploring ABS securitization. Grow warehouse line to $100M+.</p>
+    </div>
+    <div class="timeline-item">
+      <div class="time">Year 3: Maturity</div>
+      <p>Nationwide licensing complete. First ABS issuance. Launch ResFi Flex (ISA variant). First repayment cohort data proves out the model. 2,500 loans/year. Hospital system partnership pilot.</p>
+    </div>
+    <div class="timeline-item">
+      <div class="time">Years 4&ndash;5: Dominance</div>
+      <p>Market leader in physician training finance. 10,000+ loans/year. Launch ResFi Wealth (financial planning). IPO preparation or strategic acquisition discussions. $2B+ loan book.</p>
+    </div>
+  </div>
+
+  <div class="callout gold">
+    <strong>Critical Path Dependencies:</strong> The single biggest dependency is the warehouse line. Without debt financing, ResFi cannot originate loans at scale (using only equity capital limits origination to ~$20M). The warehouse line must be secured by Month 6&ndash;9. Target lenders: Silicon Valley Bank (now First Citizens), Brex, Goldman Sachs Marcus, or specialty lending funds.
+  </div>
+</section>
+
+<!-- ━━━ 13 FUNDING STRATEGY ━━━ -->
+<section id="funding" class="fade-in">
+  <h2>13 &mdash; Funding Strategy</h2>
+
+  <p class="lead">ResFi requires two types of capital: equity (to build the company) and debt (to fund loans). The equity is the startup; the debt is the business.</p>
+
+  <h3>Equity Capital</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Round</th><th>Target Raise</th><th>Timing</th><th>Use of Funds</th><th>Key Milestones to Unlock</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="badge badge-green">Pre-Seed</span></td>
+          <td>$2&ndash;3M</td>
+          <td>Month 0</td>
+          <td>Founding team salaries, legal/compliance setup, MVP development, first licensing costs</td>
+          <td>Team assembled, bank partnership signed, MVP built</td>
+        </tr>
+        <tr>
+          <td><span class="badge badge-blue">Seed</span></td>
+          <td>$8&ndash;10M</td>
+          <td>Month 6&ndash;9</td>
+          <td>First 200 loans (if warehouse line is not yet closed), team expansion to 15, marketing launch, additional state licensing</td>
+          <td>Beta loans originated, first repayment data, warehouse line term sheet</td>
+        </tr>
+        <tr>
+          <td><span class="badge badge-gold">Series A</span></td>
+          <td>$25M</td>
+          <td>Month 12&ndash;18</td>
+          <td>Scale operations, nationwide expansion, warehouse line equity requirement, data science/ML team, insurance product development</td>
+          <td>200+ loans, warehouse line closed, first cohort performing, unit economics validated</td>
+        </tr>
+        <tr>
+          <td><span class="badge badge-gold">Series B</span></td>
+          <td>$60&ndash;80M</td>
+          <td>Month 24&ndash;30</td>
+          <td>Scale to 2,500+ loans/year, ABS issuance, ResFi Flex and Shield launch, hospital partnerships</td>
+          <td>First ABS issuance, first repayment cohort data, $100M+ loan book</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Debt Capital</h3>
+  <div class="card">
+    <h4>Capital Stack Evolution</h4>
+    <div class="progress-row">
+      <span class="progress-label">Year 1: Balance sheet</span>
+      <div class="progress-bar"><div class="progress-fill teal" style="width: 15%;"></div></div>
+      <span class="progress-value">$20M</span>
+    </div>
+    <div class="progress-row">
+      <span class="progress-label">Year 2: Warehouse line</span>
+      <div class="progress-bar"><div class="progress-fill blue" style="width: 40%;"></div></div>
+      <span class="progress-value">$100M</span>
+    </div>
+    <div class="progress-row">
+      <span class="progress-label">Year 3: Warehouse + ABS</span>
+      <div class="progress-bar"><div class="progress-fill gold" style="width: 70%;"></div></div>
+      <span class="progress-value">$400M</span>
+    </div>
+    <div class="progress-row">
+      <span class="progress-label">Year 5: Multi-facility</span>
+      <div class="progress-bar"><div class="progress-fill teal" style="width: 100%;"></div></div>
+      <span class="progress-value">$2B+</span>
+    </div>
+    <p style="font-size: 0.85rem; color: var(--text-dim); margin-top: 0.75rem;">
+      <strong>Warehouse line:</strong> Revolving credit facility secured by the loan portfolio. Advance rate 80&ndash;85% (meaning ResFi must contribute 15&ndash;20% equity per loan). Cost: SOFR + 200&ndash;300bps.<br>
+      <strong>ABS securitization:</strong> Once the loan book reaches $100M+ with performance data, pool loans into asset-backed securities. Sold to institutional investors at tighter spreads (SOFR + 100&ndash;150bps for AAA tranche). Frees up warehouse capacity for new origination.
+    </p>
+  </div>
+
+  <h3>Target Investor Profile</h3>
+  <div class="card-grid">
+    <div class="card">
+      <h4>Pre-Seed / Seed</h4>
+      <ul>
+        <li>Fintech-focused VCs (Ribbit Capital, QED Investors, Nyca Partners)</li>
+        <li>Healthcare-focused VCs with fintech interest (a16z Bio, GV)</li>
+        <li>Angel investors from physician community</li>
+        <li>Physician-entrepreneurs (credibility + capital)</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>Series A / B</h4>
+      <ul>
+        <li>Growth-stage fintech investors (Insight Partners, Tiger Global, Coatue)</li>
+        <li>Strategic investors (health system investment arms, insurance companies)</li>
+        <li>Crossover funds interested in lending businesses</li>
+        <li>SoftBank Vision Fund (fintech + healthcare intersection)</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="callout">
+    <strong>Exit Scenarios:</strong>
+    <ul style="margin-top: 0.5rem;">
+      <li><strong>IPO:</strong> At $2B+ loan book and $100M+ revenue, ResFi is IPO-ready. Comparable lending fintechs have achieved 5&ndash;10x revenue multiples.</li>
+      <li><strong>Strategic acquisition:</strong> SoFi, Goldman Sachs Marcus, or a major health system acquires ResFi for the physician relationship pipeline.</li>
+      <li><strong>PE buyout:</strong> Private equity firms love lending businesses with predictable cash flows. 3&ndash;5x book value is achievable.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ━━━ APPENDIX / CLOSING ━━━ -->
+<section id="closing" class="fade-in">
+  <h2>Closing Thesis</h2>
+  <div class="card" style="border-color: rgba(34, 211, 174, 0.3); background: rgba(34, 211, 174, 0.04);">
+    <p class="lead" style="margin-bottom: 0.5rem;">Physicians in training are the single most predictable high-income demographic in America. They are chronically underserved by financial products designed for their unique income trajectory. ResFi is the purpose-built solution.</p>
+    <p>The economics are compelling: low default rates, high future income certainty, a concentrated and reachable customer base, and a product with natural extensions into insurance, wealth management, and practice financing. First-mover advantage in brand trust and institutional partnerships creates durable competitive moats.</p>
+    <p style="color: var(--teal); font-weight: 600; margin-bottom: 0;">The question isn't whether physicians need this product. They obviously do. The question is execution speed&mdash;can ResFi build the brand, secure the capital, and capture the market before a well-funded incumbent notices the opportunity?</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <p>ResFi Business Plan &mdash; Confidential &mdash; Prepared April 2026</p>
+  <p style="margin-top: 0.25rem; font-size: 0.75rem; color: var(--text-dim);">This document contains forward-looking projections and estimates. Actual results may vary.</p>
+</footer>
+
+<script>
+// ── Tab switching ──
+function switchTab(e, panelId) {
+  const container = e.target.closest('.tab-container');
+  container.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  container.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  e.target.classList.add('active');
+  document.getElementById(panelId).classList.add('active');
+}
+
+// ── Accordion ──
+function toggleAccordion(header) {
+  const item = header.closest('.accordion-item');
+  const body = item.querySelector('.accordion-body');
+  const isOpen = item.classList.contains('open');
+
+  if (isOpen) {
+    body.style.maxHeight = '0';
+    item.classList.remove('open');
+  } else {
+    body.style.maxHeight = body.scrollHeight + 'px';
+    item.classList.add('open');
+  }
+}
+
+// ── Calculator ──
+const tierData = {
+  1: { apr: 6.5, maxMonthly: 5000, attendingIncome: 500000, label: 'Tier 1' },
+  2: { apr: 7.0, maxMonthly: 4000, attendingIncome: 375000, label: 'Tier 2' },
+  3: { apr: 7.5, maxMonthly: 3000, attendingIncome: 300000, label: 'Tier 3' },
+  4: { apr: 8.25, maxMonthly: 2500, attendingIncome: 250000, label: 'Tier 4' }
+};
+
+function updateCalc() {
+  const tier = parseInt(document.getElementById('calcTier').value);
+  const monthly = parseInt(document.getElementById('calcMonthly').value);
+  const years = parseInt(document.getElementById('calcYears').value);
+  const repayYears = parseInt(document.getElementById('calcRepay').value);
+
+  const td = tierData[tier];
+  const effectiveMonthly = Math.min(monthly, td.maxMonthly);
+  const apr = td.apr / 100;
+  const monthlyRate = apr / 12;
+
+  // Total disbursed
+  const trainingMonths = years * 12;
+  const totalDisbursed = effectiveMonthly * trainingMonths;
+
+  // Origination fee
+  const origFee = totalDisbursed * 0.025;
+
+  // Accrued interest during training + 6mo grace
+  // Approximate: interest on average outstanding balance
+  const avgBalance = totalDisbursed / 2; // average balance during disbursement
+  const accruedDuringTraining = avgBalance * apr * years;
+  const balanceAtTrainingEnd = totalDisbursed + accruedDuringTraining;
+  const accruedDuringGrace = balanceAtTrainingEnd * apr * 0.5; // 6 months grace
+  const totalAccrued = accruedDuringTraining + accruedDuringGrace;
+
+  // Balance at repayment start
+  const balanceAtRepayment = totalDisbursed + totalAccrued;
+
+  // Monthly repayment (standard amortization)
+  const repayMonths = repayYears * 12;
+  const monthlyPayment = balanceAtRepayment * (monthlyRate * Math.pow(1 + monthlyRate, repayMonths)) / (Math.pow(1 + monthlyRate, repayMonths) - 1);
+
+  // Total repaid
+  const totalRepaid = monthlyPayment * repayMonths;
+  const totalCost = totalRepaid - totalDisbursed;
+  const interestRev = totalCost - origFee;
+
+  // Update display
+  document.getElementById('calcMonthlyVal').textContent = '$' + effectiveMonthly.toLocaleString() + '/mo';
+  document.getElementById('calcYearsVal').textContent = years + ' years';
+  document.getElementById('calcRepayVal').textContent = repayYears + ' years';
+
+  document.getElementById('rTotalDisbursed').textContent = '$' + Math.round(totalDisbursed).toLocaleString();
+  document.getElementById('rAPR').textContent = td.apr.toFixed(1) + '%';
+  document.getElementById('rOrigFee').textContent = '$' + Math.round(origFee).toLocaleString();
+  document.getElementById('rAccrued').textContent = '$' + Math.round(totalAccrued).toLocaleString();
+  document.getElementById('rBalance').textContent = '$' + Math.round(balanceAtRepayment).toLocaleString();
+  document.getElementById('rMonthlyPayment').textContent = '$' + Math.round(monthlyPayment).toLocaleString();
+  document.getElementById('rTotalRepaid').textContent = '$' + Math.round(totalRepaid).toLocaleString();
+  document.getElementById('rTotalCost').textContent = '$' + Math.round(totalCost).toLocaleString();
+  document.getElementById('rIncomePercent').textContent = ((monthlyPayment * 12 / td.attendingIncome) * 100).toFixed(1) + '%';
+
+  document.getElementById('rOrigRev').textContent = '$' + Math.round(origFee).toLocaleString();
+  document.getElementById('rInterestRev').textContent = '$' + Math.round(interestRev).toLocaleString();
+  document.getElementById('rTotalRev').textContent = '$' + Math.round(totalCost).toLocaleString();
+  document.getElementById('rMultiple').textContent = (totalRepaid / totalDisbursed).toFixed(2) + 'x';
+}
+
+// ── Nav active state ──
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.nav-links a');
+
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(section => {
+    const sectionTop = section.offsetTop - 100;
+    if (scrollY >= sectionTop) current = section.getAttribute('id');
+  });
+  navLinks.forEach(link => {
+    link.classList.remove('active');
+    if (link.getAttribute('href') === '#' + current) link.classList.add('active');
+  });
+});
+
+// ── Fade in on scroll ──
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+// ── Init calculator ──
+updateCalc();
+</script>
+
+</body>
+</html>
