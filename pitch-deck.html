@@ -1,0 +1,1212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ResFi — Seed Pitch Deck</title>
+
+    <!-- Fonts: Clash Display for headlines, Satoshi for body -->
+    <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=clash-display@200,300,400,500,600,700&f[]=satoshi@300,400,500,700&display=swap">
+
+    <style>
+        /* ===========================================
+           THEME VARIABLES
+           Change these to restyle the entire deck
+           =========================================== */
+        :root {
+            --bg-deep: #050a18;
+            --bg-primary: #0a1628;
+            --bg-card: rgba(15, 27, 50, 0.8);
+            --bg-card-hover: rgba(20, 35, 65, 0.9);
+
+            --teal: #22d3ae;
+            --teal-dim: rgba(34, 211, 174, 0.15);
+            --teal-glow: rgba(34, 211, 174, 0.4);
+            --blue: #4a8af4;
+            --blue-dim: rgba(74, 138, 244, 0.12);
+            --gold: #f0b942;
+            --gold-dim: rgba(240, 185, 66, 0.12);
+            --red: #ef4444;
+            --red-dim: rgba(239, 68, 68, 0.10);
+            --green: #22c55e;
+
+            --text-bright: #f0f4f8;
+            --text-primary: #d1d9e6;
+            --text-dim: #7a8ba8;
+            --border: rgba(255,255,255,0.06);
+
+            --font-display: 'Clash Display', sans-serif;
+            --font-body: 'Satoshi', sans-serif;
+
+            --slide-padding: clamp(2rem, 6vw, 5rem);
+            --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+            --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        /* ===========================================
+           RESET & BASE
+           =========================================== */
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-snap-type: y mandatory;
+            overflow-x: hidden;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background: var(--bg-deep);
+            color: var(--text-primary);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ===========================================
+           PROGRESS BAR
+           Fixed at top, shows scroll progress
+           =========================================== */
+        .progress-bar {
+            position: fixed; top: 0; left: 0; height: 3px; z-index: 1000;
+            background: linear-gradient(90deg, var(--teal), var(--blue));
+            width: 0%; transition: width 0.3s ease;
+            box-shadow: 0 0 12px var(--teal-glow);
+        }
+
+        /* ===========================================
+           SLIDE NUMBER
+           =========================================== */
+        .slide-counter {
+            position: fixed; bottom: 2rem; right: 2rem; z-index: 100;
+            font-family: var(--font-display); font-size: 0.75rem;
+            color: var(--text-dim); letter-spacing: 0.1em;
+        }
+
+        /* ===========================================
+           NAVIGATION DOTS
+           =========================================== */
+        .nav-dots {
+            position: fixed; right: 1.5rem; top: 50%; transform: translateY(-50%);
+            z-index: 100; display: flex; flex-direction: column; gap: 8px;
+        }
+        .nav-dot {
+            width: 8px; height: 8px; border-radius: 50%;
+            background: rgba(255,255,255,0.15); cursor: pointer;
+            transition: all 0.3s var(--ease-out-expo); border: none;
+        }
+        .nav-dot.active {
+            background: var(--teal); box-shadow: 0 0 10px var(--teal-glow);
+            transform: scale(1.3);
+        }
+        .nav-dot:hover { background: rgba(255,255,255,0.3); }
+
+        /* ===========================================
+           SLIDE BASE
+           Each section = one full-viewport slide
+           =========================================== */
+        .slide {
+            min-height: 100vh; width: 100%;
+            padding: var(--slide-padding);
+            scroll-snap-align: start;
+            display: flex; flex-direction: column; justify-content: center;
+            position: relative; overflow: hidden;
+        }
+
+        .slide-inner {
+            max-width: 1100px; width: 100%; margin: 0 auto;
+            position: relative; z-index: 2;
+        }
+
+        /* ===========================================
+           REVEAL ANIMATIONS
+           Elements animate in when slide becomes visible
+           =========================================== */
+        .reveal {
+            opacity: 0; transform: translateY(35px);
+            transition: opacity 0.7s var(--ease-out-expo), transform 0.7s var(--ease-out-expo);
+        }
+        .slide.visible .reveal { opacity: 1; transform: translateY(0); }
+        .slide.visible .reveal:nth-child(1) { transition-delay: 0.05s; }
+        .slide.visible .reveal:nth-child(2) { transition-delay: 0.15s; }
+        .slide.visible .reveal:nth-child(3) { transition-delay: 0.25s; }
+        .slide.visible .reveal:nth-child(4) { transition-delay: 0.35s; }
+        .slide.visible .reveal:nth-child(5) { transition-delay: 0.45s; }
+        .slide.visible .reveal:nth-child(6) { transition-delay: 0.55s; }
+        .slide.visible .reveal:nth-child(7) { transition-delay: 0.65s; }
+
+        .reveal-scale {
+            opacity: 0; transform: scale(0.92);
+            transition: opacity 0.7s var(--ease-out-expo), transform 0.7s var(--ease-out-expo);
+        }
+        .slide.visible .reveal-scale { opacity: 1; transform: scale(1); }
+
+        /* ===========================================
+           TYPOGRAPHY
+           =========================================== */
+        .slide-label {
+            font-family: var(--font-display); font-size: 0.72rem;
+            text-transform: uppercase; letter-spacing: 0.2em;
+            color: var(--teal); margin-bottom: 1rem; font-weight: 500;
+        }
+        h1 {
+            font-family: var(--font-display); font-weight: 600;
+            font-size: clamp(3rem, 8vw, 6rem); letter-spacing: -0.03em;
+            line-height: 1.05; color: var(--text-bright);
+        }
+        h2 {
+            font-family: var(--font-display); font-weight: 600;
+            font-size: clamp(1.8rem, 4vw, 2.8rem); letter-spacing: -0.02em;
+            line-height: 1.15; color: var(--text-bright); margin-bottom: 1.5rem;
+        }
+        h3 {
+            font-family: var(--font-display); font-weight: 500;
+            font-size: 1.1rem; color: var(--teal); margin-bottom: 0.5rem;
+        }
+        .lead {
+            font-size: clamp(1rem, 2vw, 1.25rem); color: var(--text-dim);
+            max-width: 700px; line-height: 1.7;
+        }
+        .accent { color: var(--teal); }
+        .gold { color: var(--gold); }
+
+        /* ===========================================
+           STAT BLOCKS
+           Large numbers with labels
+           =========================================== */
+        .stats-row {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 1.5rem; margin: 2rem 0;
+        }
+        .stat {
+            text-align: center; padding: 1.5rem;
+            background: var(--bg-card); border: 1px solid var(--border);
+            border-radius: 12px;
+        }
+        .stat-number {
+            font-family: var(--font-display); font-weight: 700;
+            font-size: 2.4rem; color: var(--teal); line-height: 1.1;
+        }
+        .stat-number.blue { color: var(--blue); }
+        .stat-number.gold { color: var(--gold); }
+        .stat-label {
+            font-size: 0.78rem; color: var(--text-dim); margin-top: 0.3rem;
+            line-height: 1.3;
+        }
+
+        /* ===========================================
+           CARDS
+           =========================================== */
+        .card-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1rem; margin: 1.5rem 0;
+        }
+        .card {
+            background: var(--bg-card); border: 1px solid var(--border);
+            border-radius: 12px; padding: 1.5rem;
+            transition: border-color 0.3s, transform 0.3s var(--ease-out-expo);
+        }
+        .card:hover { border-color: rgba(34, 211, 174, 0.2); transform: translateY(-2px); }
+        .card h3 { font-size: 0.95rem; margin-bottom: 0.5rem; }
+        .card p { font-size: 0.88rem; color: var(--text-dim); line-height: 1.5; }
+
+        /* ===========================================
+           FLOW DIAGRAM
+           =========================================== */
+        .flow {
+            display: flex; align-items: center; gap: 0; margin: 2rem 0;
+            flex-wrap: wrap; justify-content: center;
+        }
+        .flow-step {
+            background: var(--bg-card); border: 1px solid var(--border);
+            border-radius: 10px; padding: 0.8rem 1.2rem; text-align: center;
+            min-width: 110px; transition: border-color 0.3s;
+        }
+        .flow-step:hover { border-color: rgba(34, 211, 174, 0.3); }
+        .flow-step .step-num {
+            font-family: var(--font-display); font-size: 0.65rem;
+            color: var(--teal); letter-spacing: 0.1em; text-transform: uppercase;
+        }
+        .flow-step .step-title {
+            font-family: var(--font-display); font-size: 0.82rem;
+            font-weight: 600; color: var(--text-bright); margin-top: 0.15rem;
+        }
+        .flow-arrow {
+            color: var(--teal); font-size: 1.2rem; padding: 0 0.4rem;
+            opacity: 0.5;
+        }
+
+        /* ===========================================
+           TABLES
+           =========================================== */
+        .table-wrap {
+            overflow-x: auto; border-radius: 10px;
+            border: 1px solid var(--border); margin: 1.5rem 0;
+        }
+        table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+        th {
+            background: rgba(15, 27, 50, 0.9); color: var(--teal);
+            font-family: var(--font-display); font-weight: 500;
+            text-align: left; padding: 0.7rem 1rem;
+            font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em;
+        }
+        td {
+            padding: 0.6rem 1rem; border-top: 1px solid var(--border);
+            color: var(--text-primary);
+        }
+        tr:hover td { background: rgba(34, 211, 174, 0.03); }
+
+        /* ===========================================
+           BADGES
+           =========================================== */
+        .badge {
+            display: inline-block; padding: 0.15rem 0.5rem; border-radius: 20px;
+            font-size: 0.68rem; font-weight: 600; letter-spacing: 0.03em;
+        }
+        .badge-teal { background: var(--teal-dim); color: var(--teal); }
+        .badge-blue { background: var(--blue-dim); color: var(--blue); }
+        .badge-gold { background: var(--gold-dim); color: var(--gold); }
+        .badge-red { background: var(--red-dim); color: var(--red); }
+
+        /* ===========================================
+           BAR CHART
+           =========================================== */
+        .bar-row {
+            display: flex; align-items: center; gap: 0.75rem;
+            margin: 0.5rem 0;
+        }
+        .bar-label { font-size: 0.78rem; color: var(--text-dim); min-width: 140px; }
+        .bar-track {
+            flex: 1; height: 10px; background: rgba(255,255,255,0.04);
+            border-radius: 5px; overflow: hidden; position: relative;
+        }
+        .bar-fill {
+            height: 100%; border-radius: 5px;
+            transition: width 1.2s var(--ease-out-expo);
+            width: 0;
+        }
+        .slide.visible .bar-fill { /* width set inline */ }
+        .bar-fill.teal { background: linear-gradient(90deg, var(--teal), #34ebc6); }
+        .bar-fill.blue { background: linear-gradient(90deg, #3b6fd4, var(--blue)); }
+        .bar-fill.gold { background: linear-gradient(90deg, #c49428, var(--gold)); }
+        .bar-fill.red { background: linear-gradient(90deg, #c93030, var(--red)); }
+        .bar-val {
+            font-size: 0.78rem; color: var(--text-bright); font-weight: 600;
+            min-width: 55px; text-align: right;
+        }
+
+        /* ===========================================
+           COMPARE CARDS
+           =========================================== */
+        .compare-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 0.75rem; margin: 1.5rem 0;
+        }
+        .compare-card {
+            background: var(--bg-card); border: 1px solid var(--border);
+            border-radius: 10px; padding: 1.25rem; text-align: center;
+        }
+        .compare-card.highlight {
+            border-color: var(--teal); background: rgba(34, 211, 174, 0.04);
+        }
+        .compare-card h4 {
+            font-family: var(--font-display); font-size: 0.85rem;
+            color: var(--text-bright); font-weight: 500; margin-bottom: 0.3rem;
+        }
+        .compare-card .price {
+            font-family: var(--font-display); font-size: 1.1rem;
+            font-weight: 700; color: var(--teal); margin: 0.25rem 0 0.5rem;
+        }
+        .compare-card p { font-size: 0.78rem; color: var(--text-dim); line-height: 1.4; }
+
+        /* ===========================================
+           CALLOUT
+           =========================================== */
+        .callout {
+            border-left: 3px solid var(--teal); padding: 1rem 1.25rem;
+            background: var(--teal-dim); border-radius: 0 8px 8px 0;
+            margin: 1.5rem 0; font-size: 0.92rem;
+        }
+        .callout strong { color: var(--text-bright); }
+
+        /* ===========================================
+           USE OF FUNDS DONUT (CSS only)
+           =========================================== */
+        .funds-grid {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;
+            align-items: center; margin: 1.5rem 0;
+        }
+        .fund-item {
+            display: flex; align-items: center; gap: 0.75rem;
+            padding: 0.5rem 0;
+        }
+        .fund-swatch {
+            width: 14px; height: 14px; border-radius: 4px; flex-shrink: 0;
+        }
+        .fund-detail { }
+        .fund-detail .fund-name { font-size: 0.85rem; color: var(--text-bright); font-weight: 500; }
+        .fund-detail .fund-pct { font-size: 0.75rem; color: var(--text-dim); }
+
+        /* ===========================================
+           BACKGROUND EFFECTS
+           =========================================== */
+        .bg-gradient {
+            position: absolute; width: 100%; height: 100%; top: 0; left: 0;
+            pointer-events: none; z-index: 0;
+        }
+        .bg-gradient.tl {
+            background: radial-gradient(ellipse at 10% 20%, rgba(34, 211, 174, 0.08) 0%, transparent 55%);
+        }
+        .bg-gradient.br {
+            background: radial-gradient(ellipse at 85% 80%, rgba(74, 138, 244, 0.06) 0%, transparent 50%);
+        }
+        .bg-gradient.center {
+            background: radial-gradient(ellipse at 50% 50%, rgba(34, 211, 174, 0.05) 0%, transparent 60%);
+        }
+        .bg-grid {
+            position: absolute; width: 100%; height: 100%; top: 0; left: 0;
+            background-image:
+                linear-gradient(rgba(255,255,255,0.015) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.015) 1px, transparent 1px);
+            background-size: 60px 60px;
+            pointer-events: none; z-index: 0;
+        }
+
+        /* ===========================================
+           TITLE SLIDE SPECIFICS
+           =========================================== */
+        .title-slide {
+            text-align: center; justify-content: center; align-items: center;
+        }
+        .title-slide h1 {
+            background: linear-gradient(135deg, var(--text-bright) 0%, var(--teal) 100%);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .title-slide .tagline {
+            font-size: clamp(1.1rem, 2.5vw, 1.5rem); color: var(--text-dim);
+            margin-top: 1rem; font-weight: 300; letter-spacing: 0.01em;
+            max-width: 600px;
+        }
+        .title-slide .seed-badge {
+            display: inline-block; margin-top: 2rem;
+            padding: 0.4rem 1.2rem; border: 1px solid rgba(34, 211, 174, 0.3);
+            border-radius: 24px; font-size: 0.78rem; color: var(--teal);
+            font-family: var(--font-display); font-weight: 400;
+            letter-spacing: 0.08em; text-transform: uppercase;
+        }
+        .title-glow {
+            position: absolute; width: 500px; height: 500px;
+            background: radial-gradient(circle, rgba(34, 211, 174, 0.1) 0%, transparent 70%);
+            top: 50%; left: 50%; transform: translate(-50%, -50%);
+            pointer-events: none; z-index: 0;
+            animation: pulse-glow 4s ease-in-out infinite;
+        }
+        @keyframes pulse-glow {
+            0%, 100% { opacity: 0.5; transform: translate(-50%, -50%) scale(1); }
+            50% { opacity: 1; transform: translate(-50%, -50%) scale(1.15); }
+        }
+
+        /* ===========================================
+           CLOSING SLIDE
+           =========================================== */
+        .closing-slide { text-align: center; align-items: center; }
+        .closing-slide blockquote {
+            font-family: var(--font-display); font-weight: 300;
+            font-size: clamp(1.3rem, 3vw, 2rem); color: var(--text-bright);
+            line-height: 1.4; max-width: 750px; font-style: italic;
+            margin-bottom: 2rem;
+        }
+
+        /* ===========================================
+           RESPONSIVE
+           =========================================== */
+        @media (max-width: 768px) {
+            .nav-dots, .slide-counter { display: none; }
+            .flow { gap: 0.25rem; }
+            .flow-arrow { font-size: 0.9rem; padding: 0 0.2rem; }
+            .flow-step { min-width: 80px; padding: 0.5rem 0.6rem; }
+            .funds-grid { grid-template-columns: 1fr; }
+            .compare-grid { grid-template-columns: 1fr 1fr; }
+            .stats-row { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .reveal, .reveal-scale { transition: opacity 0.3s ease; transform: none; }
+            .title-glow { animation: none; opacity: 0.5; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Progress bar -->
+<div class="progress-bar" id="progressBar"></div>
+
+<!-- Navigation dots -->
+<nav class="nav-dots" id="navDots"></nav>
+
+<!-- Slide counter -->
+<div class="slide-counter" id="slideCounter"></div>
+
+<!-- ═══════════════════════════════════════════
+     SLIDE 1: TITLE
+     ═══════════════════════════════════════════ -->
+<section class="slide title-slide" data-slide="1">
+    <div class="title-glow"></div>
+    <div class="bg-grid"></div>
+    <div class="slide-inner" style="display:flex; flex-direction:column; align-items:center;">
+        <h1 class="reveal" style="font-size: clamp(4rem, 12vw, 8rem); margin-bottom: 0;">ResFi</h1>
+        <p class="tagline reveal">Bridging the income gap for physicians in training.</p>
+        <div class="seed-badge reveal">Seed Round</div>
+    </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     SLIDE 2: THE PROBLEM
+     ═══════════════════════════════════════════ -->
+<section class="slide" data-slide="2">
+    <div class="bg-gradient tl"></div>
+    <div class="slide-inner">
+        <div class="slide-label reveal">The Problem</div>
+        <h2 class="reveal">Physicians train for 3&ndash;10 years<br>earning a <span class="accent">fraction</span> of their worth.</h2>
+        <p class="lead reveal" style="margin-bottom: 2rem;">They carry $246K in student debt. They defer homes, families, and retirement. They work 80-hour weeks for $55&ndash;90K. And they're virtually guaranteed to earn $250K&ndash;700K+ as attendings. No financial product bridges this gap.</p>
+
+        <div class="stats-row reveal-scale">
+            <div class="stat">
+                <div class="stat-number">$65K</div>
+                <div class="stat-label">Average resident salary</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number gold">$246K</div>
+                <div class="stat-label">Average med school debt</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number blue">3&ndash;10 yr</div>
+                <div class="stat-label">Training before attending salary</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number">$0</div>
+                <div class="stat-label">Products that bridge the gap</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     SLIDE 3: THE SOLUTION
+     ═══════════════════════════════════════════ -->
+<section class="slide" data-slide="3">
+    <div class="bg-gradient br"></div>
+    <div class="slide-inner">
+        <div class="slide-label reveal">The Solution</div>
+        <h2 class="reveal">ResFi gives physicians more money<br>when they need it most.</h2>
+        <p class="lead reveal" style="margin-bottom: 2rem;">$2,000&ndash;$5,000/month in supplemental income during training. Zero payments until they finish. Repayment as a fixed monthly amount over 5&ndash;8 years as an attending &mdash; typically 10&ndash;15% of salary.</p>
+
+        <div class="card-grid">
+            <div class="card reveal">
+                <h3>During Training</h3>
+                <p>Monthly disbursement of $2K&ndash;$5K. No payments, no stress. Interest accrues but nothing is due until the physician finishes all training, including fellowship.</p>
+            </div>
+            <div class="card reveal">
+                <h3>Training Completion Trigger</h3>
+                <p>Repayment starts when the physician becomes an attending &mdash; verified via employer or license, not a fixed date. If they extend into fellowship, the loan extends with them.</p>
+            </div>
+            <div class="card reveal">
+                <h3>As an Attending</h3>
+                <p>Fixed monthly payments over 5&ndash;8 years. No prepayment penalties. At $350K+ attending salary, the payment is a fraction of income.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     SLIDE 4: WHY NOW
+     ═══════════════════════════════════════════ -->
+<section class="slide" data-slide="4">
+    <div class="bg-gradient tl"></div>
+    <div class="slide-inner">
+        <div class="slide-label reveal">Why Now</div>
+        <h2 class="reveal">Four forces converging.</h2>
+
+        <div class="card-grid" style="margin-top: 1.5rem;">
+            <div class="card reveal">
+                <h3>Debt Crisis Deepens</h3>
+                <p>$246K average medical school debt and rising. Federal relief programs (PSLF, IBR) are under constant political threat. Physicians need private solutions.</p>
+            </div>
+            <div class="card reveal">
+                <h3>Physician Shortage</h3>
+                <p>AAMC projects 37K&ndash;124K physician shortfall by 2034. Residency positions are expanding. More trainees = bigger market every year.</p>
+            </div>
+            <div class="card reveal">
+                <h3>Fintech Infrastructure</h3>
+                <p>Bank partnerships (Cross River, WebBank) eliminate state licensing. Plaid, LoanPro, and Alloy make specialty lending viable at startup scale and cost.</p>
+            </div>
+            <div class="card reveal">
+                <h3>Cultural Shift</h3>
+                <p>Younger physicians reject the "suffer now, earn later" model. They want financial flexibility during training, not just after.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     SLIDE 5: MARKET SIZE
+     ═══════════════════════════════════════════ -->
+<section class="slide" data-slide="5">
+    <div class="bg-gradient center"></div>
+    <div class="slide-inner">
+        <div class="slide-label reveal">Market Opportunity</div>
+        <h2 class="reveal">$8.5 billion addressable market.</h2>
+        <p class="lead reveal" style="margin-bottom: 2rem;">145,000 new residents enter training annually. ~190,000 are in training at any given time. The income gap is $150K&ndash;$400K per year per physician.</p>
+
+        <div class="stats-row reveal-scale">
+            <div class="stat">
+                <div class="stat-number">$8.5B</div>
+                <div class="stat-label">Total Addressable Market<br>(annual new originations)</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number blue">$2.1B</div>
+                <div class="stat-label">Serviceable Available Market<br>(35% penetration-eligible)</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number gold">$210M</div>
+                <div class="stat-label">Year 5 Target<br>(10% of SAM)</div>
+            </div>
+        </div>
+
+        <div class="callout reveal">
+            <strong>145K new residents/year</strong> is a stable, predictable, and growing pipeline. Medical school enrollment has increased every year for two decades.
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     SLIDE 6: PRODUCT
+     ═══════════════════════════════════════════ -->
+<section class="slide" data-slide="6">
+    <div class="bg-gradient br"></div>
+    <div class="slide-inner">
+        <div class="slide-label reveal">Product</div>
+        <h2 class="reveal">The Income Bridge &mdash; how it works.</h2>
+
+        <div class="flow reveal-scale" style="margin: 2rem 0;">
+            <div class="flow-step">
+                <div class="step-num">01</div>
+                <div class="step-title">Apply</div>
+            </div>
+            <div class="flow-arrow">&rarr;</div>
+            <div class="flow-step">
+                <div class="step-num">02</div>
+                <div class="step-title">Underwrite</div>
+            </div>
+            <div class="flow-arrow">&rarr;</div>
+            <div class="flow-step">
+                <div class="step-num">03</div>
+                <div class="step-title">Residency</div>
+            </div>
+            <div class="flow-arrow">&rarr;</div>
+            <div class="flow-step" style="border-color: rgba(34, 211, 174, 0.3);">
+                <div class="step-num">04</div>
+                <div class="step-title">Fellowship?</div>
+            </div>
+            <div class="flow-arrow">&rarr;</div>
+            <div class="flow-step">
+                <div class="step-num">05</div>
+                <div class="step-title">Grace</div>
+            </div>
+            <div class="flow-arrow">&rarr;</div>
+            <div class="flow-step">
+                <div class="step-num">06</div>
+                <div class="step-title">Repay</div>
+            </div>
+        </div>
+
+        <div class="card-grid reveal">
+            <div class="card">
+                <h3>Specialty-Based Tiers</h3>
+                <p>Tier 1 (surgical sub, $5K/mo max) through Tier 4 (primary care, $2.5K/mo max). Pricing based on projected attending income &mdash; the strongest predictor of repayment.</p>
+            </div>
+            <div class="card">
+                <h3>Fellowship Auto-Extends</h3>
+                <p>If the borrower matches into fellowship, the loan extends automatically. Tier reclassifies to the fellowship specialty. No renegotiation needed.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     SLIDE 7: THE BORROWER
+     ═══════════════════════════════════════════ -->
+<section class="slide" data-slide="7">
+    <div class="bg-gradient tl"></div>
+    <div class="slide-inner">
+        <div class="slide-label reveal">The Borrower</div>
+        <h2 class="reveal">The most predictable high-income<br>demographic in America.</h2>
+
+        <div class="stats-row reveal-scale" style="margin: 2rem 0;">
+            <div class="stat">
+                <div class="stat-number">97%+</div>
+                <div class="stat-label">Board certification<br>pass rate</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number">&lt;3%</div>
+                <div class="stat-label">Residency<br>attrition rate</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number blue">~0%</div>
+                <div class="stat-label">Physician<br>unemployment</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number gold">&lt;1.5%</div>
+                <div class="stat-label">Historical<br>default rate</div>
+            </div>
+        </div>
+
+        <p class="lead reveal">These aren't risky borrowers. Once a physician matches into residency, the probability of becoming a practicing attending earning $250K+ is over 95%. No other lending cohort offers this level of income certainty.</p>
+    </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     SLIDE 8: UNIT ECONOMICS
+     ═══════════════════════════════════════════ -->
+<section class="slide" data-slide="8">
+    <div class="bg-gradient br"></div>
+    <div class="slide-inner">
+        <div class="slide-label reveal">Unit Economics</div>
+        <h2 class="reveal">$72K average revenue per doctor.</h2>
+
+        <div class="stats-row reveal-scale">
+            <div class="stat">
+                <div class="stat-number">$150K</div>
+                <div class="stat-label">Avg disbursed per loan</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number">$72K</div>
+                <div class="stat-label">Gross revenue per loan</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number gold">$40K</div>
+                <div class="stat-label">Net margin per loan</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number blue">26.6%</div>
+                <div class="stat-label">Net margin %</div>
+            </div>
+        </div>
+
+        <p class="lead reveal" style="margin: 1.5rem 0;">Revenue per doctor ranges from <strong style="color:var(--text-bright);">$25K</strong> (primary care, 3yr) to <strong style="color:var(--text-bright);">$123K</strong> (surgical subspecialty, 7yr). Weighted average across all specialties: <strong style="color:var(--teal);">$72K over 11.7 years</strong>.</p>
+
+        <div class="table-wrap reveal">
+            <table>
+                <thead><tr><th>Tier</th><th>Specialties</th><th>Monthly</th><th>APR</th><th>Avg Revenue</th></tr></thead>
+                <tbody>
+                    <tr><td><span class="badge badge-teal">Tier 1</span></td><td>Neurosurgery, Cards, GI, Derm, Plastics</td><td>up to $5K</td><td>5.9&ndash;6.5%</td><td>$59K&ndash;$123K</td></tr>
+                    <tr><td><span class="badge badge-blue">Tier 2</span></td><td>Radiology, Anesthesia, Gen Surgery, ENT</td><td>up to $4K</td><td>6.5&ndash;7.0%</td><td>$54K&ndash;$118K</td></tr>
+                    <tr><td><span class="badge badge-gold">Tier 3</span></td><td>IM, EM, Psychiatry, OB/GYN, PM&R</td><td>up to $3K</td><td>7.0&ndash;7.8%</td><td>$28K&ndash;$86K</td></tr>
+                    <tr><td><span class="badge badge-red">Tier 4</span></td><td>Family Med, Pediatrics, Pathology</td><td>up to $2.5K</td><td>7.5&ndash;8.5%</td><td>$25K&ndash;$70K</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     SLIDE 9: ResFi COMPLETE
+     ═══════════════════════════════════════════ -->
+<section class="slide" data-slide="9">
+    <div class="bg-gradient center"></div>
+    <div class="slide-inner">
+        <div class="slide-label reveal">Revenue Expansion</div>
+        <h2 class="reveal">ResFi Complete: <span class="accent">2.7x</span> revenue<br>per customer.</h2>
+        <p class="lead reveal" style="margin-bottom: 2rem;">When the physician becomes an attending, offer to consolidate their student loans with the bridge loan. One payment. One rate. One relationship.</p>
+
+        <div class="stats-row reveal-scale">
+            <div class="stat">
+                <div class="stat-number">$140K</div>
+                <div class="stat-label">Avg bridge loan balance</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number" style="font-size: 2rem;">+</div>
+                <div class="stat-label">&nbsp;</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number blue">$246K</div>
+                <div class="stat-label">Avg student loan balance</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number" style="font-size: 2rem;">=</div>
+                <div class="stat-label">&nbsp;</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number gold">$386K</div>
+                <div class="stat-label">Consolidated relationship</div>
+            </div>
+        </div>
+
+        <div class="callout reveal">
+            <strong>Built-in PSLF check:</strong> Borrowers on the Public Service Loan Forgiveness track are warned and their federal loans are excluded from consolidation. This is both a regulatory requirement and the right thing to do.
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     SLIDE 10: COMPETITIVE LANDSCAPE
+     ═══════════════════════════════════════════ -->
+<section class="slide" data-slide="10">
+    <div class="bg-gradient tl"></div>
+    <div class="slide-inner">
+        <div class="slide-label reveal">Competitive Landscape</div>
+        <h2 class="reveal">Nobody does what ResFi does.</h2>
+
+        <div class="compare-grid reveal-scale" style="margin-top: 1.5rem;">
+            <div class="compare-card highlight">
+                <h4>ResFi</h4>
+                <div class="price">Income Bridge</div>
+                <p>New capital during training. Specialty-based underwriting. Zero payments until attending. Purpose-built for the transition.</p>
+            </div>
+            <div class="compare-card">
+                <h4>SoFi / Laurel Road</h4>
+                <div class="price" style="color: var(--text-dim);">Refi Only</div>
+                <p>Refinances existing debt. Doesn't provide new capital. Payments start immediately. Not training-specific.</p>
+            </div>
+            <div class="compare-card">
+                <h4>Federal IBR / PSLF</h4>
+                <div class="price" style="color: var(--text-dim);">Debt Management</div>
+                <p>Manages existing federal loans. Doesn't bridge the income gap. Politically vulnerable programs.</p>
+            </div>
+            <div class="compare-card">
+                <h4>Personal Loans</h4>
+                <div class="price" style="color: var(--text-dim);">12&ndash;24% APR</div>
+                <p>Expensive, generic, low approval amounts for residents. Immediate repayment. Damages credit during training.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     SLIDE 11: GO-TO-MARKET
+     ═══════════════════════════════════════════ -->
+<section class="slide" data-slide="11">
+    <div class="bg-gradient br"></div>
+    <div class="slide-inner">
+        <div class="slide-label reveal">Go-to-Market</div>
+        <h2 class="reveal">Concentrated, reachable, and <span class="accent">high-intent</span>.</h2>
+
+        <div class="card-grid" style="margin-top: 1.5rem;">
+            <div class="card reveal">
+                <h3>Medical School Partnerships</h3>
+                <p>Financial aid offices and Match Day resources. Top 50 schools produce ~40% of graduates. Free financial literacy workshops as the entry point.</p>
+            </div>
+            <div class="card reveal">
+                <h3>Medical Society Sponsorships</h3>
+                <p>AMA Resident Section (45K+ members), specialty societies, White Coat Investor partnership. Trusted channels with built-in credibility.</p>
+            </div>
+            <div class="card reveal">
+                <h3>Digital Acquisition</h3>
+                <p>SEO for "residency financial planning" and "physician income during training." High-intent, low-competition keywords. $500 referral program (physicians refer physicians).</p>
+            </div>
+            <div class="card reveal">
+                <h3>Hospital System Partners</h3>
+                <p>Offer ResFi as a residency benefit to help programs recruit. Long-term: hospitals subsidize rates. Retention pipeline for health systems.</p>
+            </div>
+        </div>
+
+        <p class="reveal" style="margin-top: 1.5rem; font-size: 0.88rem; color: var(--text-dim);"><strong style="color: var(--text-bright);">Beachhead:</strong> Launch in 5 states (NY, CA, MA, TX, PA) covering ~40% of all U.S. residency positions. Tier 1&ndash;2 specialties first for best unit economics.</p>
+    </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     SLIDE 12: DEFAULT & RISK DATA
+     ═══════════════════════════════════════════ -->
+<section class="slide" data-slide="12">
+    <div class="bg-gradient tl"></div>
+    <div class="slide-inner">
+        <div class="slide-label reveal">Risk Profile</div>
+        <h2 class="reveal">Lowest default rate of any lending cohort.</h2>
+
+        <div class="reveal" style="margin-top: 1.5rem;">
+            <div class="bar-row">
+                <span class="bar-label">ResFi (projected)</span>
+                <div class="bar-track"><div class="bar-fill teal" data-width="8%"></div></div>
+                <span class="bar-val" style="color: var(--teal);">1.5&ndash;2%</span>
+            </div>
+            <div class="bar-row">
+                <span class="bar-label">SoFi (physician)</span>
+                <div class="bar-track"><div class="bar-fill teal" data-width="4%"></div></div>
+                <span class="bar-val">&lt;0.5%</span>
+            </div>
+            <div class="bar-row">
+                <span class="bar-label">AAMC (federal)</span>
+                <div class="bar-track"><div class="bar-fill blue" data-width="7%"></div></div>
+                <span class="bar-val">~1%</span>
+            </div>
+            <div class="bar-row">
+                <span class="bar-label">Private student loans</span>
+                <div class="bar-track"><div class="bar-fill gold" data-width="24%"></div></div>
+                <span class="bar-val">5&ndash;7%</span>
+            </div>
+            <div class="bar-row">
+                <span class="bar-label">Consumer personal</span>
+                <div class="bar-track"><div class="bar-fill gold" data-width="48%"></div></div>
+                <span class="bar-val">8&ndash;15%</span>
+            </div>
+            <div class="bar-row">
+                <span class="bar-label">Subprime</span>
+                <div class="bar-track"><div class="bar-fill red" data-width="83%"></div></div>
+                <span class="bar-val">15&ndash;25%</span>
+            </div>
+        </div>
+
+        <p class="lead reveal" style="margin-top: 1.5rem;">Near-100% physician employment. Medical license at stake. Professional culture of conscientiousness. Our 2% projected loss rate is deliberately conservative &mdash; <strong style="color:var(--text-bright);">2x the actual historical physician default rate.</strong></p>
+    </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     SLIDE 13: FINANCIAL PROJECTIONS
+     ═══════════════════════════════════════════ -->
+<section class="slide" data-slide="13">
+    <div class="bg-gradient br"></div>
+    <div class="slide-inner">
+        <div class="slide-label reveal">Financial Projections</div>
+        <h2 class="reveal">Breakeven Year 2. <span class="accent">$117M net income</span> by Year 5.</h2>
+
+        <div class="table-wrap reveal" style="margin-top: 1.5rem;">
+            <table>
+                <thead>
+                    <tr><th>Metric</th><th>Year 1</th><th>Year 2</th><th>Year 3</th><th>Year 4</th><th>Year 5</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>New Loans</td><td>200</td><td>800</td><td>2,500</td><td>5,500</td><td>10,000</td></tr>
+                    <tr><td>Origination Volume</td><td>$20M</td><td>$88M</td><td>$288M</td><td>$660M</td><td>$1.2B</td></tr>
+                    <tr><td>Cumulative Loan Book</td><td>$20M</td><td>$108M</td><td>$396M</td><td>$1.06B</td><td>$2.26B</td></tr>
+                    <tr><td>Revenue</td><td>$1.5M</td><td>$8.2M</td><td>$32M</td><td>$78M</td><td>$165M</td></tr>
+                    <tr><td style="font-weight:700;">Net Income</td>
+                        <td style="color: var(--red);">($3.0M)</td>
+                        <td style="color: var(--red);">($0.8M)</td>
+                        <td style="color: var(--green);">$14M</td>
+                        <td style="color: var(--green);">$48M</td>
+                        <td style="color: var(--green); font-weight: 700;">$117M</td>
+                    </tr>
+                    <tr><td>Employees</td><td>15</td><td>35</td><td>70</td><td>120</td><td>180</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <p class="reveal" style="margin-top: 1rem; font-size: 0.85rem; color: var(--text-dim);">Revenue accelerates as the loan book matures. Early years are origination-fee driven; later years are interest-income driven as cohorts enter repayment. Classic lending flywheel &mdash; each cohort's repayment funds the next.</p>
+    </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     SLIDE 14: INFRASTRUCTURE
+     ═══════════════════════════════════════════ -->
+<section class="slide" data-slide="14">
+    <div class="bg-gradient center"></div>
+    <div class="slide-inner">
+        <div class="slide-label reveal">Infrastructure</div>
+        <h2 class="reveal">First loan in <span class="accent">3&ndash;5 months</span>.<br>Under $500K infrastructure cost.</h2>
+
+        <div class="card-grid" style="margin-top: 1.5rem;">
+            <div class="card reveal">
+                <h3>Bank Partnership</h3>
+                <p>Partner with a chartered bank (Cross River, WebBank, Piermont) that originates loans under their charter. No state licenses needed. Lend in all 50 states from day one.</p>
+            </div>
+            <div class="card reveal">
+                <h3>Assembled Vendor Stack</h3>
+                <p><strong>Alloy</strong> (KYC/identity) + <strong>Plaid</strong> (income verification) + <strong>LoanPro</strong> (loan servicing) + <strong>Dwolla</strong> (ACH payments). Off-the-shelf infrastructure, not custom-built.</p>
+            </div>
+            <div class="card reveal">
+                <h3>Custom Underwriting</h3>
+                <p>Proprietary specialty-tier model using match data, board pass rates, income curves, and credit bureau data. The underwriting model is the moat &mdash; everything else is plumbing.</p>
+            </div>
+        </div>
+
+        <div class="callout reveal" style="margin-top: 1.5rem;">
+            <strong>This is how 90%+ of fintech lenders operate.</strong> SoFi, Upstart, Affirm, and LendingClub all started with bank partnerships and vendor stacks. Own the customer relationship and the underwriting; rent the infrastructure.
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     SLIDE 15: CAPITAL STRATEGY
+     ═══════════════════════════════════════════ -->
+<section class="slide" data-slide="15">
+    <div class="bg-gradient tl"></div>
+    <div class="slide-inner">
+        <div class="slide-label reveal">Capital Strategy</div>
+        <h2 class="reveal">Two types of capital.<br>One <span class="accent">compounding machine</span>.</h2>
+
+        <div class="card-grid reveal" style="margin-top: 1.5rem;">
+            <div class="card" style="border-color: rgba(34, 211, 174, 0.2);">
+                <h3>Equity (build the company)</h3>
+                <p>Seed: $8&ndash;10M. Funds team, tech, compliance, first 200&ndash;500 loans, and medical school partnerships. PE-backed growth model from Series A onward &mdash; patient capital that understands lending economics.</p>
+            </div>
+            <div class="card" style="border-color: rgba(74, 138, 244, 0.2);">
+                <h3>Debt (fund the loans)</h3>
+                <p>Warehouse line: $50&ndash;100M secured by Year 1&ndash;2. ABS securitization by Year 3. Physician loans are viewed favorably by institutional investors due to sub-2% loss rates.</p>
+            </div>
+        </div>
+
+        <div class="stats-row reveal-scale" style="margin-top: 1.5rem;">
+            <div class="stat">
+                <div class="stat-number">15&ndash;25%</div>
+                <div class="stat-label">Levered ROE</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number blue">&lt;2%</div>
+                <div class="stat-label">Portfolio loss rate</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number gold">5.5x</div>
+                <div class="stat-label">Leverage ratio<br>(warehouse line)</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     SLIDE 16: TEAM
+     ═══════════════════════════════════════════ -->
+<section class="slide" data-slide="16">
+    <div class="bg-gradient center"></div>
+    <div class="slide-inner">
+        <div class="slide-label reveal">The Team</div>
+        <h2 class="reveal">Built to win in physician fintech.</h2>
+
+        <div class="card-grid reveal" style="margin-top: 1.5rem;">
+            <div class="card" style="text-align: center; padding: 2rem;">
+                <div style="width: 80px; height: 80px; border-radius: 50%; background: var(--teal-dim); margin: 0 auto 1rem; display: flex; align-items: center; justify-content: center; font-family: var(--font-display); font-size: 1.5rem; color: var(--teal);">CEO</div>
+                <h3 style="color: var(--text-bright);">Chief Executive Officer</h3>
+                <p>Vision, fundraising, physician community relationships. Deep connection to the medical training world.</p>
+            </div>
+            <div class="card" style="text-align: center; padding: 2rem;">
+                <div style="width: 80px; height: 80px; border-radius: 50%; background: var(--blue-dim); margin: 0 auto 1rem; display: flex; align-items: center; justify-content: center; font-family: var(--font-display); font-size: 1.5rem; color: var(--blue);">CTO</div>
+                <h3 style="color: var(--text-bright);">Chief Technology Officer</h3>
+                <p>Lending platform engineering. Fintech infrastructure and underwriting model development.</p>
+            </div>
+            <div class="card" style="text-align: center; padding: 2rem;">
+                <div style="width: 80px; height: 80px; border-radius: 50%; background: var(--gold-dim); margin: 0 auto 1rem; display: flex; align-items: center; justify-content: center; font-family: var(--font-display); font-size: 1.5rem; color: var(--gold);">CRO</div>
+                <h3 style="color: var(--text-bright);">Head of Credit & Risk</h3>
+                <p>Underwriting model design. Consumer lending credit expertise. Specialty-specific risk modeling.</p>
+            </div>
+        </div>
+
+        <p class="reveal" style="margin-top: 1rem; font-size: 0.88rem; color: var(--text-dim); text-align: center;">Key hires: Head of Compliance (pre-first-loan), Head of Partnerships (medical school BD), first 4 engineers.</p>
+    </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     SLIDE 17: THE ASK
+     ═══════════════════════════════════════════ -->
+<section class="slide" data-slide="17">
+    <div class="bg-gradient br"></div>
+    <div class="slide-inner">
+        <div class="slide-label reveal">The Ask</div>
+        <h2 class="reveal">Raising <span class="accent">$8&ndash;10M</span> seed.</h2>
+        <p class="lead reveal" style="margin-bottom: 2rem;">To originate first 200&ndash;500 loans, build proprietary underwriting, secure the warehouse line, and establish 10+ medical school partnerships.</p>
+
+        <div class="reveal" style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: start;">
+            <div>
+                <h3 style="margin-bottom: 1rem;">Use of Funds</h3>
+                <div class="fund-item">
+                    <div class="fund-swatch" style="background: var(--teal);"></div>
+                    <div class="fund-detail">
+                        <div class="fund-name">Loan Origination Capital</div>
+                        <div class="fund-pct">40% &mdash; Fund first 200&ndash;500 loans on balance sheet</div>
+                    </div>
+                </div>
+                <div class="fund-item">
+                    <div class="fund-swatch" style="background: var(--blue);"></div>
+                    <div class="fund-detail">
+                        <div class="fund-name">Engineering & Product</div>
+                        <div class="fund-pct">25% &mdash; Platform, underwriting model, integrations</div>
+                    </div>
+                </div>
+                <div class="fund-item">
+                    <div class="fund-swatch" style="background: var(--gold);"></div>
+                    <div class="fund-detail">
+                        <div class="fund-name">Team</div>
+                        <div class="fund-pct">20% &mdash; First 15 hires across eng, credit, compliance</div>
+                    </div>
+                </div>
+                <div class="fund-item">
+                    <div class="fund-swatch" style="background: #a78bfa;"></div>
+                    <div class="fund-detail">
+                        <div class="fund-name">GTM & Partnerships</div>
+                        <div class="fund-pct">10% &mdash; Medical school BD, digital, referral program</div>
+                    </div>
+                </div>
+                <div class="fund-item">
+                    <div class="fund-swatch" style="background: var(--text-dim);"></div>
+                    <div class="fund-detail">
+                        <div class="fund-name">Legal & Compliance</div>
+                        <div class="fund-pct">5% &mdash; Bank partnership, regulatory setup</div>
+                    </div>
+                </div>
+            </div>
+            <div>
+                <h3 style="margin-bottom: 1rem;">18-Month Milestones</h3>
+                <div style="border-left: 2px solid var(--teal); padding-left: 1.25rem;">
+                    <div style="margin-bottom: 1rem;">
+                        <div style="font-size: 0.72rem; color: var(--teal); font-family: var(--font-display); font-weight: 500;">MONTH 3</div>
+                        <div style="font-size: 0.88rem;">Bank partnership signed. MVP built.</div>
+                    </div>
+                    <div style="margin-bottom: 1rem;">
+                        <div style="font-size: 0.72rem; color: var(--teal); font-family: var(--font-display); font-weight: 500;">MONTH 6</div>
+                        <div style="font-size: 0.88rem;">First 50 loans funded. Underwriting model v1.</div>
+                    </div>
+                    <div style="margin-bottom: 1rem;">
+                        <div style="font-size: 0.72rem; color: var(--teal); font-family: var(--font-display); font-weight: 500;">MONTH 9</div>
+                        <div style="font-size: 0.88rem;">Warehouse line term sheet. 100+ loans.</div>
+                    </div>
+                    <div style="margin-bottom: 1rem;">
+                        <div style="font-size: 0.72rem; color: var(--teal); font-family: var(--font-display); font-weight: 500;">MONTH 12</div>
+                        <div style="font-size: 0.88rem;">200+ loans. 10+ school partnerships. Match Day launch.</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 0.72rem; color: var(--gold); font-family: var(--font-display); font-weight: 500;">MONTH 18</div>
+                        <div style="font-size: 0.88rem;">500 loans. Series A / PE raise. Warehouse line closed.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     SLIDE 18: CLOSING
+     ═══════════════════════════════════════════ -->
+<section class="slide closing-slide" data-slide="18">
+    <div class="title-glow"></div>
+    <div class="bg-grid"></div>
+    <div class="slide-inner" style="display:flex; flex-direction:column; align-items:center;">
+        <blockquote class="reveal">"Every physician deserves financial stability during the years they sacrifice the most."</blockquote>
+        <p class="reveal" style="font-size: 1rem; color: var(--text-dim); max-width: 650px; text-align: center; line-height: 1.7;">Most predictable high-income cohort in America.<br>Purpose-built financial product.<br>Massive underserved market.<br><strong style="color: var(--teal);">A generational lending franchise.</strong></p>
+        <h1 class="reveal" style="margin-top: 2.5rem; font-size: clamp(3rem, 8vw, 5rem); background: linear-gradient(135deg, var(--text-bright) 0%, var(--teal) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">ResFi</h1>
+        <p class="reveal" style="margin-top: 0.5rem; color: var(--text-dim); font-size: 0.88rem;">Confidential &mdash; Seed Round 2026</p>
+    </div>
+</section>
+
+<!-- ===========================================
+     JAVASCRIPT: Navigation, animations, interactions
+     =========================================== -->
+<script>
+    /* ===========================================
+       SLIDE PRESENTATION CONTROLLER
+       Handles scroll-snap navigation, progress bar,
+       navigation dots, keyboard controls, and
+       scroll-triggered reveal animations.
+       =========================================== */
+    class SlidePresentation {
+        constructor() {
+            this.slides = document.querySelectorAll('.slide');
+            this.currentSlide = 0;
+            this.totalSlides = this.slides.length;
+
+            this.buildNavDots();
+            this.setupIntersectionObserver();
+            this.setupKeyboardNav();
+            this.setupBarAnimations();
+            this.updateCounter();
+        }
+
+        /* Build the navigation dots on the right side */
+        buildNavDots() {
+            const nav = document.getElementById('navDots');
+            this.slides.forEach((_, i) => {
+                const dot = document.createElement('button');
+                dot.className = 'nav-dot';
+                dot.setAttribute('aria-label', 'Go to slide ' + (i + 1));
+                dot.addEventListener('click', () => {
+                    this.slides[i].scrollIntoView({ behavior: 'smooth' });
+                });
+                nav.appendChild(dot);
+            });
+            this.dots = nav.querySelectorAll('.nav-dot');
+        }
+
+        /* Intersection Observer: detect which slide is in view */
+        setupIntersectionObserver() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        const index = Array.from(this.slides).indexOf(entry.target);
+                        this.currentSlide = index;
+                        this.updateProgress();
+                        this.updateDots();
+                        this.updateCounter();
+                        this.animateBars(entry.target);
+                    }
+                });
+            }, { threshold: 0.4 });
+
+            this.slides.forEach(slide => observer.observe(slide));
+        }
+
+        /* Keyboard navigation: arrows and space */
+        setupKeyboardNav() {
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'ArrowDown' || e.key === 'ArrowRight' || e.key === ' ') {
+                    e.preventDefault();
+                    this.goTo(this.currentSlide + 1);
+                } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
+                    e.preventDefault();
+                    this.goTo(this.currentSlide - 1);
+                }
+            });
+        }
+
+        /* Navigate to a specific slide */
+        goTo(index) {
+            if (index >= 0 && index < this.totalSlides) {
+                this.slides[index].scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        /* Update the progress bar at top */
+        updateProgress() {
+            const progress = ((this.currentSlide) / (this.totalSlides - 1)) * 100;
+            document.getElementById('progressBar').style.width = progress + '%';
+        }
+
+        /* Update active navigation dot */
+        updateDots() {
+            this.dots.forEach((dot, i) => {
+                dot.classList.toggle('active', i === this.currentSlide);
+            });
+        }
+
+        /* Update slide counter */
+        updateCounter() {
+            const counter = document.getElementById('slideCounter');
+            const current = String(this.currentSlide + 1).padStart(2, '0');
+            const total = String(this.totalSlides).padStart(2, '0');
+            counter.textContent = current + ' / ' + total;
+        }
+
+        /* Setup bar chart animations */
+        setupBarAnimations() {
+            document.querySelectorAll('.bar-fill').forEach(bar => {
+                bar.style.width = '0';
+            });
+        }
+
+        /* Animate bar charts when their slide becomes visible */
+        animateBars(slide) {
+            slide.querySelectorAll('.bar-fill').forEach(bar => {
+                const targetWidth = bar.getAttribute('data-width');
+                if (targetWidth) {
+                    setTimeout(() => {
+                        bar.style.width = targetWidth;
+                    }, 300);
+                }
+            });
+        }
+    }
+
+    /* Initialize when DOM is ready */
+    document.addEventListener('DOMContentLoaded', () => {
+        new SlidePresentation();
+    });
+</script>
+</body>
+</html>
